@@ -190,17 +190,28 @@
   }
 
   .contact-form-panel {
-    grid-column: 1 / -1;
+    grid-column: 1 / 2;
   }
 
   .contact-visual-col {
-    display: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .contact-plane-img {
+    width: min(210px, 58vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 780px) {
   .contact-open-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-form-panel {
+    grid-column: auto;
   }
 
   .contact-form-row {

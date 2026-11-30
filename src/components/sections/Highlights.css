@@ -115,8 +115,20 @@
 }
 
 @media (max-width: 560px) {
-  .highlights-phone-wrap {
-    display: none;
+  .highlights-left {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .highlights-left .section-pill {
+    margin: 0 auto;
+  }
+
+  .highlights-phone-img {
+    width: min(160px, 48vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 
   .highlights-carousel-row {

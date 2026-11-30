@@ -254,12 +254,25 @@
 }
 
 @media (max-width: 760px) {
+  .exp-panel,
+  .ach-panel {
+    padding: 1.4rem 1.25rem;
+  }
+
   .exp-briefcase-float {
-    display: none;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(150px, 44vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 0.25rem;
   }
 
   .exp-header {
     padding-right: 0;
+    align-items: center;
+    text-align: center;
   }
 
   .exp-timeline-line {
@@ -295,8 +308,9 @@
   }
 
   .ach-trophy-img {
-    width: 150px;
-    height: 150px;
+    width: min(190px, 56vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 }
 

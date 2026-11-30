@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ThreeBackdrop from "./components/three/ThreeBackdrop";
+import NeonWaveDivider from "./components/ui/NeonWaveDivider";
 import Navbar from "./components/sections/Navbar";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
@@ -49,20 +50,21 @@ const App = () => {
       <Navbar />
       <main>
         <Hero />
-        <div className="energy-divider" aria-hidden="true" />
+        <NeonWaveDivider variant="hero" />
         <About />
-        <div className="energy-divider" aria-hidden="true" />
+        <NeonWaveDivider flip />
         <TechShowcase />
-        <div className="energy-divider" aria-hidden="true" />
+        <NeonWaveDivider />
         <ProjectsSection />
-        <div className="energy-divider" aria-hidden="true" />
+        <NeonWaveDivider flip />
         <ExperienceAndAchievements />
-        <div className="energy-divider" aria-hidden="true" />
+        <NeonWaveDivider />
         <Services />
-        <div className="energy-divider" aria-hidden="true" />
+        <NeonWaveDivider flip />
         <Highlights />
-        <div className="energy-divider" aria-hidden="true" />
+        <NeonWaveDivider />
         <Contact />
+        <NeonWaveDivider variant="contact" />
       </main>
       <Footer />
     </div>

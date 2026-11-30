@@ -105,8 +105,12 @@
 }
 
 .hero-cta-primary {
-  background: linear-gradient(135deg, #2563eb 0%, #6366f1 55%, #9333ea 100%);
-  box-shadow: 0 0 28px rgba(99, 102, 241, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: linear-gradient(95deg, #22f2ff 0%, #38bdf8 34%, #6366f1 70%, #a855f7 100%);
+  color: #030712;
+  box-shadow:
+    0 0 26px rgba(34, 242, 255, 0.52),
+    0 0 42px rgba(168, 85, 247, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .hero-cta-secondary {
@@ -264,15 +268,47 @@
 
 @media (max-width: 680px) {
   .hero-section {
-    padding: 5.5rem 1rem 2.5rem;
+    padding: 5.5rem 1rem 2.25rem;
     min-height: auto;
   }
 
   .hero-artwork-img {
-    max-width: 340px;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
   }
 
   .hero-stats-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .hero-stat-card {
+    padding: 0.72rem 0.6rem;
+  }
+
+  .hero-stat-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.45rem;
+  }
+
+  .hero-stat-value {
+    font-size: 1.18rem;
+  }
+
+  .hero-stat-label {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-stats-col {
     grid-template-columns: 1fr;
+  }
+
+  .hero-stat-inner {
+    flex-direction: row;
+    text-align: left;
   }
 }

@@ -231,24 +231,27 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.85rem 1.65rem;
+  padding: 0.85rem 1.7rem;
   border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: #ffffff;
-  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #7c3aed 100%);
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #030712;
+  background: linear-gradient(95deg, #22f2ff 0%, #38bdf8 34%, #6366f1 70%, #a855f7 100%);
   box-shadow:
-    0 0 28px rgba(37, 99, 235, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transition: transform 0.25s var(--ease-cinematic), box-shadow 0.25s var(--ease-cinematic);
+    0 0 24px rgba(34, 242, 255, 0.52),
+    0 0 42px rgba(168, 85, 247, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s var(--ease-cinematic), box-shadow 0.25s var(--ease-cinematic), filter 0.25s ease;
   overflow: hidden;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
+  filter: brightness(1.06);
   box-shadow:
-    0 8px 34px rgba(0, 240, 255, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    0 4px 30px rgba(34, 242, 255, 0.72),
+    0 0 54px rgba(168, 85, 247, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .btn-glass {
