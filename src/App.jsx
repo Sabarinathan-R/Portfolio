@@ -1,32 +1,74 @@
-import React from "react";
-import "./App.css";
-import Header from "./components/header/Header";
-import Home from "./components/home/Home";
-import About from "./components/about/About";
-import Skills from "./components/skills/Skills";
-import Services from "./components/services/Services";
-import Qualification from "./components/qualification/Qualification";
-import Work from "./components/work/Work";
-import Contact from "./components/contact/Contact";
-import Footer from "./components/footer/Footer";
-import ScrollUp from "./components/scrollUp/ScrollUp";
+import { useEffect } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ThreeBackdrop from "./components/three/ThreeBackdrop";
+import Navbar from "./components/sections/Navbar";
+import Hero from "./components/sections/Hero";
+import About from "./components/sections/About";
+import TechShowcase from "./components/sections/TechShowcase";
+import ProjectsSection from "./components/sections/ProjectsSection";
+import Experience from "./components/sections/Experience";
+import Achievements from "./components/sections/Achievements";
+import Services from "./components/sections/Services";
+import Highlights from "./components/sections/Highlights";
+import Contact from "./components/sections/Contact";
+import Footer from "./components/sections/Footer";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const App = () => {
+  useEffect(() => {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
-    <>
-      <Header />
-      <main className="main">
-        <Home />
+    <div className="portfolio-shell">
+      <ThreeBackdrop />
+      <Navbar />
+      <main>
+        <Hero />
+        <div className="energy-divider" aria-hidden="true" />
         <About />
-        <Skills />
+        <div className="energy-divider" aria-hidden="true" />
+        <TechShowcase />
+        <div className="energy-divider" aria-hidden="true" />
+        <ProjectsSection />
+        <div className="energy-divider" aria-hidden="true" />
+        <Experience />
+        <div className="energy-divider" aria-hidden="true" />
+        <Achievements />
+        <div className="energy-divider" aria-hidden="true" />
         <Services />
-        <Qualification />
-        <Work />
+        <div className="energy-divider" aria-hidden="true" />
+        <Highlights />
+        <div className="energy-divider" aria-hidden="true" />
         <Contact />
       </main>
       <Footer />
-      <ScrollUp />
-    </>
+    </div>
   );
 };
 

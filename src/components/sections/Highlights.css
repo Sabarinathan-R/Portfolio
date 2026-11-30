@@ -1,0 +1,125 @@
+.highlights-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.35fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 2.25rem;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.highlights-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.highlights-phone-wrap {
+  flex-shrink: 0;
+}
+
+.highlights-phone-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.highlights-title {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 0.65rem;
+}
+
+.highlights-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+  line-height: 1.55;
+}
+
+.highlights-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.highlights-carousel-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.highlight-spotlight-card {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(7, 16, 42, 0.78);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 178px;
+}
+
+.highlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.highlight-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.highlight-issuer {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cyan-soft);
+}
+
+.highlight-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.highlights-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.highlight-dot-btn {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.35);
+  transition: all 0.25s ease;
+}
+
+.highlight-dot-btn--active {
+  width: 28px;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+@media (max-width: 980px) {
+  .highlights-shell {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .highlights-phone-wrap {
+    display: none;
+  }
+
+  .highlights-carousel-row {
+    gap: 0.45rem;
+  }
+}

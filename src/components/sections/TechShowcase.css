@@ -1,0 +1,129 @@
+.tech-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tech-dir-btn {
+  padding: 0.58rem 1rem;
+  font-size: 0.82rem;
+}
+
+.marquee-circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: rgba(10, 22, 52, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.12);
+  transition: all 0.22s var(--ease-cinematic);
+}
+
+.marquee-circle-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.32);
+  transform: scale(1.06);
+}
+
+.tech-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 1rem 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.tech-marquee-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.marquee-fade--left {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-void) 0%, transparent 100%);
+}
+
+.marquee-fade--right {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg-void) 0%, transparent 100%);
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.tech-slide {
+  padding: 0 0.55rem;
+  flex-shrink: 0;
+}
+
+.tech-card {
+  width: 152px;
+  height: 156px;
+  padding: 1.15rem 0.85rem;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+}
+
+.tech-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 13, 34, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  transition: transform 0.3s var(--ease-cinematic);
+}
+
+.tech-card:hover .tech-icon-box {
+  transform: translateY(-4px) scale(1.07);
+}
+
+.tech-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tech-cat {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+@media (max-width: 640px) {
+  .marquee-fade {
+    width: 36px;
+  }
+
+  .tech-card {
+    width: 136px;
+    height: 142px;
+    padding: 0.95rem 0.7rem;
+  }
+}
