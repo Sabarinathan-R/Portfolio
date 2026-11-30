@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Home, Menu, X } from "lucide-react";
 import { SRMonogram } from "../ui/TechLogo";
 import { MEDIA } from "../../data/portfolioData";
 import "./Navbar.css";
@@ -20,9 +20,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
@@ -30,9 +28,7 @@ const Navbar = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveId(entry.target.id);
         });
       },
       { rootMargin: "-35% 0px -50% 0px", threshold: 0.05 }
@@ -50,24 +46,19 @@ const Navbar = () => {
     setMobileOpen(false);
     setActiveId(id);
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <header className={`navbar-outer ${scrolled ? "navbar-outer--scrolled" : ""}`}>
-      <nav className="navbar-glass" aria-label="Primary Navigation">
+      <nav className="navbar-bar" aria-label="Primary Navigation">
         <a
           href="#home"
           className="navbar-brand"
           onClick={(e) => handleLinkClick(e, "home")}
           aria-label="Sabarinathan R Home"
         >
-          <SRMonogram size={36} />
-          <span className="navbar-brand-text">
-            Sabari<span>.dev</span>
-          </span>
+          <SRMonogram size={38} />
         </a>
 
         <ul className="navbar-links">
@@ -80,8 +71,8 @@ const Navbar = () => {
                   onClick={(e) => handleLinkClick(e, item.id)}
                   className={`navbar-link ${isActive ? "navbar-link--active" : ""}`}
                 >
-                  {item.label}
-                  {isActive && <span className="navbar-active-dot" aria-hidden="true" />}
+                  {item.id === "home" && <Home size={14} className="navbar-home-ico" />}
+                  <span>{item.label}</span>
                 </a>
               </li>
             );
@@ -94,7 +85,7 @@ const Navbar = () => {
             download="Sabarinathan_R Resume.pdf"
             className="navbar-resume-btn"
           >
-            <Download size={15} />
+            <Download size={14} />
             <span>Download Resume</span>
           </a>
 

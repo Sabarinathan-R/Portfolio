@@ -4,9 +4,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Layers,
-  Pause,
-  Play,
   Smartphone,
   X,
 } from "lucide-react";
@@ -15,40 +12,26 @@ import { useMarquee } from "../../hooks/useMarquee";
 import TiltCard from "../ui/TiltCard";
 import "./ProjectsSection.css";
 
+const ALL_PROJECTS = [...PROJECTS_ROW_1, ...PROJECTS_ROW_2];
+
 const ProjectCard = ({ project, onSelect, wasDragged }) => {
   return (
     <div className="project-slide">
       <TiltCard
         className="glass-panel glass-panel--interactive project-card"
         maxTilt={7}
-        glowColor="rgba(0, 240, 255, 0.16)"
+        glowColor="rgba(124, 58, 237, 0.2)"
         onClick={() => {
           if (!wasDragged()) onSelect(project);
         }}
       >
+        <div className="project-card-bottom-glow" aria-hidden="true" />
         <div className="project-card-grid">
-          {/* LEFT INFO */}
+          {/* LEFT INFO — CLEAN LIKE REFERENCE */}
           <div className="project-card-info">
-            <div className="project-meta-row">
-              <span className="project-category">{project.category}</span>
-              <span className="project-platform">{project.platform}</span>
-            </div>
-
             <h3 className="project-title">{project.name}</h3>
+            <p className="project-cat-line">{project.category}</p>
             <p className="project-desc">{project.shortDesc}</p>
-
-            <div className="project-stacks">
-              {project.stacks.slice(0, 3).map((tag) => (
-                <span key={tag} className="project-stack-pill">
-                  {tag}
-                </span>
-              ))}
-              {project.stacks.length > 3 && (
-                <span className="project-stack-pill project-stack-pill--more">
-                  +{project.stacks.length - 3}
-                </span>
-              )}
-            </div>
 
             <div className="project-actions">
               <button
@@ -65,12 +48,12 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
             </div>
           </div>
 
-          {/* RIGHT 3D DEVICE MOCKUP WITH AUTHENTIC APP ICON */}
+          {/* RIGHT 3D DEVICE MOCKUP WITH VIVID GLOW */}
           <div className="project-device-stage" aria-hidden="true">
             <div
               className="project-device-glow"
               style={{
-                background: `radial-gradient(circle, ${project.accent}44 0%, rgba(37, 99, 235, 0.22) 45%, transparent 72%)`,
+                background: `radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, ${project.accent}35 45%, transparent 72%)`,
               }}
             />
             <div className="project-phone-mockup">
@@ -94,7 +77,7 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
                   <div className="ui-skeleton-line ui-skeleton-line--short" />
                 </div>
                 <div className="project-phone-badge">
-                  <Smartphone size={10} />
+                  <Smartphone size={9} />
                   <span>{project.platform}</span>
                 </div>
               </div>
@@ -113,47 +96,19 @@ const ProjectMarqueeRow = ({
   speed,
   onSelectProject,
 }) => {
-  const [manualPause, setManualPause] = useState(false);
-  const marquee = useMarquee({ speed: manualPause ? 0 : speed, direction });
+  const marquee = useMarquee({ speed, direction });
   const duplicated = [...projects, ...projects];
 
   return (
-    <div className="project-row-block">
-      <div className="container-xl project-row-toolbar">
-        <div className="project-row-label">
-          <span className="project-row-dot" />
-          <span>{rowLabel}</span>
-          <small>({projects.length} Apps)</small>
-        </div>
-
-        <div className="project-row-controls">
-          <button
-            type="button"
-            className="marquee-circle-btn"
-            aria-label={`Pause or resume ${rowLabel}`}
-            onClick={() => setManualPause((p) => !p)}
-            title={manualPause ? "Resume auto-scroll" : "Pause auto-scroll"}
-          >
-            {manualPause ? <Play size={14} /> : <Pause size={14} />}
-          </button>
-          <button
-            type="button"
-            className="marquee-circle-btn"
-            aria-label={`Scroll ${rowLabel} left`}
-            onClick={() => marquee.nudge(410)}
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            type="button"
-            className="marquee-circle-btn"
-            aria-label={`Scroll ${rowLabel} right`}
-            onClick={() => marquee.nudge(-410)}
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-      </div>
+    <div className="project-row-shell" aria-label={rowLabel}>
+      <button
+        type="button"
+        className="marquee-circle-btn project-edge-arrow project-edge-arrow--left"
+        aria-label={`Scroll ${rowLabel} left`}
+        onClick={() => marquee.nudge(410)}
+      >
+        <ChevronLeft size={18} />
+      </button>
 
       <div
         className={`project-marquee-viewport ${marquee.isDragging ? "is-dragging" : ""}`}
@@ -174,6 +129,15 @@ const ProjectMarqueeRow = ({
           ))}
         </div>
       </div>
+
+      <button
+        type="button"
+        className="marquee-circle-btn project-edge-arrow project-edge-arrow--right"
+        aria-label={`Scroll ${rowLabel} right`}
+        onClick={() => marquee.nudge(-410)}
+      >
+        <ChevronRight size={18} />
+      </button>
     </div>
   );
 };
@@ -273,50 +237,147 @@ const ProjectDetailModal = ({ project, onClose }) => {
   );
 };
 
+const AllProjectsModal = ({ open, onClose, onSelect }) => {
+  const [filter, setFilter] = useState("All");
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const filtered = ALL_PROJECTS.filter((p) => {
+    if (filter === "All") return true;
+    if (filter === "Android") return Boolean(p.androidLink);
+    return Boolean(p.iosLink);
+  });
+
+  return (
+    <div
+      className="project-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="All Portfolio Projects"
+      onClick={onClose}
+    >
+      <div className="glass-panel all-projects-modal" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className="project-modal-close"
+          aria-label="Close all projects modal"
+          onClick={onClose}
+        >
+          <X size={20} />
+        </button>
+
+        <div className="all-projects-head">
+          <div>
+            <span className="section-pill">Complete Portfolio</span>
+            <h3 className="skills-modal-title">All Delivered Mobile Apps ({filtered.length})</h3>
+          </div>
+          <div className="all-projects-filters">
+            {["All", "Android", "iOS"].map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setFilter(tab)}
+                className={`filter-chip ${filter === tab ? "filter-chip--active" : ""}`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="all-projects-grid">
+          {filtered.map((proj) => (
+            <button
+              key={proj.id}
+              type="button"
+              className="all-project-item"
+              onClick={() => {
+                onClose();
+                onSelect(proj);
+              }}
+            >
+              <div className="all-project-thumb">
+                <img src={proj.image} alt={proj.name} />
+              </div>
+              <div className="all-project-text">
+                <strong>{proj.name}</strong>
+                <span>{proj.category}</span>
+                <small>{proj.platform}</small>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showAll, setShowAll] = useState(false);
 
   return (
     <section id="projects" className="section-wrap projects-section">
       <div className="container-xl">
         <div className="section-header section-header--row">
           <div>
-            <span className="section-pill">
-              <Layers size={13} />
-              <span>My Projects</span>
-            </span>
+            <span className="section-pill">My Projects</span>
             <h2 className="section-title">
-              Featured <span className="gradient-text">Projects</span>
+              Featured <span className="hero-name-cyan">Projects</span>
             </h2>
             <p className="section-subtitle">
-              Production Android &amp; iOS applications delivered across AI automation, construction super apps, healthcare, logistics, CRM, and e-commerce. Hover any row to pause, drag to explore, or click to inspect store links.
+              A glimpse of production mobile apps I&apos;ve built and contributed to across Android &amp; iOS.
             </p>
           </div>
+
+          <button
+            type="button"
+            className="btn-glass skills-explore-btn"
+            onClick={() => setShowAll(true)}
+          >
+            <span>View All Projects</span>
+            <ArrowRight size={15} />
+          </button>
         </div>
-      </div>
 
-      {/* TWO INDEPENDENT AUTO-SCROLLING ROWS */}
-      <div className="projects-rows-stack">
-        <ProjectMarqueeRow
-          rowLabel="Row 01 • Flagship Super Apps, AI & Mobility Platforms"
-          projects={PROJECTS_ROW_1}
-          direction={-1}
-          speed={0.62}
-          onSelectProject={setSelectedProject}
-        />
+        {/* TWO INDEPENDENT AUTO-SCROLLING ROWS */}
+        <div className="projects-rows-stack">
+          <ProjectMarqueeRow
+            rowLabel="Flagship Super Apps, AI & Mobility Platforms"
+            projects={PROJECTS_ROW_1}
+            direction={-1}
+            speed={0.62}
+            onSelectProject={setSelectedProject}
+          />
 
-        <ProjectMarqueeRow
-          rowLabel="Row 02 • Healthcare, Enterprise CRM, Commerce & EdTech"
-          projects={PROJECTS_ROW_2}
-          direction={1}
-          speed={0.54}
-          onSelectProject={setSelectedProject}
-        />
+          <ProjectMarqueeRow
+            rowLabel="Healthcare, Enterprise CRM, Commerce & EdTech"
+            projects={PROJECTS_ROW_2}
+            direction={1}
+            speed={0.54}
+            onSelectProject={setSelectedProject}
+          />
+        </div>
       </div>
 
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+
+      <AllProjectsModal
+        open={showAll}
+        onClose={() => setShowAll(false)}
+        onSelect={setSelectedProject}
       />
     </section>
   );

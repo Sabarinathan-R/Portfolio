@@ -22,10 +22,10 @@ const StatIcon = ({ type }) => {
 };
 
 const SocialIcon = ({ type }) => {
-  if (type === "linkedin") return <LinkedInIcon size={18} />;
-  if (type === "github") return <GitHubIcon size={18} />;
-  if (type === "instagram") return <InstagramIcon size={18} />;
-  return <Phone size={18} />;
+  if (type === "linkedin") return <LinkedInIcon size={17} />;
+  if (type === "github") return <GitHubIcon size={17} />;
+  if (type === "instagram") return <InstagramIcon size={17} />;
+  return <Phone size={17} />;
 };
 
 const Hero = () => {
@@ -36,7 +36,7 @@ const Hero = () => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * 18, y: ny * 14 });
+    setParallax({ x: nx * 16, y: ny * 12 });
   };
 
   const scrollToSection = (id) => {
@@ -46,25 +46,26 @@ const Hero = () => {
 
   return (
     <section id="home" className="hero-section" onMouseMove={handleMouseMove}>
-      {/* Ambient cinematic light waves */}
+      {/* Ambient cinematic energy waves */}
       <div className="hero-glow-wave hero-glow-wave--left" aria-hidden="true" />
       <div className="hero-glow-wave hero-glow-wave--right" aria-hidden="true" />
+      <div className="hero-horizon-arc" aria-hidden="true" />
 
       <div className="container-xl hero-grid">
         {/* LEFT COLUMN */}
         <motion.div
           className="hero-left"
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="hero-greeting-pill">
-            <span className="hero-wave-emoji" aria-hidden="true">👋</span>
+          <div className="hero-greeting">
+            <span aria-hidden="true">👋</span>
             <span>{PROFILE.greeting}</span>
           </div>
 
           <h1 className="hero-name">
-            Sabari<span className="gradient-text">nathan R</span>
+            Sabari<span className="hero-name-cyan">nathan R</span>
           </h1>
 
           <p className="hero-role">{PROFILE.title}</p>
@@ -75,7 +76,7 @@ const Hero = () => {
             <button
               type="button"
               onClick={() => scrollToSection("projects")}
-              className="btn-primary"
+              className="btn-primary hero-cta-primary"
             >
               <span>View My Projects</span>
               <ArrowRight size={17} />
@@ -84,9 +85,9 @@ const Hero = () => {
             <button
               type="button"
               onClick={() => scrollToSection("contact")}
-              className="btn-glass"
+              className="btn-glass hero-cta-secondary"
             >
-              <Mail size={17} />
+              <Mail size={16} />
               <span>Contact Me</span>
             </button>
           </div>
@@ -108,63 +109,60 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* RIGHT COLUMN — 3D PORTRAIT CENTERPIECE + STAT CARDS */}
+        {/* RIGHT COLUMN — CUTOUT PORTRAIT + 3D RINGS + STAT CARDS */}
         <motion.div
           className="hero-right"
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <div
             className="hero-stage"
             style={{
-              transform: `translate3d(${parallax.x * 0.45}px, ${parallax.y * 0.45}px, 0)`,
+              transform: `translate3d(${parallax.x * 0.4}px, ${parallax.y * 0.4}px, 0)`,
             }}
           >
-            {/* Three.js rotating energy rings */}
+            {/* Three.js rotating orbital energy rings */}
             <HeroOrbit3D />
 
-            {/* Floating giant 3D Flutter emblem behind portrait */}
+            {/* Radial electric-blue & cyan aura behind portrait */}
+            <div className="hero-portrait-aura" aria-hidden="true" />
+
+            {/* Giant glowing 3D Flutter emblem behind portrait */}
             <div
               className="hero-flutter-backdrop animate-float"
               style={{
-                transform: `translate3d(${-parallax.x * 0.6}px, ${-parallax.y * 0.6}px, 0)`,
+                transform: `translate3d(${-parallax.x * 0.6}px, ${-parallax.y * 0.6}px, 0) rotate(-6deg)`,
               }}
               aria-hidden="true"
             >
-              <FlutterLogo size={135} />
+              <FlutterLogo size={170} />
             </div>
 
-            {/* Authentic Portrait Frame */}
-            <div className="hero-portrait-ring">
-              <div className="hero-portrait-frame">
-                <img
-                  src={MEDIA.profileHero}
-                  alt="Sabarinathan R — Senior Flutter Developer"
-                  className="hero-portrait-img"
-                />
-                <div className="hero-portrait-vignette" aria-hidden="true" />
-              </div>
+            {/* Clean studio cutout of Sabarinathan's authentic photo */}
+            <div className="hero-cutout-wrap">
+              <img
+                src={MEDIA.profileHeroCutout}
+                alt="Sabarinathan R — Senior Flutter Developer"
+                className="hero-cutout-img"
+              />
+              {/* Front cyan orbital light arc */}
+              <div className="hero-front-energy-ring" aria-hidden="true" />
             </div>
 
-            {/* Floating 3D smartphone mockup */}
+            {/* Floating tilted 3D smartphone mockup */}
             <div
               className="hero-floating-phone animate-float"
               style={{
-                transform: `translate3d(${parallax.x * 0.7}px, ${parallax.y * 0.7}px, 30px)`,
+                transform: `translate3d(${parallax.x * 0.75}px, ${parallax.y * 0.75}px, 30px)`,
               }}
+              aria-hidden="true"
             >
               <img
                 src={MEDIA.heroPhone3D}
-                alt="3D Flutter mobile mockup"
+                alt=""
                 className="render-3d-blend hero-phone-img"
               />
-            </div>
-
-            {/* Floating tech micro-badge */}
-            <div className="hero-tech-chip glass-panel">
-              <FlutterLogo size={18} />
-              <span>Flutter • Dart • AI</span>
             </div>
           </div>
 
@@ -175,7 +173,7 @@ const Hero = () => {
                 key={stat.label}
                 initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.25 + idx * 0.12 }}
+                transition={{ duration: 0.55, delay: 0.22 + idx * 0.1 }}
               >
                 <TiltCard className="glass-panel glass-panel--interactive hero-stat-card" maxTilt={10}>
                   <div className="hero-stat-inner">
@@ -193,7 +191,9 @@ const Hero = () => {
               </motion.div>
             ))}
 
-            <div className="hero-motto">Build • Innovate • Grow</div>
+            <div className="hero-motto">
+              <span>Build • Innovate • Grow</span>
+            </div>
           </div>
         </motion.div>
       </div>

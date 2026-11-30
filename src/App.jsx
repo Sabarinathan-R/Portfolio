@@ -8,8 +8,7 @@ import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import TechShowcase from "./components/sections/TechShowcase";
 import ProjectsSection from "./components/sections/ProjectsSection";
-import Experience from "./components/sections/Experience";
-import Achievements from "./components/sections/Achievements";
+import ExperienceAndAchievements from "./components/sections/ExperienceAndAchievements";
 import Services from "./components/sections/Services";
 import Highlights from "./components/sections/Highlights";
 import Contact from "./components/sections/Contact";
@@ -57,9 +56,7 @@ const App = () => {
         <div className="energy-divider" aria-hidden="true" />
         <ProjectsSection />
         <div className="energy-divider" aria-hidden="true" />
-        <Experience />
-        <div className="energy-divider" aria-hidden="true" />
-        <Achievements />
+        <ExperienceAndAchievements />
         <div className="energy-divider" aria-hidden="true" />
         <Services />
         <div className="energy-divider" aria-hidden="true" />

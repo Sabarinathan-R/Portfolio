@@ -1,4 +1,5 @@
 import profileHero from "../assets/profile1.webp";
+import profileHeroCutout from "../assets/generated/profile-hero-cutout.png";
 import profileWorkspace from "../assets/profile.webp";
 import resumePdf from "../assets/Sabarinathan_R Resume.pdf";
 
@@ -36,6 +37,7 @@ import {
 
 export const MEDIA = {
   profileHero,
+  profileHeroCutout,
   profileWorkspace,
   resumePdf,
   heroPhone3D,
