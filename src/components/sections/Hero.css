@@ -150,14 +150,11 @@
 
 .hero-artwork-img {
   width: 100%;
-  max-width: 540px;
+  max-width: 550px;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, #000 66%, transparent 99%);
-  mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, #000 66%, transparent 99%);
-  filter: drop-shadow(0 0 36px rgba(0, 240, 255, 0.18));
+  filter: drop-shadow(0 14px 36px rgba(0, 240, 255, 0.28));
   user-select: none;
 }
 

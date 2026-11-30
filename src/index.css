@@ -298,11 +298,9 @@ img {
   opacity: 0.65;
 }
 
-/* Blended 3D renders on midnight navy */
+/* True transparent 3D PNG renders */
 .render-3d-blend {
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, transparent 99%);
-  mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, transparent 99%);
+  filter: drop-shadow(0 12px 28px rgba(0, 212, 255, 0.22));
   pointer-events: none;
   user-select: none;
 }

@@ -52,17 +52,11 @@ const App = () => {
         <Hero />
         <NeonWaveDivider variant="hero" />
         <About />
-        <NeonWaveDivider flip />
         <TechShowcase />
-        <NeonWaveDivider />
         <ProjectsSection />
-        <NeonWaveDivider flip />
         <ExperienceAndAchievements />
-        <NeonWaveDivider />
         <Services />
-        <NeonWaveDivider flip />
         <Highlights />
-        <NeonWaveDivider />
         <Contact />
         <NeonWaveDivider variant="contact" />
       </main>
