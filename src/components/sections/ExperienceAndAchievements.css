@@ -5,75 +5,77 @@
 
 .exp-ach-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 1.4rem;
   align-items: stretch;
 }
 
 .exp-panel,
 .ach-panel {
   position: relative;
-  padding: 1.75rem 1.85rem;
-  border-color: rgba(56, 189, 248, 0.25);
+  padding: 1.65rem 1.75rem;
+  border-color: rgba(56, 189, 248, 0.34);
   overflow: hidden;
 }
 
-/* LEFT: EXPERIENCE */
+/* LEFT: BRIEFCASE ON LEFT + EXPERIENCE TIMELINE */
 .exp-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.35rem;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.exp-briefcase-float {
-  position: absolute;
-  top: 0.75rem;
-  right: 1rem;
-  width: 118px;
-  height: 118px;
-  pointer-events: none;
-  opacity: 0.92;
+.exp-briefcase-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .exp-briefcase-img {
-  width: 100%;
-  height: 100%;
+  width: 155px;
+  height: 155px;
   object-fit: contain;
+}
+
+.exp-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
 }
 
 .exp-header {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding-right: 110px;
+  gap: 0.42rem;
 }
 
 .exp-title {
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.42rem, 2.1vw, 1.8rem);
   font-weight: 700;
   line-height: 1.15;
 }
 
 .exp-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
 .exp-timeline-wrap {
   position: relative;
-  padding-top: 0.5rem;
+  padding-top: 0.45rem;
 }
 
 .exp-timeline-line {
   position: absolute;
-  top: 14px;
+  top: 13px;
   left: 0;
   right: 0;
   height: 2px;
   transform-origin: left center;
   background: linear-gradient(90deg, var(--cyan), var(--electric-bright), var(--violet));
-  box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.6);
 }
 
 .exp-milestones-grid {
@@ -81,20 +83,20 @@
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .exp-milestone {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.32rem;
 }
 
 .exp-node-row {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.25rem;
+  gap: 0.42rem;
+  margin-bottom: 0.22rem;
 }
 
 .exp-node-dot {
@@ -102,35 +104,35 @@
   height: 12px;
   border-radius: 50%;
   background: var(--cyan);
-  border: 2px solid #040b1d;
+  border: 2px solid #040c24;
   box-shadow: 0 0 14px var(--cyan);
   flex-shrink: 0;
 }
 
 .exp-node-period {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--cyan);
 }
 
 .exp-node-role {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.28;
+  line-height: 1.26;
 }
 
 .exp-node-org {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--cyan-soft);
 }
 
 .exp-node-desc {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
-  line-height: 1.42;
+  line-height: 1.4;
 }
 
 .exp-node-badge {
@@ -139,13 +141,13 @@
   align-items: center;
   gap: 0.3rem;
   width: fit-content;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  padding: 0.18rem 0.55rem;
+  padding: 0.18rem 0.52rem;
   border-radius: 9999px;
   color: #e0f2fe;
-  background: rgba(37, 99, 235, 0.25);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(37, 99, 235, 0.3);
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 /* RIGHT: ACHIEVEMENTS */
@@ -159,7 +161,7 @@
 .ach-content {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.85rem;
   position: relative;
   z-index: 2;
 }
@@ -167,14 +169,14 @@
 .ach-cards-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .ach-mini-card {
-  padding: 0.85rem 0.6rem;
+  padding: 0.82rem 0.55rem;
   border-radius: 14px;
-  background: rgba(8, 19, 48, 0.78);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(8, 20, 56, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.28);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -184,7 +186,7 @@
 
 .ach-mini-card:hover {
   border-color: var(--cyan);
-  box-shadow: 0 0 22px rgba(0, 240, 255, 0.16);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
 }
 
 .ach-mini-icon {
@@ -195,8 +197,8 @@
   align-items: center;
   justify-content: center;
   color: #facc15;
-  background: rgba(250, 204, 21, 0.12);
-  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.4);
 }
 
 .ach-mini-val {
@@ -208,7 +210,7 @@
 }
 
 .ach-mini-label {
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   line-height: 1.25;
 }
@@ -225,10 +227,10 @@
   gap: 0.35rem;
   padding: 0.28rem 0.65rem;
   border-radius: 9999px;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   color: var(--text-secondary);
-  background: rgba(8, 22, 54, 0.78);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(8, 22, 58, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.25);
 }
 
 .ach-extra-pill strong {
@@ -242,8 +244,8 @@
 }
 
 .ach-trophy-img {
-  width: 190px;
-  height: 190px;
+  width: 195px;
+  height: 195px;
   object-fit: contain;
 }
 
@@ -256,21 +258,17 @@
 @media (max-width: 760px) {
   .exp-panel,
   .ach-panel {
+    grid-template-columns: 1fr;
     padding: 1.4rem 1.25rem;
   }
 
-  .exp-briefcase-float {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: min(150px, 44vw);
+  .exp-briefcase-img {
+    width: min(155px, 46vw);
     height: auto;
     aspect-ratio: 1 / 1;
-    margin: 0 auto 0.25rem;
   }
 
   .exp-header {
-    padding-right: 0;
     align-items: center;
     text-align: center;
   }
@@ -297,10 +295,6 @@
   .exp-node-dot {
     position: absolute;
     left: -1.5rem;
-  }
-
-  .ach-panel {
-    grid-template-columns: 1fr;
   }
 
   .ach-trophy-col {

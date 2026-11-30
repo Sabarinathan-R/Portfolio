@@ -17,31 +17,19 @@
 }
 
 .hero-glow-wave--left {
-  width: 560px;
-  height: 520px;
+  width: 600px;
+  height: 540px;
   top: -120px;
   left: -140px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.34), rgba(124, 58, 237, 0.14), transparent 72%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.44), rgba(124, 58, 237, 0.2), transparent 72%);
 }
 
 .hero-glow-wave--right {
-  width: 660px;
-  height: 620px;
+  width: 700px;
+  height: 640px;
   top: 0;
   right: -90px;
-  background: radial-gradient(circle, rgba(0, 240, 255, 0.24), rgba(37, 99, 235, 0.24), transparent 72%);
-}
-
-.hero-horizon-arc {
-  position: absolute;
-  left: -8%;
-  right: -8%;
-  bottom: -1px;
-  height: 110px;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(ellipse 65% 85% at 50% 100%, rgba(0, 240, 255, 0.2), rgba(37, 99, 235, 0.14) 45%, transparent 75%);
-  border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.34), rgba(37, 99, 235, 0.32), transparent 72%);
 }
 
 .hero-grid {

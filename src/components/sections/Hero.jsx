@@ -47,7 +47,6 @@ const Hero = () => {
     <section id="home" className="hero-section" onMouseMove={handleMouseMove}>
       <div className="hero-glow-wave hero-glow-wave--left" aria-hidden="true" />
       <div className="hero-glow-wave hero-glow-wave--right" aria-hidden="true" />
-      <div className="hero-horizon-arc" aria-hidden="true" />
 
       <div className="container-xl hero-grid">
         {/* LEFT COLUMN */}

@@ -9,7 +9,9 @@ const NeonWaveDivider = ({ variant = "default", flip = false }) => {
   const uid = useId().replace(/:/g, "");
   const grad1 = `neonSilk1-${uid}`;
   const grad2 = `neonSilk2-${uid}`;
-  const fillGrad = `neonSilkFill-${uid}`;
+  const grad3 = `neonSilk3-${uid}`;
+  const fillGrad1 = `neonSilkFill1-${uid}`;
+  const fillGrad2 = `neonSilkFill2-${uid}`;
   const bloomId = `neonBloom-${uid}`;
 
   return (
@@ -21,66 +23,89 @@ const NeonWaveDivider = ({ variant = "default", flip = false }) => {
     >
       <div className="neon-wave-ambient" />
       <svg
-        viewBox="0 0 1440 160"
+        viewBox="0 0 1440 180"
         preserveAspectRatio="none"
         className="neon-wave-svg"
         fill="none"
       >
         <defs>
           <linearGradient id={grad1} x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.95" />
-            <stop offset="30%" stopColor="#38BDF8" stopOpacity="0.9" />
-            <stop offset="65%" stopColor="#2563EB" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#A855F7" stopOpacity="0.95" />
+            <stop offset="0%" stopColor="#22F2FF" stopOpacity="1" />
+            <stop offset="32%" stopColor="#38BDF8" stopOpacity="0.95" />
+            <stop offset="68%" stopColor="#3B82F6" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#A855F7" stopOpacity="1" />
           </linearGradient>
           <linearGradient id={grad2} x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.15" />
-            <stop offset="25%" stopColor="#00F0FF" stopOpacity="0.9" />
-            <stop offset="55%" stopColor="#38BDF8" stopOpacity="0.6" />
-            <stop offset="85%" stopColor="#00F0FF" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#6366F1" stopOpacity="0.25" />
+            <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.25" />
+            <stop offset="22%" stopColor="#22F2FF" stopOpacity="1" />
+            <stop offset="52%" stopColor="#60A5FA" stopOpacity="0.85" />
+            <stop offset="82%" stopColor="#00F0FF" stopOpacity="1" />
+            <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.45" />
           </linearGradient>
-          <linearGradient id={fillGrad} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.18" />
-            <stop offset="50%" stopColor="#2563EB" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.18" />
+          <linearGradient id={grad3} x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.7" />
+            <stop offset="50%" stopColor="#22F2FF" stopOpacity="1" />
+            <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.75" />
           </linearGradient>
-          <filter id={bloomId} x="-10%" y="-40%" width="120%" height="180%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
+          <linearGradient id={fillGrad1} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.28" />
+            <stop offset="48%" stopColor="#2563EB" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.26" />
+          </linearGradient>
+          <linearGradient id={fillGrad2} x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.16" />
+            <stop offset="50%" stopColor="#00F0FF" stopOpacity="0.26" />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.14" />
+          </linearGradient>
+          <filter id={bloomId} x="-10%" y="-45%" width="120%" height="190%">
+            <feGaussianBlur stdDeviation="5.5" result="blur" />
             <feMerge>
+              <feMergeNode in="blur" />
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         </defs>
 
+        {/* Volumetric layered silk fills */}
         <path
-          d="M0,120 C240,42 460,148 740,86 C1020,24 1220,132 1440,68 L1440,160 L0,160 Z"
-          fill={`url(#${fillGrad})`}
+          d="M0,126 C220,38 470,156 750,86 C1030,18 1220,144 1440,64 L1440,180 L0,180 Z"
+          fill={`url(#${fillGrad1})`}
         />
         <path
-          d="M0,74 C290,146 530,36 860,104 C1120,156 1290,54 1440,98 L1440,160 L0,160 Z"
-          fill={`url(#${fillGrad})`}
-          opacity="0.7"
+          d="M0,78 C290,158 560,34 880,112 C1140,174 1300,52 1440,104 L1440,180 L0,180 Z"
+          fill={`url(#${fillGrad2})`}
         />
 
+        {/* Crisp glowing silk ribbon strokes */}
         <path
-          d="M-20,52 C220,132 480,128 740,78 C1000,28 1220,126 1460,46"
+          d="M-20,56 C230,148 480,138 750,82 C1020,26 1230,136 1460,44"
           stroke={`url(#${grad1})`}
+          strokeWidth="2.8"
+          filter={`url(#${bloomId})`}
+        />
+        <path
+          d="M-20,128 C260,38 530,162 820,96 C1100,32 1265,142 1460,84"
+          stroke={`url(#${grad2})`}
           strokeWidth="2.4"
           filter={`url(#${bloomId})`}
         />
         <path
-          d="M-20,118 C250,38 520,148 800,92 C1080,36 1260,130 1460,82"
-          stroke={`url(#${grad2})`}
-          strokeWidth="2"
+          d="M-20,154 C320,104 640,166 980,116 C1190,88 1330,140 1460,120"
+          stroke={`url(#${grad3})`}
+          strokeWidth="1.6"
           filter={`url(#${bloomId})`}
         />
-        <path
-          d="M-20,140 C340,94 640,146 980,106 C1180,84 1320,126 1460,112"
-          stroke={`url(#${grad1})`}
-          strokeWidth="1.2"
-          opacity="0.75"
+        {/* Glowing neon horizon beam */}
+        <line
+          x1="0"
+          y1="176"
+          x2="1440"
+          y2="176"
+          stroke={`url(#${grad3})`}
+          strokeWidth="2.5"
+          opacity="0.82"
+          filter={`url(#${bloomId})`}
         />
       </svg>
 
