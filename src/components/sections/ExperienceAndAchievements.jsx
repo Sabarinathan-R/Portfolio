@@ -50,10 +50,10 @@ const ExperienceAndAchievements = () => {
               <div className="exp-milestones-grid">
                 {EXPERIENCE_TIMELINE.map((item, idx) => (
                   <div key={item.id} className="exp-milestone">
-                    <div className="exp-node-row">
+                    <div className="exp-node-track">
                       <span className="exp-node-dot" />
-                      <span className="exp-node-period">{item.period}</span>
                     </div>
+                    <span className="exp-node-period">{item.period}</span>
                     <h3 className="exp-node-role">{item.role}</h3>
                     <div className="exp-node-org">{item.organization}</div>
                     <p className="exp-node-desc">{item.highlights[0]}</p>

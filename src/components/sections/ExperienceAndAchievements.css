@@ -70,12 +70,13 @@
 .exp-timeline-line {
   position: absolute;
   top: 13px;
-  left: 0;
-  right: 0;
+  left: 6px;
+  right: 12%;
   height: 2px;
   transform-origin: left center;
   background: linear-gradient(90deg, var(--cyan), var(--electric-bright), var(--violet));
   box-shadow: 0 0 14px rgba(0, 240, 255, 0.6);
+  z-index: 1;
 }
 
 .exp-milestones-grid {
@@ -92,11 +93,11 @@
   gap: 0.32rem;
 }
 
-.exp-node-row {
+.exp-node-track {
   display: flex;
   align-items: center;
-  gap: 0.42rem;
-  margin-bottom: 0.22rem;
+  height: 18px;
+  margin-bottom: 0.25rem;
 }
 
 .exp-node-dot {
@@ -111,9 +112,10 @@
 
 .exp-node-period {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--cyan);
+  line-height: 1.25;
 }
 
 .exp-node-role {
@@ -274,9 +276,9 @@
   }
 
   .exp-timeline-line {
-    top: 0;
-    bottom: 0;
-    left: 5px;
+    top: 8px;
+    bottom: 12px;
+    left: 6px;
     right: auto;
     width: 2px;
     height: auto;
@@ -285,16 +287,20 @@
 
   .exp-milestones-grid {
     grid-template-columns: 1fr;
-    padding-left: 1.5rem;
+    padding-left: 1.75rem;
+    gap: 1.2rem;
   }
 
-  .exp-node-row {
+  .exp-milestone {
     position: relative;
   }
 
-  .exp-node-dot {
+  .exp-node-track {
     position: absolute;
-    left: -1.5rem;
+    left: -1.75rem;
+    top: 2px;
+    height: auto;
+    margin-bottom: 0;
   }
 
   .ach-trophy-col {

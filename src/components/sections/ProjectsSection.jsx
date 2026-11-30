@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { PROJECTS_ROW_1, PROJECTS_ROW_2 } from "../../data/portfolioData";
 import { useMarquee } from "../../hooks/useMarquee";
+import ModalPortal from "../ui/ModalPortal";
 import TiltCard from "../ui/TiltCard";
 import "./ProjectsSection.css";
 
@@ -167,26 +168,15 @@ const ProjectMarqueeRow = ({
 };
 
 const ProjectDetailModal = ({ project, onClose }) => {
-  useEffect(() => {
-    if (!project) return;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [project, onClose]);
-
   if (!project) return null;
 
   return (
-    <div
-      className="project-modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label={project.name}
-      onClick={onClose}
-    >
-      <div className="glass-panel project-modal" onClick={(e) => e.stopPropagation()}>
+    <ModalPortal open={Boolean(project)} onClose={onClose} ariaLabel={project.name}>
+      <div
+        className="glass-panel project-modal"
+        data-lenis-prevent="true"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
           className="project-modal-close"
@@ -257,21 +247,12 @@ const ProjectDetailModal = ({ project, onClose }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalPortal>
   );
 };
 
 const AllProjectsModal = ({ open, onClose, onSelect }) => {
   const [filter, setFilter] = useState("All");
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -282,14 +263,12 @@ const AllProjectsModal = ({ open, onClose, onSelect }) => {
   });
 
   return (
-    <div
-      className="project-modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label="All Portfolio Projects"
-      onClick={onClose}
-    >
-      <div className="glass-panel all-projects-modal" onClick={(e) => e.stopPropagation()}>
+    <ModalPortal open={open} onClose={onClose} ariaLabel="All Portfolio Projects">
+      <div
+        className="glass-panel all-projects-modal"
+        data-lenis-prevent="true"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
           className="project-modal-close"
@@ -341,7 +320,7 @@ const AllProjectsModal = ({ open, onClose, onSelect }) => {
           ))}
         </div>
       </div>
-    </div>
+    </ModalPortal>
   );
 };
 

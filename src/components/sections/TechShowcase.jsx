@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { TECHNOLOGIES } from "../../data/portfolioData";
 import { useMarquee } from "../../hooks/useMarquee";
+import ModalPortal from "../ui/ModalPortal";
 import TechLogo from "../ui/TechLogo";
 import TiltCard from "../ui/TiltCard";
 import "./TechShowcase.css";
@@ -89,44 +90,44 @@ const TechShowcase = () => {
         </div>
       </div>
 
-      {showAllModal && (
+      <ModalPortal
+        open={showAllModal}
+        onClose={() => setShowAllModal(false)}
+        ariaLabel="All Technologies"
+      >
         <div
-          className="project-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label="All Technologies"
-          onClick={() => setShowAllModal(false)}
+          className="glass-panel skills-modal"
+          data-lenis-prevent="true"
+          onClick={(e) => e.stopPropagation()}
         >
-          <div className="glass-panel skills-modal" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="project-modal-close"
-              aria-label="Close skills modal"
-              onClick={() => setShowAllModal(false)}
-            >
-              <X size={20} />
-            </button>
-            <span className="section-pill">Complete Tech Stack</span>
-            <h3 className="skills-modal-title">All Technologies &amp; Tools</h3>
-            <div className="skills-modal-grid">
-              {TECHNOLOGIES.map((tech) => (
-                <div key={tech.id} className="skills-modal-item">
-                  <div
-                    className="tech-icon-box"
-                    style={{ borderColor: `${tech.color}55` }}
-                  >
-                    <TechLogo id={tech.id} color={tech.color} size={24} />
-                  </div>
-                  <div>
-                    <div className="tech-name">{tech.name}</div>
-                    <div className="tech-cat">{tech.category}</div>
-                  </div>
+          <button
+            type="button"
+            className="project-modal-close"
+            aria-label="Close skills modal"
+            onClick={() => setShowAllModal(false)}
+          >
+            <X size={20} />
+          </button>
+          <span className="section-pill">Complete Tech Stack</span>
+          <h3 className="skills-modal-title">All Technologies &amp; Tools</h3>
+          <div className="skills-modal-grid">
+            {TECHNOLOGIES.map((tech) => (
+              <div key={tech.id} className="skills-modal-item">
+                <div
+                  className="tech-icon-box"
+                  style={{ borderColor: `${tech.color}55` }}
+                >
+                  <TechLogo id={tech.id} color={tech.color} size={24} />
                 </div>
-              ))}
-            </div>
+                <div>
+                  <div className="tech-name">{tech.name}</div>
+                  <div className="tech-cat">{tech.category}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      )}
+      </ModalPortal>
     </section>
   );
 };
