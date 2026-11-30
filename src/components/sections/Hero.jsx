@@ -61,8 +61,8 @@ const Hero = () => {
             <span>{PROFILE.greeting}</span>
           </div>
 
-          <h1 className="hero-name">
-            Sabarin<span className="hero-name-cyan">athan R</span>
+          <h1 className="hero-name hero-name-cyan">
+            {PROFILE.name}
           </h1>
 
           <p className="hero-role">{PROFILE.title}</p>

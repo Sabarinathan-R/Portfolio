@@ -68,12 +68,13 @@
   display: inline-block;
   background: linear-gradient(
     90deg,
-    #38bdf8 0%,
-    #00f0ff 22%,
-    #ffffff 42%,
-    #38bdf8 62%,
-    #a855f7 82%,
-    #00f0ff 100%
+    #ffffff 0%,
+    #38bdf8 18%,
+    #00f0ff 36%,
+    #60a5fa 54%,
+    #a855f7 72%,
+    #38bdf8 88%,
+    #ffffff 100%
   );
   background-size: 240% auto;
   -webkit-background-clip: text;
