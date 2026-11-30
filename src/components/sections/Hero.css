@@ -232,6 +232,44 @@
   object-fit: contain;
 }
 
+.hero-crystal {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.32), rgba(37, 99, 235, 0.25));
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.32);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 3;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.hero-crystal--top {
+  top: 12%;
+  right: 8%;
+  transform: rotate(24deg);
+}
+
+.hero-crystal--mid {
+  top: 42%;
+  left: 6%;
+  width: 16px;
+  height: 16px;
+  transform: rotate(-18deg);
+  animation-delay: -2s;
+}
+
+.hero-crystal--low {
+  bottom: 10%;
+  left: 4%;
+  width: 18px;
+  height: 18px;
+  transform: rotate(40deg);
+  animation-delay: -3.5s;
+}
+
 /* STATS COLUMN */
 .hero-stats-col {
   display: flex;

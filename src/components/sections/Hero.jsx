@@ -65,7 +65,7 @@ const Hero = () => {
           </div>
 
           <h1 className="hero-name">
-            Sabari<span className="hero-name-cyan">nathan R</span>
+            Sabarin<span className="hero-name-cyan">athan R</span>
           </h1>
 
           <p className="hero-role">{PROFILE.title}</p>
@@ -164,6 +164,11 @@ const Hero = () => {
                 className="render-3d-blend hero-phone-img"
               />
             </div>
+
+            {/* Floating translucent 3D crystal cubes matching reference */}
+            <span className="hero-crystal hero-crystal--top" aria-hidden="true" />
+            <span className="hero-crystal hero-crystal--mid" aria-hidden="true" />
+            <span className="hero-crystal hero-crystal--low" aria-hidden="true" />
           </div>
 
           {/* 3D Glassmorphism Statistics Column */}

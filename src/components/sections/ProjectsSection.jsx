@@ -56,32 +56,56 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
                 background: `radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, ${project.accent}35 45%, transparent 72%)`,
               }}
             />
-            <div className="project-phone-mockup">
-              <div className="project-phone-notch" />
-              <div className="project-phone-screen">
-                <div className="project-phone-ui-bar">
-                  <span />
-                  <span />
+            {project.id === "expert-internal" || project.id === "living-brains" ? (
+              <div className="project-laptop-mockup">
+                <div className="project-laptop-screen">
+                  <div className="project-phone-ui-bar">
+                    <span />
+                    <span />
+                  </div>
+                  <div className="project-laptop-logo-wrap">
+                    <img
+                      src={project.image}
+                      alt={`${project.name} app icon`}
+                      className="project-phone-logo"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </div>
+                  <div className="project-phone-badge">
+                    <span>{project.platform}</span>
+                  </div>
                 </div>
-                <div className="project-phone-logo-wrap">
-                  <img
-                    src={project.image}
-                    alt={`${project.name} app icon`}
-                    className="project-phone-logo"
-                    loading="lazy"
-                    draggable={false}
-                  />
-                </div>
-                <div className="project-phone-ui-cards">
-                  <div className="ui-skeleton-line" />
-                  <div className="ui-skeleton-line ui-skeleton-line--short" />
-                </div>
-                <div className="project-phone-badge">
-                  <Smartphone size={9} />
-                  <span>{project.platform}</span>
+                <div className="project-laptop-base" />
+              </div>
+            ) : (
+              <div className="project-phone-mockup">
+                <div className="project-phone-notch" />
+                <div className="project-phone-screen">
+                  <div className="project-phone-ui-bar">
+                    <span />
+                    <span />
+                  </div>
+                  <div className="project-phone-logo-wrap">
+                    <img
+                      src={project.image}
+                      alt={`${project.name} app icon`}
+                      className="project-phone-logo"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </div>
+                  <div className="project-phone-ui-cards">
+                    <div className="ui-skeleton-line" />
+                    <div className="ui-skeleton-line ui-skeleton-line--short" />
+                  </div>
+                  <div className="project-phone-badge">
+                    <Smartphone size={9} />
+                    <span>{project.platform}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </TiltCard>

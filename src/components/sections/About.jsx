@@ -44,8 +44,8 @@ const About = () => {
             <TiltCard className="about-photo-frame" maxTilt={10}>
               <div className="about-photo-inner">
                 <img
-                  src={MEDIA.profileWorkspace}
-                  alt="Sabarinathan R coding Flutter applications at Nulinz Technology"
+                  src={MEDIA.profileHero}
+                  alt="Sabarinathan R — Senior Flutter Developer"
                   className="about-photo-img"
                   loading="lazy"
                 />
