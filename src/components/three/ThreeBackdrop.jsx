@@ -16,8 +16,35 @@ class CanvasErrorBoundary extends Component {
   }
 }
 
-const ParticleField = ({ count = 240 }) => {
+function createCircleParticleTexture() {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const center = size / 2;
+  const grad = ctx.createRadialGradient(center, center, 0, center, center, center);
+  grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+  grad.addColorStop(0.28, "rgba(255, 255, 255, 0.88)");
+  grad.addColorStop(0.62, "rgba(255, 255, 255, 0.28)");
+  grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(center, center, center, 0, Math.PI * 2);
+  ctx.fill();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+const ParticleField = ({ count = 260 }) => {
   const pointsRef = useRef();
+
+  const circleTexture = useMemo(() => createCircleParticleTexture(), []);
 
   const { positions, colors } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -25,7 +52,7 @@ const ParticleField = ({ count = 240 }) => {
     const palette = [
       new THREE.Color("#00f0ff"),
       new THREE.Color("#3b82f6"),
-      new THREE.Color("#7c3aed"),
+      new THREE.Color("#a855f7"),
       new THREE.Color("#38bdf8"),
     ];
 
@@ -66,10 +93,12 @@ const ParticleField = ({ count = 240 }) => {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.08}
+        size={0.18}
+        map={circleTexture}
         vertexColors
         transparent
-        opacity={0.72}
+        opacity={0.85}
+        alphaTest={0.01}
         sizeAttenuation
         depthWrite={false}
         blending={THREE.AdditiveBlending}
@@ -78,29 +107,27 @@ const ParticleField = ({ count = 240 }) => {
   );
 };
 
-const FloatingCrystal = ({ position, scale = 0.4, speed = 0.6, color = "#00f0ff" }) => {
+const FloatingOrb = ({ position, scale = 0.28, speed = 0.6, color = "#00f0ff" }) => {
   const meshRef = useRef();
 
   useFrame((state) => {
     if (!meshRef.current) return;
     const t = state.clock.getElapsedTime() * speed;
-    meshRef.current.rotation.x = t * 0.5;
-    meshRef.current.rotation.y = t * 0.8;
     meshRef.current.position.y = position[1] + Math.sin(t) * 0.35;
+    meshRef.current.position.x = position[0] + Math.cos(t * 0.7) * 0.15;
   });
 
   return (
     <mesh ref={meshRef} position={position} scale={scale}>
-      <octahedronGeometry args={[1, 0]} />
+      <sphereGeometry args={[1, 24, 24]} />
       <meshStandardMaterial
         color={color}
         emissive={color}
-        emissiveIntensity={0.45}
-        roughness={0.18}
-        metalness={0.8}
+        emissiveIntensity={0.65}
+        roughness={0.15}
+        metalness={0.2}
         transparent
-        opacity={0.32}
-        wireframe={false}
+        opacity={0.28}
       />
     </mesh>
   );
@@ -134,10 +161,10 @@ const ThreeBackdrop = () => {
           <pointLight position={[6, 6, 5]} intensity={1.8} color="#00f0ff" />
           <pointLight position={[-6, -4, 4]} intensity={1.5} color="#2563eb" />
           <ParticleField count={260} />
-          <FloatingCrystal position={[-6.2, 3.2, -2]} scale={0.38} speed={0.55} color="#00f0ff" />
-          <FloatingCrystal position={[6.5, -2.5, -3]} scale={0.46} speed={0.45} color="#3b82f6" />
-          <FloatingCrystal position={[-5.4, -3.6, -2.5]} scale={0.32} speed={0.65} color="#7c3aed" />
-          <FloatingCrystal position={[5.6, 3.8, -3.5]} scale={0.34} speed={0.5} color="#38bdf8" />
+          <FloatingOrb position={[-6.2, 3.2, -2]} scale={0.26} speed={0.55} color="#00f0ff" />
+          <FloatingOrb position={[6.5, -2.5, -3]} scale={0.32} speed={0.45} color="#3b82f6" />
+          <FloatingOrb position={[-5.4, -3.6, -2.5]} scale={0.22} speed={0.65} color="#a855f7" />
+          <FloatingOrb position={[5.6, 3.8, -3.5]} scale={0.24} speed={0.5} color="#38bdf8" />
         </Canvas>
       </CanvasErrorBoundary>
     </div>
