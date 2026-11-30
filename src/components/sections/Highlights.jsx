@@ -25,7 +25,7 @@ const Highlights = () => {
           <div className="highlights-left">
             <div className="highlights-phone-wrap animate-float" aria-hidden="true">
               <img
-                src={MEDIA.heroPhone3D}
+                src={MEDIA.highlightsPhone3D}
                 alt=""
                 className="render-3d-blend highlights-phone-img"
                 loading="lazy"

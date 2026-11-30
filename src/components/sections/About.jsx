@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Building2, Download, GraduationCap, Languages, MapPin } from "lucide-react";
 import { MEDIA, PROFILE } from "../../data/portfolioData";
-import TiltCard from "../ui/TiltCard";
 import "./About.css";
 
 const About = () => {
@@ -38,19 +37,14 @@ const About = () => {
           transition={{ duration: 0.65 }}
           className="glass-panel about-bento"
         >
-          {/* LEFT: Tilted 3D Glass Card with Coding Photo & Cyan Ring */}
+          {/* LEFT: Bespoke 3D Tilted Portrait Frame with Orbital Rings */}
           <div className="about-photo-col">
-            <div className="about-orbital-ring" aria-hidden="true" />
-            <TiltCard className="about-photo-frame" maxTilt={10}>
-              <div className="about-photo-inner">
-                <img
-                  src={MEDIA.profileHero}
-                  alt="Sabarinathan R — Senior Flutter Developer"
-                  className="about-photo-img"
-                  loading="lazy"
-                />
-              </div>
-            </TiltCard>
+            <img
+              src={MEDIA.aboutPortraitFrame3D}
+              alt="Sabarinathan R framed inside 3D glowing cyan orbital rings"
+              className="render-3d-blend about-portrait-3d-img animate-float"
+              loading="lazy"
+            />
           </div>
 
           {/* CENTER: Story */}
@@ -78,7 +72,7 @@ const About = () => {
             </div>
           </div>
 
-          {/* RIGHT: Clean Info Rows + 3D Flutter Laptop Side-by-Side */}
+          {/* RIGHT: Clean Info Rows + 3D Flutter Laptop Pedestal */}
           <div className="about-right-split">
             <div className="about-info-list">
               {details.map((item) => (

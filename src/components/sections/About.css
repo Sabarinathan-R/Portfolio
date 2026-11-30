@@ -6,10 +6,10 @@
 .about-bento {
   position: relative;
   display: grid;
-  grid-template-columns: 230px minmax(0, 1.12fr) minmax(0, 1.15fr);
-  gap: 2rem;
+  grid-template-columns: 265px minmax(0, 1.12fr) minmax(0, 1.18fr);
+  gap: 1.75rem;
   align-items: center;
-  padding: 2rem 2.25rem;
+  padding: 1.85rem 2.15rem;
   overflow: hidden;
   border-color: rgba(56, 189, 248, 0.25);
 }
@@ -32,39 +32,11 @@
   justify-content: center;
 }
 
-.about-orbital-ring {
-  position: absolute;
-  width: 240px;
-  height: 110px;
-  bottom: 10px;
-  border-radius: 50%;
-  border: 2px solid rgba(0, 240, 255, 0.52);
-  box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
-  transform: rotateZ(-10deg) rotateX(62deg);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.about-photo-frame {
-  width: 196px;
-  border-radius: 22px;
-  padding: 4px;
-  background: linear-gradient(145deg, rgba(0, 240, 255, 0.72), rgba(37, 99, 235, 0.5), rgba(124, 58, 237, 0.5));
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 32px rgba(0, 240, 255, 0.22);
-  transform: perspective(800px) rotateY(8deg) rotateZ(-2deg);
-}
-
-.about-photo-inner {
-  border-radius: 18px;
-  overflow: hidden;
-  background: #060f24;
-  aspect-ratio: 3 / 4;
-}
-
-.about-photo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.about-portrait-3d-img {
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(0, 240, 255, 0.22));
 }
 
 .about-story-col {
@@ -100,9 +72,9 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 195px;
+  grid-template-columns: 1fr 205px;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .about-info-list {
@@ -150,19 +122,19 @@
 }
 
 .about-laptop-img {
-  width: 210px;
-  height: 210px;
+  width: 215px;
+  height: 215px;
   object-fit: contain;
 }
 
 @media (max-width: 1180px) {
   .about-bento {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 245px 1fr;
   }
 
   .about-right-split {
     grid-column: 1 / -1;
-    grid-template-columns: 1.4fr 200px;
+    grid-template-columns: 1.4fr 205px;
     padding-top: 0.75rem;
     border-top: 1px solid rgba(56, 189, 248, 0.14);
   }
@@ -175,12 +147,17 @@
     gap: 1.5rem;
   }
 
+  .about-portrait-3d-img {
+    width: 225px;
+    height: 225px;
+  }
+
   .about-right-split {
     grid-template-columns: 1fr;
   }
 
   .about-laptop-img {
-    width: 170px;
-    height: 170px;
+    width: 185px;
+    height: 185px;
   }
 }

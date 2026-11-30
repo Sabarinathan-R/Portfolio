@@ -295,8 +295,8 @@ img {
 /* Blended 3D renders on midnight navy */
 .render-3d-blend {
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(circle at center, #000 56%, transparent 96%);
-  mask-image: radial-gradient(circle at center, #000 56%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, transparent 99%);
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, transparent 99%);
   pointer-events: none;
   user-select: none;
 }

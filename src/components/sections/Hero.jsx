@@ -9,10 +9,9 @@ import {
   Users,
 } from "lucide-react";
 import { MEDIA, PROFILE } from "../../data/portfolioData";
-import HeroOrbit3D from "../three/HeroOrbit3D";
 import TiltCard from "../ui/TiltCard";
 import AnimatedCounter from "../ui/AnimatedCounter";
-import { FlutterLogo, GitHubIcon, InstagramIcon, LinkedInIcon } from "../ui/TechLogo";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "../ui/TechLogo";
 import "./Hero.css";
 
 const StatIcon = ({ type }) => {
@@ -36,7 +35,7 @@ const Hero = () => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * 16, y: ny * 12 });
+    setParallax({ x: nx * 12, y: ny * 10 });
   };
 
   const scrollToSection = (id) => {
@@ -46,7 +45,6 @@ const Hero = () => {
 
   return (
     <section id="home" className="hero-section" onMouseMove={handleMouseMove}>
-      {/* Ambient cinematic energy waves */}
       <div className="hero-glow-wave hero-glow-wave--left" aria-hidden="true" />
       <div className="hero-glow-wave hero-glow-wave--right" aria-hidden="true" />
       <div className="hero-horizon-arc" aria-hidden="true" />
@@ -109,7 +107,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* RIGHT COLUMN — CUTOUT PORTRAIT + 3D RINGS + STAT CARDS */}
+        {/* RIGHT COLUMN — BESPOKE 3D HERO CENTERPIECE ARTWORK + STAT CARDS */}
         <motion.div
           className="hero-right"
           initial={{ opacity: 0, scale: 0.96 }}
@@ -119,56 +117,14 @@ const Hero = () => {
           <div
             className="hero-stage"
             style={{
-              transform: `translate3d(${parallax.x * 0.4}px, ${parallax.y * 0.4}px, 0)`,
+              transform: `perspective(1200px) rotateY(${(parallax.x * 0.35).toFixed(2)}deg) rotateX(${(-parallax.y * 0.35).toFixed(2)}deg)`,
             }}
           >
-            {/* Three.js rotating orbital energy rings */}
-            <HeroOrbit3D />
-
-            {/* Radial electric-blue & cyan aura behind portrait */}
-            <div className="hero-portrait-aura" aria-hidden="true" />
-
-            {/* Giant glowing 3D Flutter emblem behind portrait */}
-            <div
-              className="hero-flutter-backdrop animate-float"
-              style={{
-                transform: `translate3d(${-parallax.x * 0.6}px, ${-parallax.y * 0.6}px, 0) rotate(-6deg)`,
-              }}
-              aria-hidden="true"
-            >
-              <FlutterLogo size={170} />
-            </div>
-
-            {/* Clean studio cutout of Sabarinathan's authentic photo */}
-            <div className="hero-cutout-wrap">
-              <img
-                src={MEDIA.profileHeroCutout}
-                alt="Sabarinathan R — Senior Flutter Developer"
-                className="hero-cutout-img"
-              />
-              {/* Front cyan orbital light arc */}
-              <div className="hero-front-energy-ring" aria-hidden="true" />
-            </div>
-
-            {/* Floating tilted 3D smartphone mockup */}
-            <div
-              className="hero-floating-phone animate-float"
-              style={{
-                transform: `translate3d(${parallax.x * 0.75}px, ${parallax.y * 0.75}px, 30px)`,
-              }}
-              aria-hidden="true"
-            >
-              <img
-                src={MEDIA.heroPhone3D}
-                alt=""
-                className="render-3d-blend hero-phone-img"
-              />
-            </div>
-
-            {/* Floating translucent 3D crystal cubes matching reference */}
-            <span className="hero-crystal hero-crystal--top" aria-hidden="true" />
-            <span className="hero-crystal hero-crystal--mid" aria-hidden="true" />
-            <span className="hero-crystal hero-crystal--low" aria-hidden="true" />
+            <img
+              src={MEDIA.heroCenterpiece3D}
+              alt="Sabarinathan R — Senior Flutter Developer 3D portrait with Flutter emblem and glowing orbital energy rings"
+              className="hero-artwork-img"
+            />
           </div>
 
           {/* 3D Glassmorphism Statistics Column */}

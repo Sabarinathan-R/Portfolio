@@ -1,12 +1,13 @@
 import profileHero from "../assets/profile1.webp";
-import profileHeroCutout from "../assets/generated/profile-hero-cutout.png";
 import profileWorkspace from "../assets/profile.webp";
 import resumePdf from "../assets/Sabarinathan_R Resume.pdf";
 
-import heroPhone3D from "../assets/generated/hero-phone-3d.jpg";
+import heroCenterpiece3D from "../assets/generated/hero-centerpiece-3d.jpg";
+import aboutPortraitFrame3D from "../assets/generated/about-portrait-frame-3d.jpg";
 import aboutLaptop3D from "../assets/generated/about-laptop-3d.jpg";
 import experienceBriefcase3D from "../assets/generated/experience-briefcase-3d.jpg";
 import achievementsTrophy3D from "../assets/generated/achievements-trophy-3d.jpg";
+import highlightsPhone3D from "../assets/generated/highlights-phone-3d.jpg";
 import contactPlane3D from "../assets/generated/contact-plane-3d.jpg";
 
 import {
@@ -37,13 +38,14 @@ import {
 
 export const MEDIA = {
   profileHero,
-  profileHeroCutout,
   profileWorkspace,
   resumePdf,
-  heroPhone3D,
+  heroCenterpiece3D,
+  aboutPortraitFrame3D,
   aboutLaptop3D,
   experienceBriefcase3D,
   achievementsTrophy3D,
+  highlightsPhone3D,
   contactPlane3D,
 };
 
