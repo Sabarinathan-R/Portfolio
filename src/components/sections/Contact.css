@@ -210,6 +210,24 @@
     grid-template-columns: 1fr;
   }
 
+  .contact-intro-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-intro {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .contact-info-col {
+    align-items: center;
+  }
+
+  .contact-social-row {
+    justify-content: center;
+  }
+
   .contact-form-panel {
     grid-column: auto;
   }

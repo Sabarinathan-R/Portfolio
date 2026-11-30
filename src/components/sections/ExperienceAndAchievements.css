@@ -275,6 +275,21 @@
     text-align: center;
   }
 
+  .exp-subtitle,
+  .exp-node-desc {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .ach-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ach-extra-pills {
+    justify-content: center;
+  }
+
   .exp-timeline-line {
     top: 8px;
     bottom: 12px;

@@ -583,6 +583,23 @@
     padding: 1.05rem;
   }
 
+  .project-desc,
+  .project-modal-desc {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .project-modal-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .project-modal-metrics,
+  .project-modal-stacks,
+  .project-modal-links {
+    justify-content: center;
+  }
+
   .project-phone-mockup {
     width: 86px;
     height: 144px;

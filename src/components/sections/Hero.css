@@ -278,6 +278,21 @@
     min-height: auto;
   }
 
+  .hero-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-description {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .hero-cta-row,
+  .hero-socials {
+    justify-content: center;
+  }
+
   .hero-artwork-img {
     width: 100%;
     max-width: 350px;

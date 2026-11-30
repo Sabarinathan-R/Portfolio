@@ -147,6 +147,21 @@
     gap: 1.4rem;
   }
 
+  .about-story-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-paragraph {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .about-actions {
+    display: flex;
+    justify-content: center;
+  }
+
   .about-portrait-3d-img {
     width: min(245px, 76vw);
     height: auto;

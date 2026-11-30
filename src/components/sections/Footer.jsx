@@ -1,6 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
-import { FlutterLogo, GitHubIcon, InstagramIcon, LinkedInIcon, SRMonogram } from "../ui/TechLogo";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, SRMonogram } from "../ui/TechLogo";
 import "./Footer.css";
 
 const Footer = () => {
@@ -19,11 +19,6 @@ const Footer = () => {
               &copy; {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
             </div>
           </div>
-        </div>
-
-        <div className="footer-mid">
-          <FlutterLogo size={18} />
-          <span>Crafted with Flutter Spirit &amp; Interactive 3D Web Tech</span>
         </div>
 
         <div className="footer-right">

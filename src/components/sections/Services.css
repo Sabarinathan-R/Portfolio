@@ -91,6 +91,17 @@
 }
 
 @media (max-width: 720px) {
+  .services-intro {
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-sub,
+  .service-desc {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
   .services-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
