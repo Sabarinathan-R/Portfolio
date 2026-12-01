@@ -17,7 +17,7 @@ const ExperienceAndAchievements = () => {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65 }}
         >
-          <div className="exp-briefcase-col" aria-hidden="true">
+          <div className="exp-briefcase-col" data-parallax-depth="22" aria-hidden="true">
             <img
               src={MEDIA.experienceBriefcase3D}
               alt=""
@@ -127,7 +127,7 @@ const ExperienceAndAchievements = () => {
             </div>
           </div>
 
-          <div className="ach-trophy-col" aria-hidden="true">
+          <div className="ach-trophy-col" data-parallax-depth="-22" aria-hidden="true">
             <img
               src={MEDIA.achievementsTrophy3D}
               alt=""

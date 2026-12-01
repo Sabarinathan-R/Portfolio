@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useParallaxEffects } from "./hooks/useParallaxEffects";
 import ThreeBackdrop from "./components/three/ThreeBackdrop";
 import NeonWaveDivider from "./components/ui/NeonWaveDivider";
 import Navbar from "./components/sections/Navbar";
@@ -18,6 +19,8 @@ import Footer from "./components/sections/Footer";
 gsap.registerPlugin(ScrollTrigger);
 
 const App = () => {
+  useParallaxEffects();
+
   useEffect(() => {
     const prefersReduced =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

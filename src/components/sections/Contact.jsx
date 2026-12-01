@@ -307,7 +307,7 @@ const Contact = () => {
         </TiltCard>
 
         {/* COL 4: 3D PAPER PLANE ON HOLOGRAPHIC PEDESTAL */}
-        <div className="contact-visual-col" aria-hidden="true">
+        <div className="contact-visual-col" data-parallax-depth="-26" aria-hidden="true">
           <img
             src={MEDIA.contactPlane3D}
             alt=""

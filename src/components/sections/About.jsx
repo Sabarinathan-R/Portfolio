@@ -38,7 +38,7 @@ const About = () => {
           className="glass-panel about-bento"
         >
           {/* LEFT: Bespoke 3D Tilted Portrait Frame with Orbital Rings */}
-          <div className="about-photo-col">
+          <div className="about-photo-col" data-parallax-depth="24">
             <img
               src={MEDIA.aboutPortraitFrame3D}
               alt="Sabarinathan R framed inside 3D glowing cyan orbital rings"
@@ -86,11 +86,11 @@ const About = () => {
               ))}
             </div>
 
-            <div className="about-laptop-wrap animate-float" aria-hidden="true">
+            <div className="about-laptop-wrap" data-parallax-depth="-22" aria-hidden="true">
               <img
                 src={MEDIA.aboutLaptop3D}
                 alt=""
-                className="render-3d-blend about-laptop-img"
+                className="render-3d-blend about-laptop-img animate-float"
                 loading="lazy"
               />
             </div>

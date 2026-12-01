@@ -45,17 +45,32 @@ const Hero = () => {
 
   return (
     <section id="home" className="hero-section" onMouseMove={handleMouseMove}>
-      <div className="hero-glow-wave hero-glow-wave--left" aria-hidden="true" />
-      <div className="hero-glow-wave hero-glow-wave--right" aria-hidden="true" />
+      <div
+        className="hero-glow-wave hero-glow-wave--left"
+        style={{ transform: `translate3d(${-parallax.x * 1.4}px, ${-parallax.y * 1.2}px, 0)` }}
+        aria-hidden="true"
+      />
+      <div
+        className="hero-glow-wave hero-glow-wave--right"
+        style={{ transform: `translate3d(${parallax.x * 1.5}px, ${parallax.y * 1.3}px, 0)` }}
+        aria-hidden="true"
+      />
 
       <div className="container-xl hero-grid">
         {/* LEFT COLUMN */}
-        <motion.div
-          className="hero-left"
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div data-parallax="hero-left">
+          <div
+            style={{
+              transform: `translate3d(${(-parallax.x * 0.35).toFixed(2)}px, ${(-parallax.y * 0.25).toFixed(2)}px, 0)`,
+              transition: "transform 0.22s ease-out",
+            }}
+          >
+            <motion.div
+              className="hero-left"
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            >
           <div className="hero-greeting">
             <span aria-hidden="true">👋</span>
             <span>{PROFILE.greeting}</span>
@@ -104,7 +119,9 @@ const Hero = () => {
               </a>
             ))}
           </div>
-        </motion.div>
+            </motion.div>
+          </div>
+        </div>
 
         {/* RIGHT COLUMN — BESPOKE 3D HERO CENTERPIECE ARTWORK + STAT CARDS */}
         <motion.div
@@ -113,21 +130,23 @@ const Hero = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div
-            className="hero-stage"
-            style={{
-              transform: `perspective(1200px) rotateY(${(parallax.x * 0.35).toFixed(2)}deg) rotateX(${(-parallax.y * 0.35).toFixed(2)}deg)`,
-            }}
-          >
-            <img
-              src={MEDIA.heroCenterpiece3D}
-              alt="Sabarinathan R — Senior Flutter Developer 3D portrait with Flutter emblem and glowing orbital energy rings"
-              className="hero-artwork-img"
-            />
+          <div className="hero-stage-parallax" data-parallax="hero-stage">
+            <div
+              className="hero-stage"
+              style={{
+                transform: `perspective(1200px) translate3d(${(parallax.x * 0.65).toFixed(2)}px, ${(parallax.y * 0.5).toFixed(2)}px, 0) rotateY(${(parallax.x * 0.45).toFixed(2)}deg) rotateX(${(-parallax.y * 0.4).toFixed(2)}deg)`,
+              }}
+            >
+              <img
+                src={MEDIA.heroCenterpiece3D}
+                alt="Sabarinathan R — Senior Flutter Developer 3D portrait with Flutter emblem and glowing orbital energy rings"
+                className="hero-artwork-img"
+              />
+            </div>
           </div>
 
           {/* 3D Glassmorphism Statistics Column */}
-          <div className="hero-stats-col">
+          <div className="hero-stats-col" data-parallax="hero-stats">
             {PROFILE.heroStats.map((stat, idx) => (
               <motion.div
                 key={stat.label}

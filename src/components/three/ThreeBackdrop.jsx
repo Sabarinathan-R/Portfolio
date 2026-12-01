@@ -72,8 +72,10 @@ const ParticleField = ({ count = 260 }) => {
   useFrame((state) => {
     if (!pointsRef.current) return;
     const t = state.clock.getElapsedTime();
-    pointsRef.current.rotation.y = t * 0.025 + state.pointer.x * 0.08;
+    const scrollOffset = typeof window !== "undefined" ? window.scrollY * 0.0008 : 0;
+    pointsRef.current.rotation.y = t * 0.025 + state.pointer.x * 0.08 + scrollOffset * 0.35;
     pointsRef.current.rotation.x = Math.sin(t * 0.15) * 0.04 + state.pointer.y * 0.05;
+    pointsRef.current.position.y = -scrollOffset * 0.8;
   });
 
   return (

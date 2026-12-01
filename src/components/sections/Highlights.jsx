@@ -39,11 +39,11 @@ const Highlights = () => {
           onBlur={() => setPaused(false)}
         >
           <div className="highlights-left">
-            <div className="highlights-phone-wrap animate-float" aria-hidden="true">
+            <div className="highlights-phone-wrap" data-parallax-depth="20" aria-hidden="true">
               <img
                 src={MEDIA.highlightsPhone3D}
                 alt=""
-                className="render-3d-blend highlights-phone-img"
+                className="render-3d-blend highlights-phone-img animate-float"
                 loading="lazy"
               />
             </div>
