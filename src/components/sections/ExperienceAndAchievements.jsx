@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, Briefcase, Code2, GraduationCap, Layers, Star, Users } from "lucide-react";
+import { Award, Briefcase, Layers, Rocket, Star, Users } from "lucide-react";
 import { ACHIEVEMENTS, EXPERIENCE_TIMELINE, MEDIA } from "../../data/portfolioData";
 import AnimatedCounter from "../ui/AnimatedCounter";
 import TiltCard from "../ui/TiltCard";
@@ -65,13 +65,13 @@ const ExperienceAndAchievements = () => {
                     )}
                     {idx === 1 && (
                       <span className="exp-node-badge">
-                        <Code2 size={11} />
+                        <Users size={11} />
                         <span>{item.badge}</span>
                       </span>
                     )}
                     {idx === 2 && (
                       <span className="exp-node-badge">
-                        <GraduationCap size={11} />
+                        <Rocket size={11} />
                         <span>{item.badge}</span>
                       </span>
                     )}
