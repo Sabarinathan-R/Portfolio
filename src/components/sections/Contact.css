@@ -40,6 +40,31 @@
   gap: 0.95rem;
 }
 
+.contact-email-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-copy-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan-soft);
+  background: rgba(14, 34, 78, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.contact-copy-btn:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
 .contact-line-item {
   display: flex;
   align-items: center;

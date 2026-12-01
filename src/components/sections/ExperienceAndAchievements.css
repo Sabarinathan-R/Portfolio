@@ -110,6 +110,12 @@
   flex-shrink: 0;
 }
 
+.exp-milestone:first-child .exp-node-dot {
+  box-shadow:
+    0 0 0 4px rgba(0, 240, 255, 0.18),
+    0 0 16px var(--cyan);
+}
+
 .exp-node-period {
   font-family: var(--font-mono);
   font-size: 0.72rem;

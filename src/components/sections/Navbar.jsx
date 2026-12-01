@@ -17,10 +17,16 @@ const NAV_ITEMS = [
 const Navbar = () => {
   const [activeId, setActiveId] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => {
+      const sy = window.scrollY;
+      setScrolled(sy > 36);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (sy / maxScroll) * 100)) : 0);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
@@ -129,6 +135,13 @@ const Navbar = () => {
           </a>
         </div>
       )}
+
+      <div className="navbar-progress-track" aria-hidden="true">
+        <div
+          className="navbar-progress-fill"
+          style={{ width: `${scrollProgress.toFixed(1)}%` }}
+        />
+      </div>
     </header>
   );
 };

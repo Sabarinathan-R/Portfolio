@@ -3,7 +3,9 @@ import emailjs from "@emailjs/browser";
 import {
   AlertCircle,
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
   Mail,
   MapPin,
   Phone,
@@ -25,6 +27,17 @@ const Contact = () => {
   });
   const [status, setStatus] = useState({ type: "idle", text: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked in non-secure context; mailto link still works
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -123,12 +136,23 @@ const Contact = () => {
 
         {/* COL 2: DIRECT CONTACT DETAILS */}
         <div className="contact-info-col">
-          <a href={`mailto:${PROFILE.email}`} className="contact-line-item">
-            <span className="contact-icon-box">
-              <Mail size={17} />
-            </span>
-            <span>{PROFILE.email}</span>
-          </a>
+          <div className="contact-email-row">
+            <a href={`mailto:${PROFILE.email}`} className="contact-line-item">
+              <span className="contact-icon-box">
+                <Mail size={17} />
+              </span>
+              <span>{PROFILE.email}</span>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="contact-copy-btn"
+              aria-label="Copy email address"
+              title={copied ? "Copied!" : "Copy email"}
+            >
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+            </button>
+          </div>
 
           <div className="contact-line-item">
             <span className="contact-icon-box">

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { BadgeCheck, ChevronLeft, ChevronRight, Shield } from "lucide-react";
 import { CERTIFICATIONS_AND_HIGHLIGHTS, MEDIA } from "../../data/portfolioData";
 import TiltCard from "../ui/TiltCard";
@@ -7,6 +7,16 @@ import "./Highlights.css";
 
 const Highlights = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      setActiveIndex((i) => (i + 1) % CERTIFICATIONS_AND_HIGHLIGHTS.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [paused]);
 
   const prev = () => {
     setActiveIndex((i) => (i === 0 ? CERTIFICATIONS_AND_HIGHLIGHTS.length - 1 : i - 1));
@@ -21,7 +31,13 @@ const Highlights = () => {
   return (
     <section id="highlights" className="section-wrap">
       <div className="container-xl">
-        <div className="highlights-shell glass-panel">
+        <div
+          className="highlights-shell glass-panel"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
           <div className="highlights-left">
             <div className="highlights-phone-wrap animate-float" aria-hidden="true">
               <img
@@ -38,7 +54,7 @@ const Highlights = () => {
                 <span>Verified Highlights</span>
               </span>
               <h2 className="highlights-title">
-                Certifications &amp; <span className="gradient-text">Recognition</span>
+                Certifications &amp; <span className="hero-name-cyan">Recognition</span>
               </h2>
               <p className="highlights-sub">
                 Verified credentials, engineering promotions, and industry simulations backing production mobile delivery.
@@ -57,23 +73,27 @@ const Highlights = () => {
                 <ChevronLeft size={18} />
               </button>
 
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.35 }}
-                style={{ flex: 1 }}
-              >
-                <TiltCard className="highlight-spotlight-card" maxTilt={6}>
-                  <div className="highlight-badge">
-                    <BadgeCheck size={15} />
-                    <span>{current.badge}</span>
-                  </div>
-                  <h3 className="highlight-card-title">{current.title}</h3>
-                  <div className="highlight-issuer">{current.issuer}</div>
-                  <p className="highlight-card-desc">{current.description}</p>
-                </TiltCard>
-              </motion.div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -14 }}
+                    transition={{ duration: 0.28 }}
+                  >
+                    <TiltCard className="highlight-spotlight-card" maxTilt={6}>
+                      <div className="highlight-badge">
+                        <BadgeCheck size={15} />
+                        <span>{current.badge}</span>
+                      </div>
+                      <h3 className="highlight-card-title">{current.title}</h3>
+                      <div className="highlight-issuer">{current.issuer}</div>
+                      <p className="highlight-card-desc">{current.description}</p>
+                    </TiltCard>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
               <button
                 type="button"

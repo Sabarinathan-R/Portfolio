@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Search,
   Smartphone,
   X,
 } from "lucide-react";
@@ -27,7 +28,18 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
         }}
       >
         <div className="project-card-bottom-glow" aria-hidden="true" />
-        <div className="project-card-grid">
+        <div
+          className="project-card-grid"
+          role="button"
+          tabIndex={0}
+          aria-label={`View ${project.name} details`}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onSelect(project);
+            }
+          }}
+        >
           {/* LEFT INFO — CLEAN LIKE REFERENCE */}
           <div className="project-card-info">
             <h3 className="project-title">{project.name}</h3>
@@ -253,13 +265,25 @@ const ProjectDetailModal = ({ project, onClose }) => {
 
 const AllProjectsModal = ({ open, onClose, onSelect }) => {
   const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
 
   if (!open) return null;
 
+  const q = query.trim().toLowerCase();
   const filtered = ALL_PROJECTS.filter((p) => {
-    if (filter === "All") return true;
-    if (filter === "Android") return Boolean(p.androidLink);
-    return Boolean(p.iosLink);
+    const matchesPlatform =
+      filter === "All"
+        ? true
+        : filter === "Android"
+          ? Boolean(p.androidLink)
+          : Boolean(p.iosLink);
+    if (!matchesPlatform) return false;
+    if (!q) return true;
+    return (
+      p.name.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      p.stacks.some((s) => s.toLowerCase().includes(q))
+    );
   });
 
   return (
@@ -283,17 +307,29 @@ const AllProjectsModal = ({ open, onClose, onSelect }) => {
             <span className="section-pill">Complete Portfolio</span>
             <h3 className="skills-modal-title">All Delivered Mobile Apps ({filtered.length})</h3>
           </div>
-          <div className="all-projects-filters">
-            {["All", "Android", "iOS"].map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setFilter(tab)}
-                className={`filter-chip ${filter === tab ? "filter-chip--active" : ""}`}
-              >
-                {tab}
-              </button>
-            ))}
+          <div className="all-projects-controls">
+            <label className="all-projects-search">
+              <Search size={15} />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search apps or tech..."
+                aria-label="Search delivered mobile apps"
+              />
+            </label>
+            <div className="all-projects-filters">
+              {["All", "Android", "iOS"].map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  className={`filter-chip ${filter === tab ? "filter-chip--active" : ""}`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -137,7 +137,7 @@ const Hero = () => {
               >
                 <TiltCard className="glass-panel glass-panel--interactive hero-stat-card" maxTilt={10}>
                   <div className="hero-stat-inner">
-                    <div className="hero-stat-icon">
+                    <div className={`hero-stat-icon hero-stat-icon--${stat.icon}`}>
                       <StatIcon type={stat.icon} />
                     </div>
                     <div>
