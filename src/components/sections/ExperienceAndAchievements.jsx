@@ -10,14 +10,21 @@ const ExperienceAndAchievements = () => {
     <section id="experience" className="section-wrap exp-ach-section">
       <div className="container-xl exp-ach-grid">
         {/* LEFT PANEL: 3D BRIEFCASE LEFT + PROFESSIONAL EXPERIENCE TIMELINE */}
-        <motion.div
-          className="glass-panel exp-panel"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
-        >
-          <div className="exp-briefcase-col" data-parallax-depth="22" aria-hidden="true">
+        <div data-parallax-card="true" style={{ height: "100%" }}>
+          <motion.div
+            className="glass-panel exp-panel"
+            style={{ height: "100%" }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65 }}
+          >
+            <div
+              className="exp-briefcase-col"
+              data-parallax-depth="52"
+              data-parallax-rotate="6"
+              aria-hidden="true"
+            >
             <img
               src={MEDIA.experienceBriefcase3D}
               alt=""
@@ -80,17 +87,20 @@ const ExperienceAndAchievements = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* RIGHT PANEL: ACHIEVEMENTS + 3D TROPHY RIGHT */}
-        <motion.div
-          id="achievements"
-          className="glass-panel ach-panel"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-        >
+        <div data-parallax-card="true" style={{ height: "100%" }}>
+          <motion.div
+            id="achievements"
+            className="glass-panel ach-panel"
+            style={{ height: "100%" }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1 }}
+          >
           <div className="ach-content">
             <span className="section-pill">Achievements</span>
             <h2 className="exp-title">
@@ -127,7 +137,12 @@ const ExperienceAndAchievements = () => {
             </div>
           </div>
 
-          <div className="ach-trophy-col" data-parallax-depth="-22" aria-hidden="true">
+          <div
+            className="ach-trophy-col"
+            data-parallax-depth="-48"
+            data-parallax-rotate="-5"
+            aria-hidden="true"
+          >
             <img
               src={MEDIA.achievementsTrophy3D}
               alt=""
@@ -135,7 +150,8 @@ const ExperienceAndAchievements = () => {
               loading="lazy"
             />
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

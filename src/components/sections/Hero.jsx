@@ -35,7 +35,7 @@ const Hero = () => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * 12, y: ny * 10 });
+    setParallax({ x: nx * 24, y: ny * 18 });
   };
 
   const scrollToSection = (id) => {
@@ -134,7 +134,7 @@ const Hero = () => {
             <div
               className="hero-stage"
               style={{
-                transform: `perspective(1200px) translate3d(${(parallax.x * 0.65).toFixed(2)}px, ${(parallax.y * 0.5).toFixed(2)}px, 0) rotateY(${(parallax.x * 0.45).toFixed(2)}deg) rotateX(${(-parallax.y * 0.4).toFixed(2)}deg)`,
+                transform: `perspective(1200px) translate3d(${(parallax.x * 0.85).toFixed(2)}px, ${(parallax.y * 0.68).toFixed(2)}px, 0) rotateY(${(parallax.x * 0.48).toFixed(2)}deg) rotateX(${(-parallax.y * 0.44).toFixed(2)}deg)`,
               }}
             >
               <img
@@ -148,26 +148,33 @@ const Hero = () => {
           {/* 3D Glassmorphism Statistics Column */}
           <div className="hero-stats-col" data-parallax="hero-stats">
             {PROFILE.heroStats.map((stat, idx) => (
-              <motion.div
+              <div
                 key={stat.label}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.55, delay: 0.22 + idx * 0.1 }}
+                style={{
+                  transform: `translate3d(${(-parallax.x * (0.28 + idx * 0.14)).toFixed(2)}px, ${(-parallax.y * (0.2 + idx * 0.1)).toFixed(2)}px, 0)`,
+                  transition: "transform 0.2s ease-out",
+                }}
               >
-                <TiltCard className="glass-panel glass-panel--interactive hero-stat-card" maxTilt={10}>
-                  <div className="hero-stat-inner">
-                    <div className={`hero-stat-icon hero-stat-icon--${stat.icon}`}>
-                      <StatIcon type={stat.icon} />
-                    </div>
-                    <div>
-                      <div className="hero-stat-value">
-                        <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                <motion.div
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.55, delay: 0.22 + idx * 0.1 }}
+                >
+                  <TiltCard className="glass-panel glass-panel--interactive hero-stat-card" maxTilt={10}>
+                    <div className="hero-stat-inner">
+                      <div className={`hero-stat-icon hero-stat-icon--${stat.icon}`}>
+                        <StatIcon type={stat.icon} />
                       </div>
-                      <div className="hero-stat-label">{stat.label}</div>
+                      <div>
+                        <div className="hero-stat-value">
+                          <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                        </div>
+                        <div className="hero-stat-label">{stat.label}</div>
+                      </div>
                     </div>
-                  </div>
-                </TiltCard>
-              </motion.div>
+                  </TiltCard>
+                </motion.div>
+              </div>
             ))}
 
             <div className="hero-motto">

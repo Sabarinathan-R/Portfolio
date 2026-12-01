@@ -35,21 +35,23 @@ const Services = () => {
 
         <div className="services-row">
           {SERVICES.map((service, idx) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.07 }}
-            >
-              <TiltCard className="glass-panel glass-panel--interactive service-card" maxTilt={10}>
-                <div className="service-icon-orb">
-                  <ServiceIcon name={service.icon} />
-                </div>
-                <h3 className="service-title">{service.title}</h3>
-                <p className="service-desc">{service.description}</p>
-              </TiltCard>
-            </motion.div>
+            <div key={service.id} data-parallax-stagger="true" style={{ height: "100%" }}>
+              <motion.div
+                style={{ height: "100%" }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.07 }}
+              >
+                <TiltCard className="glass-panel glass-panel--interactive service-card" maxTilt={10}>
+                  <div className="service-icon-orb">
+                    <ServiceIcon name={service.icon} />
+                  </div>
+                  <h3 className="service-title">{service.title}</h3>
+                  <p className="service-desc">{service.description}</p>
+                </TiltCard>
+              </motion.div>
+            </div>
           ))}
         </div>
       </div>

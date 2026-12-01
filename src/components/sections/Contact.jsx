@@ -205,7 +205,8 @@ const Contact = () => {
         </div>
 
         {/* COL 3: GLASS FORM */}
-        <TiltCard className="glass-panel contact-form-panel" maxTilt={4}>
+        <div data-parallax-card="true">
+          <TiltCard className="glass-panel contact-form-panel" maxTilt={4}>
           <form ref={formRef} onSubmit={handleSubmit} className="contact-form" noValidate>
             <div className="contact-form-row">
               <div className="contact-field">
@@ -304,10 +305,16 @@ const Contact = () => {
               </a>
             </div>
           </form>
-        </TiltCard>
+          </TiltCard>
+        </div>
 
         {/* COL 4: 3D PAPER PLANE ON HOLOGRAPHIC PEDESTAL */}
-        <div className="contact-visual-col" data-parallax-depth="-26" aria-hidden="true">
+        <div
+          className="contact-visual-col"
+          data-parallax-depth="-64"
+          data-parallax-rotate="8"
+          aria-hidden="true"
+        >
           <img
             src={MEDIA.contactPlane3D}
             alt=""

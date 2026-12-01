@@ -33,13 +33,19 @@ const Highlights = () => {
       <div className="container-xl">
         <div
           className="highlights-shell glass-panel"
+          data-parallax-card="true"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
           <div className="highlights-left">
-            <div className="highlights-phone-wrap" data-parallax-depth="20" aria-hidden="true">
+            <div
+              className="highlights-phone-wrap"
+              data-parallax-depth="50"
+              data-parallax-rotate="7"
+              aria-hidden="true"
+            >
               <img
                 src={MEDIA.highlightsPhone3D}
                 alt=""

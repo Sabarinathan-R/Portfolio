@@ -37,7 +37,7 @@ const TechShowcase = () => {
         </div>
 
         {/* SINGLE SLEEK FROSTED STRIP WITH FLANKING ARROWS LIKE REFERENCE */}
-        <div className="tech-strip-shell glass-panel">
+        <div className="tech-strip-shell glass-panel" data-parallax-card="true">
           <button
             type="button"
             className="marquee-circle-btn tech-edge-arrow tech-edge-arrow--left"

@@ -41,10 +41,20 @@ function createCircleParticleTexture() {
   return texture;
 }
 
-const ParticleField = ({ count = 260 }) => {
+const ParticlePlane = ({
+  count,
+  spreadX,
+  spreadY,
+  zMin,
+  zMax,
+  size,
+  opacity,
+  scrollFactor,
+  pointerFactor,
+  spinSpeed,
+  circleTexture,
+}) => {
   const pointsRef = useRef();
-
-  const circleTexture = useMemo(() => createCircleParticleTexture(), []);
 
   const { positions, colors } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -57,9 +67,9 @@ const ParticleField = ({ count = 260 }) => {
     ];
 
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 26;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+      pos[i * 3] = (Math.random() - 0.5) * spreadX;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * spreadY;
+      pos[i * 3 + 2] = zMin + Math.random() * (zMax - zMin);
 
       const c = palette[i % palette.length];
       col[i * 3] = c.r;
@@ -67,39 +77,34 @@ const ParticleField = ({ count = 260 }) => {
       col[i * 3 + 2] = c.b;
     }
     return { positions: pos, colors: col };
-  }, [count]);
+  }, [count, spreadX, spreadY, zMin, zMax]);
 
   useFrame((state) => {
     if (!pointsRef.current) return;
     const t = state.clock.getElapsedTime();
-    const scrollOffset = typeof window !== "undefined" ? window.scrollY * 0.0008 : 0;
-    pointsRef.current.rotation.y = t * 0.025 + state.pointer.x * 0.08 + scrollOffset * 0.35;
-    pointsRef.current.rotation.x = Math.sin(t * 0.15) * 0.04 + state.pointer.y * 0.05;
-    pointsRef.current.position.y = -scrollOffset * 0.8;
+    const scrollY = typeof window !== "undefined" ? window.scrollY : 0;
+
+    const targetX = state.pointer.x * pointerFactor;
+    const targetY = state.pointer.y * pointerFactor * 0.7 + scrollY * scrollFactor;
+
+    pointsRef.current.position.x = THREE.MathUtils.lerp(pointsRef.current.position.x, targetX, 0.06);
+    pointsRef.current.position.y = THREE.MathUtils.lerp(pointsRef.current.position.y, targetY, 0.08);
+    pointsRef.current.rotation.y = t * spinSpeed + state.pointer.x * 0.06;
+    pointsRef.current.rotation.x = Math.sin(t * 0.14) * 0.04;
   });
 
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={positions}
-          itemSize={3}
-        />
-        <bufferAttribute
-          attach="attributes-color"
-          count={count}
-          array={colors}
-          itemSize={3}
-        />
+        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.18}
+        size={size}
         map={circleTexture}
         vertexColors
         transparent
-        opacity={0.85}
+        opacity={opacity}
         alphaTest={0.01}
         sizeAttenuation
         depthWrite={false}
@@ -109,14 +114,18 @@ const ParticleField = ({ count = 260 }) => {
   );
 };
 
-const FloatingOrb = ({ position, scale = 0.28, speed = 0.6, color = "#00f0ff" }) => {
+const FloatingOrb = ({ position, scale = 0.28, speed = 0.6, scrollSpeed = 0.002, color = "#00f0ff" }) => {
   const meshRef = useRef();
 
   useFrame((state) => {
     if (!meshRef.current) return;
     const t = state.clock.getElapsedTime() * speed;
-    meshRef.current.position.y = position[1] + Math.sin(t) * 0.35;
-    meshRef.current.position.x = position[0] + Math.cos(t * 0.7) * 0.15;
+    const scrollY = typeof window !== "undefined" ? window.scrollY : 0;
+    const targetY = position[1] + Math.sin(t) * 0.4 + scrollY * scrollSpeed;
+    const targetX = position[0] + Math.cos(t * 0.7) * 0.22 + state.pointer.x * 0.55;
+
+    meshRef.current.position.y = THREE.MathUtils.lerp(meshRef.current.position.y, targetY, 0.07);
+    meshRef.current.position.x = THREE.MathUtils.lerp(meshRef.current.position.x, targetX, 0.07);
   });
 
   return (
@@ -125,13 +134,96 @@ const FloatingOrb = ({ position, scale = 0.28, speed = 0.6, color = "#00f0ff" })
       <meshStandardMaterial
         color={color}
         emissive={color}
-        emissiveIntensity={0.65}
+        emissiveIntensity={0.75}
         roughness={0.15}
         metalness={0.2}
         transparent
-        opacity={0.28}
+        opacity={0.3}
       />
     </mesh>
+  );
+};
+
+const CameraRig = () => {
+  useFrame((state) => {
+    const scrollRatio =
+      typeof window !== "undefined" && document.documentElement.scrollHeight > window.innerHeight
+        ? window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)
+        : 0;
+
+    const targetX = state.pointer.x * 0.45;
+    const targetY = -state.pointer.y * 0.35;
+    const targetZ = 9 - scrollRatio * 1.15;
+
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, 0.05);
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, 0.05);
+    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetZ, 0.05);
+    state.camera.lookAt(0, 0, 0);
+  });
+
+  return null;
+};
+
+const ThreeSceneContent = () => {
+  const circleTexture = useMemo(() => createCircleParticleTexture(), []);
+
+  return (
+    <>
+      <ambientLight intensity={0.45} />
+      <pointLight position={[6, 6, 5]} intensity={1.8} color="#00f0ff" />
+      <pointLight position={[-6, -4, 4]} intensity={1.5} color="#2563eb" />
+      <CameraRig />
+
+      {/* Deep background star plane (slow parallax) */}
+      <ParticlePlane
+        count={160}
+        spreadX={34}
+        spreadY={34}
+        zMin={-9}
+        zMax={-4}
+        size={0.13}
+        opacity={0.62}
+        scrollFactor={0.0007}
+        pointerFactor={0.25}
+        spinSpeed={0.012}
+        circleTexture={circleTexture}
+      />
+
+      {/* Midground cosmic particle plane */}
+      <ParticlePlane
+        count={140}
+        spreadX={26}
+        spreadY={28}
+        zMin={-4}
+        zMax={1}
+        size={0.19}
+        opacity={0.82}
+        scrollFactor={0.0018}
+        pointerFactor={0.6}
+        spinSpeed={0.022}
+        circleTexture={circleTexture}
+      />
+
+      {/* Foreground fast bokeh plane */}
+      <ParticlePlane
+        count={65}
+        spreadX={22}
+        spreadY={26}
+        zMin={1.5}
+        zMax={4.5}
+        size={0.26}
+        opacity={0.65}
+        scrollFactor={0.0034}
+        pointerFactor={1.1}
+        spinSpeed={0.032}
+        circleTexture={circleTexture}
+      />
+
+      <FloatingOrb position={[-6.2, 2.8, -1.8]} scale={0.26} speed={0.55} scrollSpeed={0.0022} color="#00f0ff" />
+      <FloatingOrb position={[6.5, -2.2, -2.6]} scale={0.32} speed={0.45} scrollSpeed={0.0018} color="#3b82f6" />
+      <FloatingOrb position={[-5.4, -3.6, -1.4]} scale={0.22} speed={0.65} scrollSpeed={0.0026} color="#a855f7" />
+      <FloatingOrb position={[5.6, 3.6, -2.8]} scale={0.24} speed={0.5} scrollSpeed={0.0015} color="#38bdf8" />
+    </>
   );
 };
 
@@ -159,14 +251,7 @@ const ThreeBackdrop = () => {
           camera={{ position: [0, 0, 9], fov: 50 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         >
-          <ambientLight intensity={0.45} />
-          <pointLight position={[6, 6, 5]} intensity={1.8} color="#00f0ff" />
-          <pointLight position={[-6, -4, 4]} intensity={1.5} color="#2563eb" />
-          <ParticleField count={260} />
-          <FloatingOrb position={[-6.2, 3.2, -2]} scale={0.26} speed={0.55} color="#00f0ff" />
-          <FloatingOrb position={[6.5, -2.5, -3]} scale={0.32} speed={0.45} color="#3b82f6" />
-          <FloatingOrb position={[-5.4, -3.6, -2.5]} scale={0.22} speed={0.65} color="#a855f7" />
-          <FloatingOrb position={[5.6, 3.8, -3.5]} scale={0.24} speed={0.5} color="#38bdf8" />
+          <ThreeSceneContent />
         </Canvas>
       </CanvasErrorBoundary>
     </div>

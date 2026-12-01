@@ -131,13 +131,15 @@ const ProjectMarqueeRow = ({
   projects,
   direction,
   speed,
+  parallaxDir,
   onSelectProject,
 }) => {
   const marquee = useMarquee({ speed, direction });
   const duplicated = [...projects, ...projects];
 
   return (
-    <div className="project-row-shell" aria-label={rowLabel}>
+    <div data-parallax-row={parallaxDir}>
+      <div className="project-row-shell" aria-label={rowLabel}>
       <button
         type="button"
         className="marquee-circle-btn project-edge-arrow project-edge-arrow--left"
@@ -175,6 +177,7 @@ const ProjectMarqueeRow = ({
       >
         <ChevronRight size={18} />
       </button>
+      </div>
     </div>
   );
 };
@@ -395,6 +398,7 @@ const ProjectsSection = () => {
             projects={PROJECTS_ROW_1}
             direction={-1}
             speed={0.62}
+            parallaxDir="left"
             onSelectProject={setSelectedProject}
           />
 
@@ -403,6 +407,7 @@ const ProjectsSection = () => {
             projects={PROJECTS_ROW_2}
             direction={1}
             speed={0.54}
+            parallaxDir="right"
             onSelectProject={setSelectedProject}
           />
         </div>

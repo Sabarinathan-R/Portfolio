@@ -30,15 +30,16 @@ const About = () => {
   return (
     <section id="about" className="section-wrap about-section">
       <div className="container-xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
-          className="glass-panel about-bento"
-        >
-          {/* LEFT: Bespoke 3D Tilted Portrait Frame with Orbital Rings */}
-          <div className="about-photo-col" data-parallax-depth="24">
+        <div data-parallax-card="true">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65 }}
+            className="glass-panel about-bento"
+          >
+            {/* LEFT: Bespoke 3D Tilted Portrait Frame with Orbital Rings */}
+            <div className="about-photo-col" data-parallax-depth="56" data-parallax-rotate="5">
             <img
               src={MEDIA.aboutPortraitFrame3D}
               alt="Sabarinathan R framed inside 3D glowing cyan orbital rings"
@@ -86,7 +87,12 @@ const About = () => {
               ))}
             </div>
 
-            <div className="about-laptop-wrap" data-parallax-depth="-22" aria-hidden="true">
+            <div
+              className="about-laptop-wrap"
+              data-parallax-depth="-52"
+              data-parallax-rotate="-4"
+              aria-hidden="true"
+            >
               <img
                 src={MEDIA.aboutLaptop3D}
                 alt=""
@@ -95,7 +101,8 @@ const About = () => {
               />
             </div>
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

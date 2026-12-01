@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useParallaxEffects } from "./hooks/useParallaxEffects";
 import ThreeBackdrop from "./components/three/ThreeBackdrop";
+import CursorAura from "./components/ui/CursorAura";
 import NeonWaveDivider from "./components/ui/NeonWaveDivider";
 import Navbar from "./components/sections/Navbar";
 import Hero from "./components/sections/Hero";
@@ -53,6 +54,7 @@ const App = () => {
         Skip to content
       </a>
       <ThreeBackdrop />
+      <CursorAura />
       <Navbar />
       <main id="main-content">
         <Hero />

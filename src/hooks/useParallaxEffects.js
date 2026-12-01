@@ -5,8 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Registers GPU-accelerated multi-plane scroll parallax across Hero and all 3D visual elements.
- * Uses gsap.context() + gsap.matchMedia() for clean React StrictMode teardown and reduced-motion support.
+ * High-impact, GPU-accelerated multi-plane ScrollTrigger parallax choreography.
+ * Uses gsap.matchMedia() for responsive desktop vs mobile depth and reduced-motion safety.
  */
 export const useParallaxEffects = () => {
   useEffect(() => {
@@ -19,72 +19,159 @@ export const useParallaxEffects = () => {
       },
       (context) => {
         const { isDesktop } = context.conditions;
-        const amp = isDesktop ? 1 : 0.35;
+        const amp = isDesktop ? 1 : 0.32;
 
-        // Hero exit depth separation
+        // 1. HERO MULTI-PLANE EXIT PARALLAX
         const heroSection = document.getElementById("home");
         if (heroSection) {
           const heroLeft = heroSection.querySelector("[data-parallax='hero-left']");
           const heroStage = heroSection.querySelector("[data-parallax='hero-stage']");
           const heroStats = heroSection.querySelector("[data-parallax='hero-stats']");
+          const heroWave = document.querySelector(".neon-wave-divider--hero");
 
           if (heroLeft) {
             gsap.to(heroLeft, {
-              y: -36 * amp,
+              y: -90 * amp,
+              opacity: isDesktop ? 0.35 : 0.75,
               ease: "none",
               scrollTrigger: {
                 trigger: heroSection,
                 start: "top top",
                 end: "bottom top",
-                scrub: 0.75,
+                scrub: 0.65,
               },
             });
           }
 
           if (heroStage) {
             gsap.to(heroStage, {
-              y: 44 * amp,
-              scale: isDesktop ? 0.965 : 0.985,
+              y: 85 * amp,
+              scale: isDesktop ? 0.91 : 0.96,
               ease: "none",
               scrollTrigger: {
                 trigger: heroSection,
                 start: "top top",
                 end: "bottom top",
-                scrub: 0.75,
+                scrub: 0.65,
               },
             });
           }
 
           if (heroStats) {
             gsap.to(heroStats, {
-              y: -22 * amp,
+              y: -54 * amp,
               ease: "none",
               scrollTrigger: {
                 trigger: heroSection,
                 start: "top top",
                 end: "bottom top",
-                scrub: 0.75,
+                scrub: 0.65,
+              },
+            });
+          }
+
+          if (heroWave && isDesktop) {
+            gsap.to(heroWave, {
+              y: -28,
+              ease: "none",
+              scrollTrigger: {
+                trigger: heroSection,
+                start: "center top",
+                end: "bottom top",
+                scrub: 0.7,
               },
             });
           }
         }
 
-        // Section 3D assets multi-plane float parallax
-        const layers = gsap.utils.toArray("[data-parallax-depth]");
-        layers.forEach((el) => {
-          const depth = parseFloat(el.getAttribute("data-parallax-depth") || "24");
+        // 2. SECTION GLASS CARDS PERSPECTIVE DEPTH ENTRY
+        gsap.utils.toArray("[data-parallax-card]").forEach((card) => {
+          gsap.fromTo(
+            card,
+            {
+              y: 48 * amp,
+              scale: isDesktop ? 0.965 : 0.985,
+            },
+            {
+              y: 0,
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 95%",
+                end: "top 45%",
+                scrub: 0.8,
+              },
+            }
+          );
+        });
+
+        // 3. COUNTER-MOVING DUAL PROJECT ROWS ON SCROLL
+        if (isDesktop) {
+          gsap.utils.toArray("[data-parallax-row]").forEach((row) => {
+            const dir = row.getAttribute("data-parallax-row") === "left" ? -1 : 1;
+            gsap.fromTo(
+              row,
+              { x: -34 * dir },
+              {
+                x: 34 * dir,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: row,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.85,
+                },
+              }
+            );
+          });
+        }
+
+        // 4. STAGGERED 5-CARD SERVICES FAN PARALLAX
+        const serviceCards = gsap.utils.toArray("[data-parallax-stagger]");
+        if (serviceCards.length > 0 && isDesktop) {
+          serviceCards.forEach((card, idx) => {
+            const offset = 36 + idx * 14;
+            gsap.fromTo(
+              card,
+              { y: offset },
+              {
+                y: -offset * 0.28,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: card.closest("section") || card,
+                  start: "top 92%",
+                  end: "bottom 25%",
+                  scrub: 0.8,
+                },
+              }
+            );
+          });
+        }
+
+        // 5. ALL 3D FLOATING ILLUSTRATIONS MULTI-PLANE TRAVEL & ROTATION
+        gsap.utils.toArray("[data-parallax-depth]").forEach((el) => {
+          const depth = parseFloat(el.getAttribute("data-parallax-depth") || "40");
+          const rot = parseFloat(el.getAttribute("data-parallax-rotate") || "0");
           const shift = depth * amp;
+
           gsap.fromTo(
             el,
-            { y: shift },
+            {
+              y: shift,
+              rotate: -rot * amp,
+              scale: isDesktop ? 0.94 : 0.98,
+            },
             {
               y: -shift,
+              rotate: rot * amp,
+              scale: isDesktop ? 1.05 : 1.01,
               ease: "none",
               scrollTrigger: {
                 trigger: el.closest("section") || el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.85,
+                scrub: 0.75,
               },
             }
           );
