@@ -186,6 +186,24 @@
   z-index: 0;
 }
 
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -6px;
+  height: 85px;
+  background: radial-gradient(
+    ellipse 65% 85% at 50% 100%,
+    rgba(0, 225, 255, 0.22),
+    rgba(37, 99, 235, 0.14) 50%,
+    transparent 80%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .hero-artwork-img {
   position: relative;
   z-index: 1;
@@ -194,6 +212,22 @@
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 79%,
+    rgba(0, 0, 0, 0.65) 88%,
+    rgba(0, 0, 0, 0.18) 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 79%,
+    rgba(0, 0, 0, 0.65) 88%,
+    rgba(0, 0, 0, 0.18) 95%,
+    transparent 100%
+  );
   filter: drop-shadow(0 0 38px rgba(37, 99, 235, 0.32));
   user-select: none;
 }
