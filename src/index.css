@@ -143,12 +143,12 @@ img {
   min-height: 100vh;
   overflow-x: clip;
   background:
-    radial-gradient(ellipse 85% 42% at 18% 4%, rgba(37, 99, 235, 0.34), transparent 62%),
-    radial-gradient(ellipse 75% 40% at 82% 10%, rgba(0, 229, 255, 0.24), transparent 62%),
-    radial-gradient(ellipse 80% 35% at 50% 36%, rgba(29, 78, 216, 0.22), transparent 65%),
-    radial-gradient(ellipse 75% 35% at 25% 65%, rgba(124, 58, 237, 0.16), transparent 65%),
-    radial-gradient(ellipse 80% 40% at 70% 92%, rgba(0, 212, 255, 0.2), transparent 65%),
-    linear-gradient(180deg, #040d28 0%, #06143b 45%, #040c26 100%);
+    radial-gradient(ellipse 80% 42% at 16% 6%, rgba(37, 99, 235, 0.3), transparent 62%),
+    radial-gradient(ellipse 65% 38% at 72% 14%, rgba(29, 78, 216, 0.34), transparent 64%),
+    radial-gradient(ellipse 80% 35% at 50% 40%, rgba(30, 64, 175, 0.22), transparent 65%),
+    radial-gradient(ellipse 75% 35% at 25% 68%, rgba(124, 58, 237, 0.16), transparent 65%),
+    radial-gradient(ellipse 80% 40% at 70% 92%, rgba(14, 165, 233, 0.2), transparent 65%),
+    linear-gradient(180deg, #03091f 0%, #051134 45%, #030920 100%);
 }
 
 .section-wrap {
