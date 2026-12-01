@@ -300,6 +300,10 @@
     justify-items: center;
   }
 
+  .hero-stage {
+    margin-bottom: 0;
+  }
+
   .hero-artwork-img {
     max-width: 460px;
   }
