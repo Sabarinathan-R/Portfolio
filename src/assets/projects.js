@@ -37,7 +37,12 @@ import expertInternal3D from "./generated/projects/expert-internal-3d.png";
 import onstruPorter3D from "./generated/projects/onstru-porter-3d.png";
 import onstruSocial3D from "./generated/projects/onstru-social-3d.png";
 import cogosmart3D from "./generated/projects/cogosmart-3d.png";
+import merakaam3D from "./generated/projects/merakaam-3d.png";
 import dlr3D from "./generated/projects/dlr-3d.png";
+import nulinzHrms3D from "./generated/projects/nulinz-hrms-3d.png";
+import velanCalendar3D from "./generated/projects/velan-calendar-3d.png";
+import aiAtSite3D from "./generated/projects/ai-at-site-3d.png";
+import cnxLeads3D from "./generated/projects/cnx-leads-3d.png";
 
 export {
   dlr,
@@ -78,5 +83,10 @@ export {
   onstruPorter3D,
   onstruSocial3D,
   cogosmart3D,
+  merakaam3D,
   dlr3D,
+  nulinzHrms3D,
+  velanCalendar3D,
+  aiAtSite3D,
+  cnxLeads3D,
 };
