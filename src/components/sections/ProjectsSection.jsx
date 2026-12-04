@@ -8,13 +8,46 @@ import {
   Smartphone,
   X,
 } from "lucide-react";
-import { PROJECTS_ROW_1, PROJECTS_ROW_2 } from "../../data/portfolioData";
+import { OTHER_PROJECTS, PROJECTS_ROW_1, PROJECTS_ROW_2 } from "../../data/portfolioData";
 import { useMarquee } from "../../hooks/useMarquee";
 import ModalPortal from "../ui/ModalPortal";
 import TiltCard from "../ui/TiltCard";
 import "./ProjectsSection.css";
 
-const ALL_PROJECTS = [...PROJECTS_ROW_1, ...PROJECTS_ROW_2];
+const ALL_PROJECTS = [...PROJECTS_ROW_1, ...PROJECTS_ROW_2, ...OTHER_PROJECTS];
+
+const ProjectMark = ({ project, size = "md" }) => {
+  if (project.image) {
+    return (
+      <img
+        src={project.image}
+        alt={`${project.name} app icon`}
+        className="project-phone-logo"
+        loading="lazy"
+        draggable={false}
+      />
+    );
+  }
+  const letters =
+    project.monogram ||
+    project.name
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 3)
+      .toUpperCase();
+
+  return (
+    <span
+      className={`project-monogram-badge project-monogram-badge--${size}`}
+      style={{
+        background: `linear-gradient(135deg, ${project.accent || "#00F0FF"}, #2563EB 65%, #7C3AED)`,
+      }}
+    >
+      {letters}
+    </span>
+  );
+};
 
 const ProjectCard = ({ project, onSelect, wasDragged }) => {
   return (
@@ -77,13 +110,7 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
                     <span />
                   </div>
                   <div className="project-laptop-logo-wrap">
-                    <img
-                      src={project.image}
-                      alt={`${project.name} app icon`}
-                      className="project-phone-logo"
-                      loading="lazy"
-                      draggable={false}
-                    />
+                    <ProjectMark project={project} size="sm" />
                   </div>
                   <div className="project-phone-badge">
                     <span>{project.platform}</span>
@@ -100,13 +127,7 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
                     <span />
                   </div>
                   <div className="project-phone-logo-wrap">
-                    <img
-                      src={project.image}
-                      alt={`${project.name} app icon`}
-                      className="project-phone-logo"
-                      loading="lazy"
-                      draggable={false}
-                    />
+                    <ProjectMark project={project} size="md" />
                   </div>
                   <div className="project-phone-ui-cards">
                     <div className="ui-skeleton-line" />
@@ -204,11 +225,13 @@ const ProjectDetailModal = ({ project, onClose }) => {
         <div className="project-modal-body">
           <div className="project-modal-visual">
             <div className="project-modal-icon-card">
-              <img src={project.image} alt={project.name} />
+              <ProjectMark project={project} size="lg" />
             </div>
             <div className="project-modal-platform-pill">{project.platform}</div>
             <p className="project-modal-note">
-              Authentic application brand mark • Production release
+              {project.image
+                ? "Authentic application brand mark • Production release"
+                : "Placeholder monogram • Add official app logo in portfolioData.js"}
             </p>
           </div>
 
@@ -258,6 +281,11 @@ const ProjectDetailModal = ({ project, onClose }) => {
                   <ExternalLink size={15} />
                 </a>
               )}
+              {!project.androidLink && !project.iosLink && (
+                <span className="project-pending-pill">
+                  Store link pending — editable in src/data/portfolioData.js
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -277,9 +305,11 @@ const AllProjectsModal = ({ open, onClose, onSelect }) => {
     const matchesPlatform =
       filter === "All"
         ? true
-        : filter === "Android"
-          ? Boolean(p.androidLink)
-          : Boolean(p.iosLink);
+        : filter === "Featured"
+          ? Boolean(p.featured)
+          : filter === "Android"
+            ? Boolean(p.androidLink)
+            : Boolean(p.iosLink);
     if (!matchesPlatform) return false;
     if (!q) return true;
     return (
@@ -322,7 +352,7 @@ const AllProjectsModal = ({ open, onClose, onSelect }) => {
               />
             </label>
             <div className="all-projects-filters">
-              {["All", "Android", "iOS"].map((tab) => (
+              {["All", "Featured", "Android", "iOS"].map((tab) => (
                 <button
                   key={tab}
                   type="button"
@@ -348,7 +378,7 @@ const AllProjectsModal = ({ open, onClose, onSelect }) => {
               }}
             >
               <div className="all-project-thumb">
-                <img src={proj.image} alt={proj.name} />
+                <ProjectMark project={proj} size="sm" />
               </div>
               <div className="all-project-text">
                 <strong>{proj.name}</strong>

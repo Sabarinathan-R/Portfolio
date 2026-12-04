@@ -124,54 +124,73 @@ export const TECHNOLOGIES = [
 
 export const PROJECTS_ROW_1 = [
   {
-    id: "onstru-super",
-    name: "Onstru Super",
-    category: "Social • E-Commerce • Jobs",
-    platform: "Android & iOS",
+    id: "calgen",
+    name: "Calgen",
+    monogram: "CG",
+    featured: true,
+    category: "Featured Project",
+    platform: "Flutter Mobile",
     shortDesc:
-      "Construction super app uniting social feeds, real-time messaging, job portals, and 20+ e-commerce modules.",
+      "Production mobile application built with Flutter — update summary, logo, and store link in portfolioData.js.",
     description:
-      "Architected a flagship cross-platform super app integrating 20+ modules including social media feeds, e-commerce, job management, advertisements, and real-time chat. Improved transaction success rate by 95%, increased user engagement by 40%, and reduced screen load time by 30%.",
-    metrics: ["20+ Modules", "95% Tx Success", "30% Faster Load"],
-    stacks: ["Flutter", "Dart", "GetX", "Cashfree", "AWS S3", "Laravel", "Deep Linking", "Firebase"],
-    image: onstruSuper,
-    accent: "#FACC15",
-    androidLink: "https://play.google.com/store/apps/details?id=com.onstru.superapp",
-    iosLink: "https://apps.apple.com/us/app/onstru/id6748594477",
-  },
-  {
-    id: "dlr",
-    name: "Onstru DLR",
-    category: "AI Workforce • Construction",
-    platform: "Android",
-    shortDesc:
-      "AI-driven daily labour attendance & management app using automated facial recognition and real-time site sync.",
-    description:
-      "Engineered an AI-powered workforce attendance system using TensorFlow, OpenCV, and ML Kit facial recognition for automated labour verification. Improved attendance accuracy by 95%, cut manual monitoring effort by 60%, and lifted operational efficiency by 40%.",
-    metrics: ["95% Face Accuracy", "60% Less Manual Work", "40% Efficiency"],
-    stacks: ["Flutter", "TensorFlow", "OpenCV", "ML Kit", "Python", "PHP", "MySQL", "Firebase"],
-    image: dlr,
-    accent: "#38BDF8",
-    androidLink: "https://play.google.com/store/apps/details?id=com.onstru.dlr",
-  },
-  {
-    id: "ai-at-site",
-    name: "AI@site",
-    category: "Generative AI • RAG Assistant",
-    platform: "Android",
-    shortDesc:
-      "AI-powered construction site assistant leveraging RAG & Gemini models for instant field documentation insights.",
-    description:
-      "Developed an intelligent site assistant backed by FastAPI, RAG retrieval pipelines, and Gemini AI models to deliver instant document answers and field workflow automation — cutting manual doc search time by 70%.",
-    metrics: ["70% Faster Search", "45% Productivity", "Gemini RAG"],
-    stacks: ["Flutter", "Python", "FastAPI", "RAG", "Gemini AI", "Swagger"],
-    image: aiAtSite,
+      "Featured Flutter mobile application project (Calgen). Replace this placeholder summary, add verified tech stacks, and attach the official app logo and store URL in src/data/portfolioData.js.",
+    metrics: ["Flutter App", "Editable Entry"],
+    stacks: ["Flutter", "Dart", "REST APIs"],
+    image: null,
     accent: "#00F0FF",
-    androidLink: "https://play.google.com/store/apps/details?id=com.aisite.app",
+  },
+  {
+    id: "grad-envy",
+    name: "Grad Envy",
+    monogram: "GE",
+    featured: true,
+    category: "Featured Project",
+    platform: "Flutter Mobile",
+    shortDesc:
+      "Production mobile application built with Flutter — update summary, logo, and store link in portfolioData.js.",
+    description:
+      "Featured Flutter mobile application project (Grad Envy). Replace this placeholder summary, add verified tech stacks, and attach the official app logo and store URL in src/data/portfolioData.js.",
+    metrics: ["Flutter App", "Editable Entry"],
+    stacks: ["Flutter", "Dart", "Firebase"],
+    image: null,
+    accent: "#38BDF8",
+  },
+  {
+    id: "rsk-academy",
+    name: "RSK Academy",
+    monogram: "RSK",
+    featured: true,
+    category: "EdTech • Featured",
+    platform: "Flutter Mobile",
+    shortDesc:
+      "Educational mobile application built with Flutter — update summary, logo, and store link in portfolioData.js.",
+    description:
+      "Featured Flutter mobile application project (RSK Academy). Replace this placeholder summary, add verified tech stacks, and attach the official app logo and store URL in src/data/portfolioData.js.",
+    metrics: ["Flutter App", "Editable Entry"],
+    stacks: ["Flutter", "Dart", "REST APIs"],
+    image: null,
+    accent: "#8B5CF6",
+  },
+  {
+    id: "eminence-gifts",
+    name: "Eminence Gifts",
+    monogram: "EG",
+    featured: true,
+    category: "Commerce • Featured",
+    platform: "Flutter Mobile",
+    shortDesc:
+      "Gifting & commerce mobile application built with Flutter — update summary, logo, and store link in portfolioData.js.",
+    description:
+      "Featured Flutter mobile application project (Eminence Gifts). Replace this placeholder summary, add verified tech stacks, and attach the official app logo and store URL in src/data/portfolioData.js.",
+    metrics: ["Flutter App", "Editable Entry"],
+    stacks: ["Flutter", "Dart", "Payment Gateway"],
+    image: null,
+    accent: "#EC4899",
   },
   {
     id: "drivers-deck",
     name: "Drivers Deck",
+    featured: true,
     category: "Mobility • Live GPS Tracking",
     platform: "Android",
     shortDesc:
@@ -187,6 +206,7 @@ export const PROJECTS_ROW_1 = [
   {
     id: "dacdiag",
     name: "DacDiag",
+    featured: true,
     category: "Healthcare • Telemedicine",
     platform: "Android",
     shortDesc:
@@ -199,6 +219,175 @@ export const PROJECTS_ROW_1 = [
     accent: "#06B6D4",
     androidLink: "https://play.google.com/store/apps/details?id=com.dacdiag.app",
   },
+  {
+    id: "expert-internal",
+    name: "Expert Internal",
+    featured: true,
+    category: "Enterprise • Workforce",
+    platform: "Android & iOS",
+    shortDesc:
+      "Centralized corporate task management & field-mapping platform with real-time Firebase alerts.",
+    description:
+      "Shipped across both Google Play and Apple App Store, providing corporate teams with real-time task synchronization, geo-mapping check-ins, and operational dashboards.",
+    metrics: ["Android + iOS", "Live Mapping", "Realtime Alerts"],
+    stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase", "Mapping"],
+    image: expert,
+    accent: "#38BDF8",
+    androidLink: "https://play.google.com/store/apps/details?id=com.nulinz.expert",
+    iosLink: "https://apps.apple.com/in/app/expert-corporate-solutions/id6737750418",
+  },
+  {
+    id: "onstru-porter",
+    name: "Onstru Porter",
+    featured: true,
+    category: "Logistics • Last-Mile",
+    platform: "Android",
+    shortDesc:
+      "Delivery partner application featuring background GPS telemetry, live route updates, and OTP verification.",
+    description:
+      "Developed a courier and delivery partner mobile app with continuous background location services, real-time dispatch alerts, and OTP-secured handover verification.",
+    metrics: ["Background GPS", "OTP Verification", "Live Dispatch"],
+    stacks: ["Flutter", "Location Services", "Product Tracking", "REST APIs"],
+    image: onstruPorter,
+    accent: "#00F0FF",
+    androidLink: "https://play.google.com/store/apps/details?id=com.onstru.porter",
+  },
+];
+
+export const PROJECTS_ROW_2 = [
+  {
+    id: "onstru-social",
+    name: "Onstru Social",
+    featured: true,
+    category: "Social • E-Commerce • Jobs",
+    platform: "Android & iOS",
+    shortDesc:
+      "Construction super app uniting social feeds, real-time messaging, job portals, and 20+ e-commerce modules.",
+    description:
+      "Architected a flagship cross-platform super app integrating 20+ modules including social media feeds, e-commerce, job management, advertisements, and real-time chat. Improved transaction success rate by 95%, increased user engagement by 40%, and reduced screen load time by 30%.",
+    metrics: ["20+ Modules", "95% Tx Success", "30% Faster Load"],
+    stacks: ["Flutter", "Dart", "GetX", "Cashfree", "AWS S3", "Laravel", "Deep Linking", "Firebase"],
+    image: onstruSuper,
+    accent: "#FACC15",
+    androidLink: "https://play.google.com/store/apps/details?id=com.onstru.superapp",
+    iosLink: "https://apps.apple.com/us/app/onstru/id6748594477",
+  },
+  {
+    id: "cogosmart",
+    name: "CogoSmart",
+    featured: true,
+    category: "Agri-Commerce • Billing",
+    platform: "Android",
+    shortDesc:
+      "Specialized mobile billing and bulk trade management platform for the Tender Coconut supply sector.",
+    description:
+      "Created a rapid calculation and financial billing mobile system tailored to high-volume tender coconut wholesale trading and instant invoice generation.",
+    metrics: ["Instant Billing", "Bulk Orders", "Trade Analytics"],
+    stacks: ["Flutter", "Laravel", "Financial Analysis", "Trading Workflows"],
+    image: cogosmart,
+    accent: "#22C55E",
+    androidLink: "https://play.google.com/store/apps/details?id=com.cogosmart.app",
+  },
+  {
+    id: "merakaam",
+    name: "Merakaam",
+    monogram: "MK",
+    featured: true,
+    category: "Workforce • Featured",
+    platform: "Flutter Mobile",
+    shortDesc:
+      "Workforce & operations mobile application built with Flutter — update summary, logo, and store link in portfolioData.js.",
+    description:
+      "Featured Flutter mobile application project (Merakaam). Replace this placeholder summary, add verified tech stacks, and attach the official app logo and store URL in src/data/portfolioData.js.",
+    metrics: ["Flutter App", "Editable Entry"],
+    stacks: ["Flutter", "Dart", "Firebase"],
+    image: null,
+    accent: "#A855F7",
+  },
+  {
+    id: "dlr",
+    name: "DLR",
+    featured: true,
+    category: "AI Workforce • Construction",
+    platform: "Android",
+    shortDesc:
+      "AI-driven daily labour attendance & management app using automated facial recognition and real-time site sync.",
+    description:
+      "Engineered an AI-powered workforce attendance system using TensorFlow, OpenCV, and ML Kit facial recognition for automated labour verification. Improved attendance accuracy by 95%, cut manual monitoring effort by 60%, and lifted operational efficiency by 40%.",
+    metrics: ["95% Face Accuracy", "60% Less Manual Work", "40% Efficiency"],
+    stacks: ["Flutter", "TensorFlow", "OpenCV", "ML Kit", "Python", "PHP", "MySQL", "Firebase"],
+    image: dlr,
+    accent: "#38BDF8",
+    androidLink: "https://play.google.com/store/apps/details?id=com.onstru.dlr",
+  },
+  {
+    id: "hrms",
+    name: "HRMS",
+    monogram: "HR",
+    featured: true,
+    category: "Enterprise • HR Operations",
+    platform: "Flutter Mobile",
+    shortDesc:
+      "Human Resource Management mobile app built with Flutter — update summary, logo, and store link in portfolioData.js.",
+    description:
+      "Featured Flutter mobile application project (HRMS). Replace this placeholder summary, add verified tech stacks, and attach the official app logo and store URL in src/data/portfolioData.js.",
+    metrics: ["Flutter App", "Editable Entry"],
+    stacks: ["Flutter", "Dart", "REST APIs"],
+    image: null,
+    accent: "#3B82F6",
+  },
+  {
+    id: "velan-calendar",
+    name: "Velan Calendar",
+    featured: true,
+    category: "Utility • Offline Tamil App",
+    platform: "Android & iOS",
+    shortDesc:
+      "Offline-first Tamil calendar with monthly panchangam views, daily cultural guides, and Excel export.",
+    description:
+      "Developed and published on both Android and iOS, offering instant offline Tamil date conversions, spiritual guides, and structured Excel data export.",
+    metrics: ["Android + iOS", "100% Offline", "Excel Export"],
+    stacks: ["Flutter", "Dart", "Offline Storage", "Excel Export", "Time Conversion"],
+    image: velanCalendarLogo,
+    accent: "#F59E0B",
+    androidLink: "https://play.google.com/store/apps/details?id=com.velan.calendar",
+    iosLink: "https://apps.apple.com/us/app/velan-calendar/id6758392934",
+  },
+  {
+    id: "ai-at-site",
+    name: "AI@site",
+    featured: true,
+    category: "Generative AI • RAG Assistant",
+    platform: "Android",
+    shortDesc:
+      "AI-powered construction site assistant leveraging RAG & Gemini models for instant field documentation insights.",
+    description:
+      "Developed an intelligent site assistant backed by FastAPI, RAG retrieval pipelines, and Gemini AI models to deliver instant document answers and field workflow automation — cutting manual doc search time by 70%.",
+    metrics: ["70% Faster Search", "45% Productivity", "Gemini RAG"],
+    stacks: ["Flutter", "Python", "FastAPI", "RAG", "Gemini AI", "Swagger"],
+    image: aiAtSite,
+    accent: "#00F0FF",
+    androidLink: "https://play.google.com/store/apps/details?id=com.aisite.app",
+  },
+  {
+    id: "cnx-leads",
+    name: "CNX - Leads",
+    featured: true,
+    category: "B2B Sales • Biometric Auth",
+    platform: "Android",
+    shortDesc:
+      "Centralized construction lead & sales pipeline platform protected with biometric security and smart reminders.",
+    description:
+      "Built a contractor lead generation and follow-up management system incorporating biometric authentication, alarm-based follow-ups, and project conversion pipelines.",
+    metrics: ["Biometric Auth", "Lead Pipeline", "Smart Alarms"],
+    stacks: ["Flutter", "Biometric Security", "Lead Management", "Sales Automation"],
+    image: infinityCNX,
+    accent: "#3B82F6",
+    androidLink: "https://play.google.com/store/apps/details?id=com.infinity.cnx",
+  },
+];
+
+export const OTHER_PROJECTS = [
   {
     id: "merapayment",
     name: "Merapayment",
@@ -231,21 +420,6 @@ export const PROJECTS_ROW_1 = [
     iosLink: "https://apps.apple.com/us/app/rootments/id6742770148",
   },
   {
-    id: "cogosmart",
-    name: "CogoSmart",
-    category: "Agri-Commerce • Billing",
-    platform: "Android",
-    shortDesc:
-      "Specialized mobile billing and bulk trade management platform for the Tender Coconut supply sector.",
-    description:
-      "Created a rapid calculation and financial billing mobile system tailored to high-volume tender coconut wholesale trading and instant invoice generation.",
-    metrics: ["Instant Billing", "Bulk Orders", "Trade Analytics"],
-    stacks: ["Flutter", "Laravel", "Financial Analysis", "Trading Workflows"],
-    image: cogosmart,
-    accent: "#22C55E",
-    androidLink: "https://play.google.com/store/apps/details?id=com.cogosmart.app",
-  },
-  {
     id: "onstru-mart",
     name: "Onstru Mart",
     category: "E-Commerce • Reseller",
@@ -260,39 +434,6 @@ export const PROJECTS_ROW_1 = [
     accent: "#F59E0B",
     androidLink: "https://play.google.com/store/apps/details?id=com.onstru.mart",
   },
-  {
-    id: "onstru-porter",
-    name: "Onstru Porter",
-    category: "Logistics • Last-Mile",
-    platform: "Android",
-    shortDesc:
-      "Delivery partner application featuring background GPS telemetry, live route updates, and OTP verification.",
-    description:
-      "Developed a courier and delivery partner mobile app with continuous background location services, real-time dispatch alerts, and OTP-secured handover verification.",
-    metrics: ["Background GPS", "OTP Verification", "Live Dispatch"],
-    stacks: ["Flutter", "Location Services", "Product Tracking", "REST APIs"],
-    image: onstruPorter,
-    accent: "#00F0FF",
-    androidLink: "https://play.google.com/store/apps/details?id=com.onstru.porter",
-  },
-  {
-    id: "cnx-civil-leads",
-    name: "CNX - Civil Leads",
-    category: "B2B Sales • Biometric Auth",
-    platform: "Android",
-    shortDesc:
-      "Centralized construction lead & sales pipeline platform protected with biometric security and smart reminders.",
-    description:
-      "Built a contractor lead generation and follow-up management system incorporating biometric authentication, alarm-based follow-ups, and project conversion pipelines.",
-    metrics: ["Biometric Auth", "Lead Pipeline", "Smart Alarms"],
-    stacks: ["Flutter", "Biometric Security", "Lead Management", "Sales Automation"],
-    image: infinityCNX,
-    accent: "#3B82F6",
-    androidLink: "https://play.google.com/store/apps/details?id=com.infinity.cnx",
-  },
-];
-
-export const PROJECTS_ROW_2 = [
   {
     id: "ayush-clinic",
     name: "Ayush Clinic",
@@ -309,22 +450,6 @@ export const PROJECTS_ROW_2 = [
     androidLink: "https://play.google.com/store/apps/details?id=com.nulinz.ayushclinicapp",
   },
   {
-    id: "expert-internal",
-    name: "Expert Internal",
-    category: "Enterprise • Workforce",
-    platform: "Android & iOS",
-    shortDesc:
-      "Centralized corporate task management & field-mapping platform with real-time Firebase alerts.",
-    description:
-      "Shipped across both Google Play and Apple App Store, providing corporate teams with real-time task synchronization, geo-mapping check-ins, and operational dashboards.",
-    metrics: ["Android + iOS", "Live Mapping", "Realtime Alerts"],
-    stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase", "Mapping"],
-    image: expert,
-    accent: "#38BDF8",
-    androidLink: "https://play.google.com/store/apps/details?id=com.nulinz.expert",
-    iosLink: "https://apps.apple.com/in/app/expert-corporate-solutions/id6737750418",
-  },
-  {
     id: "lucky-matrimony",
     name: "LuckyMatrimony",
     category: "Social • Matchmaking",
@@ -338,22 +463,6 @@ export const PROJECTS_ROW_2 = [
     image: lm,
     accent: "#EC4899",
     androidLink: "https://play.google.com/store/apps/details?id=com.luckymatrimony.app",
-  },
-  {
-    id: "velan-calendar",
-    name: "Velan Calendar",
-    category: "Utility • Offline Tamil App",
-    platform: "Android & iOS",
-    shortDesc:
-      "Offline-first Tamil calendar with monthly panchangam views, daily cultural guides, and Excel export.",
-    description:
-      "Developed and published on both Android and iOS, offering instant offline Tamil date conversions, spiritual guides, and structured Excel data export.",
-    metrics: ["Android + iOS", "100% Offline", "Excel Export"],
-    stacks: ["Flutter", "Dart", "Offline Storage", "Excel Export", "Time Conversion"],
-    image: velanCalendarLogo,
-    accent: "#F59E0B",
-    androidLink: "https://play.google.com/store/apps/details?id=com.velan.calendar",
-    iosLink: "https://apps.apple.com/us/app/velan-calendar/id6758392934",
   },
   {
     id: "magarantham-mart",
