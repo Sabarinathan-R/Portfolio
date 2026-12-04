@@ -1,11 +1,20 @@
 import { useState } from "react";
 import {
   ArrowRight,
+  BellRing,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  FileSpreadsheet,
+  FingerprintPattern,
+  Globe,
+  HardHat,
+  MapPin,
+  ScanFace,
   Search,
   Smartphone,
+  Sparkles,
   X,
 } from "lucide-react";
 import { OTHER_PROJECTS, PROJECTS_ROW_1, PROJECTS_ROW_2 } from "../../data/portfolioData";
@@ -15,6 +24,54 @@ import TiltCard from "../ui/TiltCard";
 import "./ProjectsSection.css";
 
 const ALL_PROJECTS = [...PROJECTS_ROW_1, ...PROJECTS_ROW_2, ...OTHER_PROJECTS];
+
+const DOMAIN_3D_SCENE_CONFIG = {
+  merakaam: { PrimaryIcon: HardHat, SecondaryIcon: Globe, visualKind: "bars" },
+  hrms: { PrimaryIcon: ScanFace, SecondaryIcon: MapPin, visualKind: "scan" },
+  "velan-calendar": { PrimaryIcon: CalendarDays, SecondaryIcon: FileSpreadsheet, visualKind: "grid" },
+  "ai-at-site": { PrimaryIcon: Sparkles, SecondaryIcon: HardHat, visualKind: "wave" },
+  "cnx-leads": { PrimaryIcon: FingerprintPattern, SecondaryIcon: BellRing, visualKind: "bars" },
+};
+
+const DomainMiniScreenUi = ({ visualKind, accent }) => {
+  if (visualKind === "scan") {
+    return (
+      <div className="phone-mini-scan" style={{ borderColor: `${accent}88` }}>
+        <span className="phone-mini-scan-line" style={{ background: accent }} />
+      </div>
+    );
+  }
+  if (visualKind === "grid") {
+    return (
+      <div className="phone-mini-grid">
+        {[0, 1, 2, 3, 4, 5].map((cell) => (
+          <span
+            key={cell}
+            style={{
+              background: cell === 2 || cell === 4 ? accent : `${accent}3d`,
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
+  if (visualKind === "wave") {
+    return (
+      <div className="phone-mini-bars phone-mini-bars--wave">
+        {[42, 85, 60, 96, 52].map((h, i) => (
+          <span key={i} style={{ height: `${h}%`, background: accent }} />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="phone-mini-bars">
+      {[38, 62, 50, 82, 95].map((h, i) => (
+        <span key={i} style={{ height: `${h}%`, background: accent }} />
+      ))}
+    </div>
+  );
+};
 
 const ProjectMark = ({ project, size = "md" }) => {
   if (project.image) {
@@ -50,10 +107,13 @@ const ProjectMark = ({ project, size = "md" }) => {
 };
 
 const ProjectCard = ({ project, onSelect, wasDragged }) => {
+  const richScene = !project.cardVisual ? DOMAIN_3D_SCENE_CONFIG[project.id] : null;
+  const hasPopArt = Boolean(project.cardVisual || richScene);
+
   return (
     <div className="project-slide">
       <TiltCard
-        className={`glass-panel glass-panel--interactive project-card ${project.cardVisual ? "project-card--art" : ""}`}
+        className={`glass-panel glass-panel--interactive project-card ${hasPopArt ? "project-card--art" : ""}`}
         maxTilt={7}
         glowColor="rgba(124, 58, 237, 0.22)"
         onClick={() => {
@@ -64,7 +124,7 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
           <div className="project-card-bottom-glow" />
         </div>
         <div
-          className={`project-card-grid ${project.cardVisual ? "project-card-grid--art" : ""}`}
+          className={`project-card-grid ${hasPopArt ? "project-card-grid--art" : ""}`}
           role="button"
           tabIndex={0}
           aria-label={`View ${project.name} details`}
@@ -96,9 +156,9 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
             </div>
           </div>
 
-          {/* RIGHT 3D VISUAL OR FALLBACK DEVICE MOCKUP */}
+          {/* RIGHT 3D VISUAL OR DOMAIN MOCKUP */}
           <div
-            className={`project-device-stage ${project.cardVisual ? "project-device-stage--art" : ""}`}
+            className={`project-device-stage ${hasPopArt ? "project-device-stage--art" : ""}`}
             aria-hidden="true"
           >
             <div
@@ -134,6 +194,54 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
                     />
                   </div>
                 )}
+              </div>
+            ) : richScene ? (
+              <div className="project-rich-phone-stage">
+                <div
+                  className="project-phone-mockup project-phone-mockup--rich"
+                  style={{
+                    borderColor: `${project.accent || "#38BDF8"}88`,
+                  }}
+                >
+                  <div className="project-phone-notch" />
+                  <div className="project-phone-screen">
+                    <div className="project-phone-ui-bar">
+                      <span />
+                      <span />
+                    </div>
+                    <div className="project-phone-logo-wrap project-phone-logo-wrap--compact">
+                      <ProjectMark project={project} size="sm" />
+                    </div>
+                    <DomainMiniScreenUi
+                      visualKind={richScene.visualKind}
+                      accent={project.accent || "#00F0FF"}
+                    />
+                    <div className="project-phone-badge">
+                      <Smartphone size={9} />
+                      <span>{project.platform}</span>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="project-float-prop project-float-prop--primary"
+                  style={{
+                    borderColor: `${project.accent || "#00F0FF"}88`,
+                    boxShadow: `0 12px 24px rgba(0, 0, 0, 0.6), 0 0 18px ${project.accent || "#00F0FF"}44`,
+                    color: project.accent || "#00F0FF",
+                  }}
+                >
+                  <richScene.PrimaryIcon size={22} />
+                </div>
+                <div
+                  className="project-float-prop project-float-prop--secondary"
+                  style={{
+                    borderColor: `${project.accent || "#38BDF8"}66`,
+                    boxShadow: `0 10px 20px rgba(0, 0, 0, 0.55), 0 0 14px ${project.accent || "#38BDF8"}33`,
+                    color: "#e2e8f0",
+                  }}
+                >
+                  <richScene.SecondaryIcon size={16} />
+                </div>
               </div>
             ) : project.id === "expert-internal" || project.id === "living-brains" ? (
               <div className="project-laptop-mockup">
