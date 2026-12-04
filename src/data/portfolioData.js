@@ -24,7 +24,6 @@ import {
   aiAtSite,
   driversDeck,
   dacdiag,
-  merapayment,
   cogosmart,
   onstruMart,
   onstruPorter,
@@ -184,10 +183,10 @@ export const PROJECTS_ROW_1 = [
     id: "rsk-academy",
     name: "RSK Academy",
     featured: true,
-    category: "EdTech • NEET E-Learning",
+    category: "EdTech •E-Learning",
     platform: "Android",
     shortDesc:
-      "Responsive NEET E-Learning platform with Agora live classes & whiteboard, role-based portals, online mock exams, and Cashfree payments.",
+      "Responsive E-Learning platform with Agora live classes & whiteboard, role-based portals, online mock exams, and Cashfree payments.",
     description:
       "Built with Flutter, Laravel, AWS, Riverpod, and GetX for phone and tablet viewports, RSK Academy (RSK Edge) powers NEET preparation with Teacher-Student-Admin portals, Agora live classrooms and interactive whiteboard, HD recorded lectures, online mock exams with instant scoring, PDF study notes, and Cashfree payments.",
     metrics: ["Agora Whiteboard", "Role-Based Auth", "Tablet Responsive"],
@@ -449,21 +448,6 @@ export const PROJECTS_ROW_2 = [
 ];
 
 export const OTHER_PROJECTS = [
-  {
-    id: "merapayment",
-    name: "Merapayment",
-    category: "FinTech • AI Construction",
-    platform: "Android",
-    shortDesc:
-      "Multilingual labour attendance, invoicing & structured legal payment escalation platform powered by facial AI.",
-    description:
-      "Built an AI-assisted construction labour payment and compliance platform combining TensorFlow facial attendance, multilingual UI, automated invoicing, and structured payment escalation workflows.",
-    metrics: ["Face AI Check-in", "Multilingual", "Legal Escalation"],
-    stacks: ["Flutter", "TensorFlow", "Face Recognition", "Firebase", "Multilingual"],
-    image: merapayment,
-    accent: "#8B5CF6",
-    androidLink: "https://play.google.com/store/apps/details?id=com.onstru.merapayment",
-  },
   {
     id: "rootments",
     name: "Rootments",

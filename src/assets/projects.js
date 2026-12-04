@@ -11,7 +11,6 @@ import onstruSuper from "./Onstru Super.png";
 import aiAtSite from "./AI@site.png";
 import driversDeck from "./Drivers Deck Logo.png";
 import dacdiag from "./Dacdiag Logo.png";
-import merapayment from "./Merapayment.png";
 import cogosmart from "./cogosmart Logo.png";
 import onstruMart from "./Onstru Mart.png";
 import onstruPorter from "./Onstru Porter Logo.png";
@@ -42,7 +41,6 @@ export {
   aiAtSite,
   driversDeck,
   dacdiag,
-  merapayment,
   cogosmart,
   onstruMart,
   onstruPorter,
