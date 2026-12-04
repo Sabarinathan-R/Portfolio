@@ -62,7 +62,7 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
       >
         <div className="project-card-bottom-glow" aria-hidden="true" />
         <div
-          className="project-card-grid"
+          className={`project-card-grid ${project.cardVisual ? "project-card-grid--art" : ""}`}
           role="button"
           tabIndex={0}
           aria-label={`View ${project.name} details`}
@@ -94,15 +94,29 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
             </div>
           </div>
 
-          {/* RIGHT 3D DEVICE MOCKUP WITH VIVID GLOW */}
-          <div className="project-device-stage" aria-hidden="true">
+          {/* RIGHT 3D VISUAL OR FALLBACK DEVICE MOCKUP */}
+          <div
+            className={`project-device-stage ${project.cardVisual ? "project-device-stage--art" : ""}`}
+            aria-hidden="true"
+          >
             <div
               className="project-device-glow"
               style={{
                 background: `radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, ${project.accent}35 45%, transparent 72%)`,
               }}
             />
-            {project.id === "expert-internal" || project.id === "living-brains" ? (
+            {project.cardVisual ? (
+              <div className="project-card-3d-wrap">
+                <img
+                  src={project.cardVisual}
+                  alt=""
+                  className="project-card-3d-art"
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
+              </div>
+            ) : project.id === "expert-internal" || project.id === "living-brains" ? (
               <div className="project-laptop-mockup">
                 <div className="project-laptop-screen">
                   <div className="project-phone-ui-bar">
