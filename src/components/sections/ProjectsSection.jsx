@@ -53,14 +53,16 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
   return (
     <div className="project-slide">
       <TiltCard
-        className="glass-panel glass-panel--interactive project-card"
+        className={`glass-panel glass-panel--interactive project-card ${project.cardVisual ? "project-card--art" : ""}`}
         maxTilt={7}
-        glowColor="rgba(124, 58, 237, 0.2)"
+        glowColor="rgba(124, 58, 237, 0.22)"
         onClick={() => {
           if (!wasDragged()) onSelect(project);
         }}
       >
-        <div className="project-card-bottom-glow" aria-hidden="true" />
+        <div className="project-card-backdrop" aria-hidden="true">
+          <div className="project-card-bottom-glow" />
+        </div>
         <div
           className={`project-card-grid ${project.cardVisual ? "project-card-grid--art" : ""}`}
           role="button"
@@ -115,6 +117,23 @@ const ProjectCard = ({ project, onSelect, wasDragged }) => {
                   decoding="async"
                   draggable={false}
                 />
+                {project.image && (
+                  <div
+                    className="project-card-logo-3d"
+                    style={{
+                      boxShadow: `0 10px 22px rgba(0, 0, 0, 0.55), 0 0 16px ${project.accent || "#00F0FF"}55`,
+                      borderColor: `${project.accent || "#38BDF8"}88`,
+                    }}
+                  >
+                    <img
+                      src={project.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                    />
+                  </div>
+                )}
               </div>
             ) : project.id === "expert-internal" || project.id === "living-brains" ? (
               <div className="project-laptop-mockup">

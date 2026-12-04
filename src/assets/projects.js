@@ -27,17 +27,17 @@ import rskAcademy from "./rsk_academy_logo.png";
 import merakaam from "./merakaam_logo.png";
 import nulinzHrms from "./nulinz_hrms_logo.jpg";
 
-import calgen3D from "./generated/projects/calgen-3d.jpg";
-import gradEnvy3D from "./generated/projects/grad-envy-3d.jpg";
-import rskAcademy3D from "./generated/projects/rsk-academy-3d.jpg";
-import eminenceGifts3D from "./generated/projects/eminence-gifts-3d.jpg";
-import driversDeck3D from "./generated/projects/drivers-deck-3d.jpg";
-import dacdiag3D from "./generated/projects/dacdiag-3d.jpg";
-import expertInternal3D from "./generated/projects/expert-internal-3d.jpg";
-import onstruPorter3D from "./generated/projects/onstru-porter-3d.jpg";
-import onstruSocial3D from "./generated/projects/onstru-social-3d.jpg";
-import cogosmart3D from "./generated/projects/cogosmart-3d.jpg";
-import dlr3D from "./generated/projects/dlr-3d.jpg";
+import calgen3D from "./generated/projects/calgen-3d.png";
+import gradEnvy3D from "./generated/projects/grad-envy-3d.png";
+import rskAcademy3D from "./generated/projects/rsk-academy-3d.png";
+import eminenceGifts3D from "./generated/projects/eminence-gifts-3d.png";
+import driversDeck3D from "./generated/projects/drivers-deck-3d.png";
+import dacdiag3D from "./generated/projects/dacdiag-3d.png";
+import expertInternal3D from "./generated/projects/expert-internal-3d.png";
+import onstruPorter3D from "./generated/projects/onstru-porter-3d.png";
+import onstruSocial3D from "./generated/projects/onstru-social-3d.png";
+import cogosmart3D from "./generated/projects/cogosmart-3d.png";
+import dlr3D from "./generated/projects/dlr-3d.png";
 
 export {
   dlr,
