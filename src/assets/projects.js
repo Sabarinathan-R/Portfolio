@@ -21,6 +21,12 @@ import velanCalendarLogo from "./velan_calendar_logo.webp";
 import infinityCNX from "./Infinity CNX Logo.png";
 import magaranthamMart from "./Magarantham Mart Logo.png";
 import livingBrains from "./Living Brains Logo.png";
+import gradenvy from "./gradenvy_logo.png";
+import calgen from "./calgen_logo.jpg";
+import eminenceGifts from "./eminence_gifts_logo.jpg";
+import rskAcademy from "./rsk_academy_logo.png";
+import merakaam from "./merakaam_logo.png";
+import nulinzHrms from "./nulinz_hrms_logo.jpg";
 
 export {
   dlr,
@@ -46,4 +52,10 @@ export {
   infinityCNX,
   magaranthamMart,
   livingBrains,
+  gradenvy,
+  calgen,
+  eminenceGifts,
+  rskAcademy,
+  merakaam,
+  nulinzHrms,
 };
