@@ -43,11 +43,11 @@
 
 .service-card {
   position: relative;
-  padding: 1.15rem 1.1rem 1rem;
+  padding: 1.25rem 1.15rem;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.78rem;
   border-radius: 18px;
   border-color: rgba(56, 189, 248, 0.26);
   background: linear-gradient(160deg, rgba(11, 24, 62, 0.78), rgba(5, 11, 32, 0.92));
@@ -78,7 +78,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.15rem;
 }
 
 .service-icon-orb {
@@ -128,8 +127,8 @@
 
 .service-tag-footer {
   margin-top: auto;
-  padding-top: 0.55rem;
-  border-top: 1px solid rgba(56, 189, 248, 0.12);
+  padding-top: 0.78rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;

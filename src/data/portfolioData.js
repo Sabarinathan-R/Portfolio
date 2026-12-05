@@ -831,7 +831,7 @@ export const SERVICES = [
     id: "mobile-dev",
     title: "Mobile App Dev",
     description:
-      "End-to-end Flutter apps for Android & iOS ready for store launch.",
+      "Flutter apps for Android & iOS built for store launch.",
     icon: "smartphone",
     tag: "Android • iOS",
   },
@@ -839,7 +839,7 @@ export const SERVICES = [
     id: "arch-perf",
     title: "Clean Architecture",
     description:
-      "Modular GetX, BLoC & MVVM codebases with 30% faster screen loads.",
+      "Modular GetX, BLoC & MVVM delivering 30% faster loads.",
     icon: "cpu",
     tag: "30% Faster Load",
   },
@@ -847,7 +847,7 @@ export const SERVICES = [
     id: "api-backend",
     title: "APIs, Cloud & AI",
     description:
-      "REST APIs, Firebase, payment gateways, live GPS & RAG AI flows.",
+      "REST APIs, Firebase, payments, live GPS & RAG AI flows.",
     icon: "network",
     tag: "Firebase • Payments",
   },
@@ -855,7 +855,7 @@ export const SERVICES = [
     id: "team-lead",
     title: "Team Leadership",
     description:
-      "Agile sprints, code reviews & mentoring for a 5-dev Flutter squad.",
+      "Agile sprints, PR code reviews & mentoring for 5 devs.",
     icon: "users",
     tag: "5-Dev Squad",
   },
@@ -863,7 +863,7 @@ export const SERVICES = [
     id: "ui-ux",
     title: "UI/UX Engineering",
     description:
-      "Fluid 60fps responsive screens crafted cleanly for multi-role apps.",
+      "Fluid 60fps responsive UI crafted for multi-role apps.",
     icon: "sparkles",
     tag: "60fps Responsive",
   },
