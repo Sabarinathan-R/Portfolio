@@ -150,8 +150,8 @@
 .exp-timeline-line {
   position: absolute;
   top: 6px;
-  left: 16.666%;
-  right: 16.666%;
+  left: calc((100% - 1.7rem) / 6);
+  right: calc((100% - 1.7rem) / 6);
   height: 2px;
   transform-origin: left center;
   background: linear-gradient(90deg, var(--cyan), var(--electric-bright), var(--violet));
@@ -380,7 +380,7 @@
 
 @media (max-width: 1180px) {
   .exp-ach-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .exp-hero-banner,
@@ -399,7 +399,7 @@
 
   .exp-hero-banner,
   .ach-hero-banner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.65rem;
     text-align: center;
   }
@@ -446,31 +446,64 @@
   }
 
   .exp-milestones-grid {
-    grid-template-columns: 1fr;
-    padding-left: 1.2rem;
-    gap: 0.65rem;
-    border-left: 2px solid rgba(0, 240, 255, 0.45);
-    margin-left: 0.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 1.5rem;
+    gap: 0.7rem;
   }
 
   .exp-milestone-card {
     position: relative;
-    padding: 0.72rem 0.8rem;
-    gap: 0.24rem;
-    border-radius: 13px;
+    padding: 0.78rem 0.85rem;
+    gap: 0.26rem;
+    border-radius: 14px;
+  }
+
+  .exp-milestone-card:hover {
+    transform: none;
+  }
+
+  .exp-milestone-card:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: -0.95rem;
+    top: 1.12rem;
+    transform: translateX(-50%);
+    width: 2px;
+    height: calc(100% + 0.7rem);
+    background: linear-gradient(180deg, var(--cyan), rgba(56, 189, 248, 0.55) 55%, var(--violet));
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .exp-milestone-card::after {
+    content: "";
+    position: absolute;
+    left: -0.95rem;
+    top: 1.12rem;
+    transform: translateY(-50%);
+    width: 0.95rem;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--cyan), rgba(56, 189, 248, 0.25));
+    pointer-events: none;
+    z-index: 1;
   }
 
   .exp-mobile-dot {
     display: block;
     position: absolute;
-    left: calc(-1.2rem - 6px);
-    top: 13px;
-    width: 10px;
-    height: 10px;
+    left: -0.95rem;
+    top: 1.12rem;
+    transform: translate(-50%, -50%);
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: var(--cyan);
     border: 2px solid #040c24;
-    box-shadow: 0 0 10px var(--cyan);
+    box-shadow:
+      0 0 0 3.5px rgba(0, 240, 255, 0.16),
+      0 0 12px rgba(0, 240, 255, 0.75);
+    z-index: 3;
   }
 
   .exp-node-period {
