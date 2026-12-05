@@ -468,13 +468,23 @@
     gap: 0.34rem;
   }
 
-  .contact-whatsapp-btn,
-  .contact-mailto-btn {
+  .contact-submit-row .contact-whatsapp-btn,
+  .contact-submit-row .contact-mailto-btn {
     width: 38px;
     height: 38px;
     padding: 0;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
     border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .contact-submit-row .contact-whatsapp-btn svg,
+  .contact-submit-row .contact-mailto-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
   }
 }
 
