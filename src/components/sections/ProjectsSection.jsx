@@ -278,13 +278,19 @@ const ProjectDetailModal = ({ project, onClose }) => {
                     className="project-modal-3d-img"
                     draggable={false}
                   />
+                  {project.image && (
+                    <div
+                      className="project-modal-hero-logo"
+                      style={{
+                        borderColor: `${project.accent || "#38BDF8"}aa`,
+                        boxShadow: `0 16px 32px rgba(0, 0, 0, 0.72), 0 0 24px ${project.accent || "#00F0FF"}50`,
+                      }}
+                    >
+                      <ProjectMark project={project} size="md" />
+                    </div>
+                  )}
                 </div>
-                <div className="project-modal-brand-row">
-                  <div className="project-modal-mini-icon">
-                    <ProjectMark project={project} size="sm" />
-                  </div>
-                  <div className="project-modal-platform-pill">{project.platform}</div>
-                </div>
+                <div className="project-modal-platform-pill">{project.platform}</div>
               </>
             ) : (
               <>
