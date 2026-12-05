@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Award,
   Briefcase,
   Cpu,
   Download,
   FolderKanban,
   Home,
+  Layers,
   Mail,
   Menu,
   User,
@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   { id: "skills", label: "Skills", icon: Cpu },
   { id: "projects", label: "Projects", icon: FolderKanban },
   { id: "experience", label: "Experience", icon: Briefcase },
-  { id: "achievements", label: "Achievements", icon: Award },
+  { id: "services", label: "Services", icon: Layers },
   { id: "contact", label: "Contact", icon: Mail },
 ];
 

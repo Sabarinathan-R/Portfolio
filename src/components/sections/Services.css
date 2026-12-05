@@ -1,6 +1,6 @@
 .section-wrap.services-section {
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
+  padding-top: 1.35rem;
+  padding-bottom: 0.85rem;
 }
 
 .services-header {
@@ -234,7 +234,7 @@
 
 @media (max-width: 360px) {
   .services-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .services-grid > .service-slot:last-child {
