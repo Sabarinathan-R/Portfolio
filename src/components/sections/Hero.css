@@ -356,62 +356,122 @@
 
 @media (max-width: 680px) {
   .hero-section {
-    padding: 5.5rem 1rem 2.25rem;
+    padding: 4.75rem 0.95rem 1.35rem;
     min-height: auto;
+  }
+
+  .hero-grid {
+    gap: 1.35rem;
   }
 
   .hero-left {
     align-items: center;
     text-align: center;
+    gap: 0.65rem;
+  }
+
+  .hero-greeting {
+    font-size: 0.88rem;
+  }
+
+  .hero-name {
+    font-size: 2.15rem;
+    line-height: 1.08;
+  }
+
+  .hero-role {
+    font-size: 0.88rem;
+    line-height: 1.35;
   }
 
   .hero-description {
-    text-align: justify;
-    text-justify: inter-word;
+    font-size: 0.82rem;
+    line-height: 1.54;
+    text-align: center;
   }
 
-  .hero-cta-row,
+  .hero-cta-row {
+    width: 100%;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .hero-cta-primary,
+  .hero-cta-secondary {
+    padding: 0.64rem 1.1rem;
+    font-size: 0.8rem;
+  }
+
   .hero-socials {
     justify-content: center;
+    margin-top: 0.2rem;
+  }
+
+  .hero-social-pill {
+    width: 34px;
+    height: 34px;
   }
 
   .hero-artwork-img {
     width: 100%;
-    max-width: 350px;
+    max-width: 285px;
     height: auto;
   }
 
   .hero-stats-col {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem;
+    gap: 0.48rem;
   }
 
   .hero-stat-card {
-    padding: 0.72rem 0.6rem;
+    padding: 0.65rem 0.45rem;
+    border-radius: 14px;
   }
 
   .hero-stat-inner {
     flex-direction: column;
     text-align: center;
-    gap: 0.45rem;
+    gap: 0.35rem;
+  }
+
+  .hero-stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
   }
 
   .hero-stat-value {
-    font-size: 1.18rem;
+    font-size: 1.08rem;
   }
 
   .hero-stat-label {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
+    line-height: 1.2;
+  }
+
+  .hero-motto {
+    font-size: 0.78rem;
+    margin-top: 0.15rem;
+    padding-bottom: 0.38rem;
   }
 }
 
 @media (max-width: 420px) {
-  .hero-stats-col {
-    grid-template-columns: 1fr;
+  .hero-name {
+    font-size: 1.88rem;
   }
 
-  .hero-stat-inner {
-    flex-direction: row;
-    text-align: left;
+  .hero-artwork-img {
+    max-width: 245px;
+  }
+
+  .hero-stats-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.38rem;
+  }
+
+  .hero-stat-value {
+    font-size: 0.98rem;
   }
 }

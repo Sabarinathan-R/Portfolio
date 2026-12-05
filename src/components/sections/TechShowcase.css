@@ -341,25 +341,86 @@
 }
 
 @media (max-width: 768px) {
+  .tech-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.42rem;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .tech-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tech-filter-tab {
+    flex-shrink: 0;
+    padding: 0.36rem 0.78rem;
+    font-size: 0.73rem;
+  }
+
+  .skills-explore-btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.78rem;
+  }
+
   .tech-bento-grid,
   .skills-modal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .skills-modal {
+    padding: 1.1rem;
+  }
+
+  .skills-modal-title {
+    font-size: 1.18rem;
   }
 }
 
 @media (max-width: 560px) {
+  .marquee-circle-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tech-row-shell {
+    gap: 0.4rem;
+  }
+
   .tech-bento-card {
-    min-width: 196px;
-    height: 70px;
-    padding: 0.6rem 0.85rem;
+    min-width: 156px;
+    height: 58px;
+    padding: 0.45rem 0.68rem;
+    gap: 0.55rem;
+    border-radius: 13px;
   }
 
   .tech-bento-icon {
-    width: 40px;
-    height: 40px;
-    padding: 6px;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    border-radius: 9px;
   }
 
+  .tech-bento-name {
+    font-size: 0.78rem;
+  }
+
+  .tech-bento-cat {
+    font-size: 0.62rem;
+  }
+
+  .skills-modal-item {
+    padding: 0.52rem 0.62rem;
+    gap: 0.55rem;
+  }
+}
+
+@media (max-width: 380px) {
   .tech-bento-grid,
   .skills-modal-grid {
     grid-template-columns: 1fr;

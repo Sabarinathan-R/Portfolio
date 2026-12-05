@@ -879,15 +879,39 @@
 
 @media (max-width: 768px) {
   .project-card {
-    width: 318px;
-    min-height: 192px;
-    padding: 1.05rem;
+    width: 286px;
+    min-height: 170px;
+    padding: 0.92rem;
+    border-radius: 17px;
   }
 
-  .project-desc,
+  .project-title {
+    font-size: 0.96rem;
+  }
+
+  .project-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .project-desc {
+    font-size: 0.72rem;
+    line-height: 1.44;
+    text-align: left;
+  }
+
   .project-modal-desc {
-    text-align: justify;
-    text-justify: inter-word;
+    font-size: 0.8rem;
+    line-height: 1.54;
+    text-align: left;
+  }
+
+  .project-tag-pill {
+    font-size: 0.62rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  .project-modal {
+    padding: 1.05rem;
   }
 
   .project-modal-topbar {
@@ -897,22 +921,26 @@
   }
 
   .project-modal-identity {
-    padding-right: 2.4rem;
+    padding-right: 2.2rem;
+  }
+
+  .project-modal-title {
+    font-size: 1.24rem;
   }
 
   .project-modal-hero-logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
   }
 
   .project-modal-visual {
-    min-height: 210px;
+    min-height: 165px;
   }
 
   .project-modal-3d-img {
-    width: 190px;
-    height: 190px;
+    width: 155px;
+    height: 155px;
   }
 
   .project-modal-content {
@@ -924,6 +952,7 @@
     width: 100%;
     align-items: flex-start;
     text-align: left;
+    padding: 0.8rem;
   }
 
   .project-modal-metrics,
@@ -932,27 +961,42 @@
     justify-content: flex-start;
   }
 
+  .project-modal-links .btn-primary,
+  .project-modal-links .btn-glass {
+    padding: 0.48rem 0.85rem;
+    font-size: 0.76rem;
+  }
+
+  .all-projects-modal {
+    padding: 1.05rem;
+  }
+
+  .all-projects-search,
+  .all-projects-search input {
+    width: 100%;
+  }
+
   .project-phone-mockup {
-    width: 86px;
-    height: 144px;
+    width: 82px;
+    height: 136px;
   }
 
   .project-device-stage--art,
   .project-card-3d-wrap {
-    width: 142px;
-    height: 142px;
-    margin-top: -10px;
+    width: 120px;
+    height: 120px;
+    margin-top: -6px;
   }
 
   .project-card-logo-3d {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
   }
 
   .project-phone-logo-wrap {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
   }
 
   .project-modal-body {
@@ -961,15 +1005,45 @@
 }
 
 @media (max-width: 560px) {
+  .project-row-shell {
+    gap: 0.35rem;
+  }
+
   .project-edge-arrow {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .project-card {
-    width: 282px;
+    width: 260px;
   }
 
+  .all-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .all-project-item {
+    padding: 0.55rem 0.6rem;
+    gap: 0.55rem;
+  }
+
+  .all-project-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .all-project-text strong {
+    font-size: 0.8rem;
+  }
+
+  .all-project-text span {
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 400px) {
   .all-projects-grid {
     grid-template-columns: 1fr;
   }

@@ -231,22 +231,50 @@
 }
 
 @media (max-width: 780px) {
+  .section-wrap.contact-section {
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+
   .contact-open-grid {
     grid-template-columns: 1fr;
+    gap: 1.15rem;
   }
 
   .contact-intro-col {
     align-items: center;
     text-align: center;
+    gap: 0.55rem;
+  }
+
+  .contact-title {
+    font-size: 1.4rem;
   }
 
   .contact-intro {
-    text-align: justify;
-    text-justify: inter-word;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .contact-cta-pill {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.78rem;
   }
 
   .contact-info-col {
     align-items: center;
+    gap: 0.65rem;
+  }
+
+  .contact-line-item {
+    font-size: 0.8rem;
+  }
+
+  .contact-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
   }
 
   .contact-social-row {
@@ -255,9 +283,35 @@
 
   .contact-form-panel {
     grid-column: auto;
+    padding: 1.05rem;
+    border-radius: 18px;
+  }
+
+  .contact-form {
+    gap: 0.6rem;
   }
 
   .contact-form-row {
     grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .contact-input {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .contact-submit-btn {
+    padding: 0.68rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .contact-mailto-btn {
+    padding: 0.68rem;
+  }
+
+  .contact-plane-img {
+    width: 150px;
+    height: 150px;
   }
 }

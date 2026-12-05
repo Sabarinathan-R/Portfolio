@@ -392,18 +392,37 @@
 @media (max-width: 760px) {
   .exp-panel,
   .ach-panel {
-    padding: 1.35rem 1.2rem;
+    padding: 1.1rem 1rem;
+    gap: 0.9rem;
+    border-radius: 18px;
   }
 
   .exp-hero-banner,
   .ach-hero-banner {
     grid-template-columns: 1fr;
+    gap: 0.65rem;
     text-align: center;
   }
 
   .exp-header,
   .ach-header {
     align-items: center;
+    gap: 0.38rem;
+  }
+
+  .exp-title {
+    font-size: 1.32rem;
+  }
+
+  .exp-subtitle {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    max-width: 100%;
+  }
+
+  .exp-active-strip {
+    font-size: 0.66rem;
+    padding: 0.24rem 0.62rem;
   }
 
   .exp-briefcase-stage,
@@ -413,15 +432,13 @@
   }
 
   .exp-briefcase-img {
-    width: min(210px, 60vw);
-    height: auto;
-    aspect-ratio: 1 / 1;
+    width: 156px;
+    height: 156px;
   }
 
   .ach-trophy-img {
-    width: min(220px, 62vw);
-    height: auto;
-    aspect-ratio: 1 / 1;
+    width: 164px;
+    height: 164px;
   }
 
   .exp-rail-row {
@@ -430,36 +447,112 @@
 
   .exp-milestones-grid {
     grid-template-columns: 1fr;
-    padding-left: 1.5rem;
-    gap: 0.85rem;
+    padding-left: 1.2rem;
+    gap: 0.65rem;
     border-left: 2px solid rgba(0, 240, 255, 0.45);
-    margin-left: 0.35rem;
+    margin-left: 0.25rem;
   }
 
   .exp-milestone-card {
     position: relative;
+    padding: 0.72rem 0.8rem;
+    gap: 0.24rem;
+    border-radius: 13px;
   }
 
   .exp-mobile-dot {
     display: block;
     position: absolute;
-    left: calc(-1.5rem - 7px);
-    top: 14px;
-    width: 12px;
-    height: 12px;
+    left: calc(-1.2rem - 6px);
+    top: 13px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: var(--cyan);
     border: 2px solid #040c24;
-    box-shadow: 0 0 12px var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+
+  .exp-node-period {
+    font-size: 0.66rem;
+  }
+
+  .exp-node-role {
+    font-size: 0.84rem;
+  }
+
+  .exp-node-org {
+    font-size: 0.69rem;
+  }
+
+  .exp-node-desc {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .exp-node-badge {
+    font-size: 0.62rem;
+    padding: 0.16rem 0.5rem;
+  }
+
+  .ach-cards-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.48rem;
+  }
+
+  .ach-mini-card {
+    padding: 0.68rem 0.35rem;
+    border-radius: 13px;
+  }
+
+  .ach-mini-3d-wrap {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ach-mini-3d-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .ach-mini-val {
+    font-size: 1.08rem;
+  }
+
+  .ach-mini-label {
+    font-size: 0.62rem;
+    line-height: 1.18;
   }
 
   .ach-extra-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.48rem;
+  }
+
+  .ach-extra-grid > .ach-extra-pill:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ach-extra-pill {
+    padding: 0.48rem 0.6rem;
+  }
+
+  .ach-extra-copy strong {
+    font-size: 0.76rem;
+  }
+
+  .ach-extra-copy span {
+    font-size: 0.62rem;
   }
 }
 
-@media (max-width: 480px) {
-  .ach-cards-row {
+@media (max-width: 360px) {
+  .ach-cards-row,
+  .ach-extra-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ach-extra-grid > .ach-extra-pill:last-child {
+    grid-column: auto;
   }
 }

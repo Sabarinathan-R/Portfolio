@@ -200,14 +200,33 @@
 
 @media (max-width: 640px) {
   .navbar-outer {
-    padding: 0.65rem 1rem;
+    padding: 0.52rem 0.9rem;
+  }
+
+  .navbar-brand {
+    transform: scale(0.9);
+    transform-origin: left center;
   }
 
   .navbar-resume-btn span {
     display: none;
   }
 
-  .navbar-resume-btn {
-    padding: 0.55rem;
+  .navbar-resume-btn,
+  .navbar-mobile-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .navbar-mobile-drawer {
+    padding: 0.85rem;
+    gap: 0.7rem;
+  }
+
+  .navbar-mobile-link {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.82rem;
   }
 }
