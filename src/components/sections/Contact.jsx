@@ -20,14 +20,19 @@ import {
 } from "../ui/TechLogo";
 import "./Contact.css";
 
+const CONTACT_COOLDOWN_MS = 20000;
+const COOLDOWN_STORAGE_KEY = "sr_portfolio_contact_last_sent";
+
 const Contact = () => {
   const formRef = useRef(null);
   const nameInputRef = useRef(null);
+  const lastSentRef = useRef(0);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "Mobile App Development Inquiry",
     message: "",
+    website: "",
   });
   const [status, setStatus] = useState({ type: "idle", text: "" });
   const [submitting, setSubmitting] = useState(false);
@@ -78,6 +83,40 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Honeypot trap: automated bots filling hidden fields are silently ignored without burning quota.
+    if (formData.website.trim()) {
+      setStatus({
+        type: "success",
+        text: "Message sent successfully! I will get back to you shortly.",
+      });
+      setFormData({
+        name: "",
+        email: "",
+        subject: "Mobile App Development Inquiry",
+        message: "",
+        website: "",
+      });
+      return;
+    }
+
+    const now = Date.now();
+    let storedLast = 0;
+    try {
+      storedLast = Number(sessionStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
+    } catch {
+      storedLast = 0;
+    }
+    const elapsed = now - Math.max(lastSentRef.current, storedLast);
+    if (elapsed < CONTACT_COOLDOWN_MS) {
+      const waitSeconds = Math.ceil((CONTACT_COOLDOWN_MS - elapsed) / 1000);
+      setStatus({
+        type: "error",
+        text: `Please wait ${waitSeconds}s before sending another message.`,
+      });
+      return;
+    }
+
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
     const trimmedMsg = formData.message.trim();
@@ -117,8 +156,23 @@ const Contact = () => {
           subject: formData.subject,
           message: `[Subject: ${formData.subject}]\n\n${trimmedMsg}`,
         },
-        { publicKey }
+        {
+          publicKey,
+          blockHeadless: true,
+          limitRate: {
+            id: "portfolio-contact-form",
+            throttle: CONTACT_COOLDOWN_MS,
+          },
+        }
       );
+
+      const sentAt = Date.now();
+      lastSentRef.current = sentAt;
+      try {
+        sessionStorage.setItem(COOLDOWN_STORAGE_KEY, String(sentAt));
+      } catch {
+        // Ignore storage restrictions in private browsing
+      }
 
       setStatus({
         type: "success",
@@ -129,6 +183,7 @@ const Contact = () => {
         email: "",
         subject: "Mobile App Development Inquiry",
         message: "",
+        website: "",
       });
     } catch (error) {
       console.error("EmailJS delivery failed:", error);
@@ -247,6 +302,18 @@ const Contact = () => {
           <div data-parallax-card="true" className="contact-form-wrap">
             <TiltCard className="contact-form-panel" maxTilt={4}>
               <form ref={formRef} onSubmit={handleSubmit} className="contact-form" noValidate>
+                <div className="contact-honeypot" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave empty</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={handleChange}
+                  />
+                </div>
                 <div className="contact-form-row">
                   <div className="contact-field">
                     <label htmlFor="contact-name" className="sr-only">
@@ -257,6 +324,7 @@ const Contact = () => {
                       id="contact-name"
                       type="text"
                       name="name"
+                      maxLength={80}
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your Name"
@@ -273,6 +341,7 @@ const Contact = () => {
                       id="contact-email"
                       type="email"
                       name="email"
+                      maxLength={120}
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Your Email"
@@ -309,6 +378,7 @@ const Contact = () => {
                     id="contact-message"
                     name="message"
                     rows={4}
+                    maxLength={2000}
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Your Message..."

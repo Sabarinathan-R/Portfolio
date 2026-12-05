@@ -142,100 +142,114 @@ const Navbar = () => {
 
       <AnimatePresence>
         {mobileOpen && (
-          <>
-            <motion.div
-              key="mobile-backdrop"
-              className="navbar-mobile-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              onClick={() => setMobileOpen(false)}
-              aria-hidden="true"
-            />
+          <motion.div
+            key="mobile-backdrop"
+            className="navbar-mobile-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.2 } }}
+            exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.16 } }}
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+        )}
 
-            <motion.div
-              key="mobile-drawer"
-              className="navbar-mobile-drawer glass-panel"
-              initial={{ opacity: 0, y: -14, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.96 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="navbar-mobile-topmeta">
-                <span className="navbar-mobile-kicker">Navigate Portfolio</span>
-                <span className="navbar-mobile-status">
-                  <span className="navbar-status-dot" aria-hidden="true" />
-                  <span>Open to Work</span>
-                </span>
-              </div>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-drawer"
+            className="navbar-mobile-drawer"
+            initial={{ opacity: 0, y: -12, scale: 0.97 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+            }}
+            exit={{
+              opacity: 0,
+              y: -10,
+              scale: 0.97,
+              pointerEvents: "none",
+              transition: { duration: 0.16, ease: [0.4, 0, 1, 1] },
+            }}
+          >
+            <div className="navbar-mobile-topmeta">
+              <span className="navbar-mobile-kicker">Navigate Portfolio</span>
+              <span className="navbar-mobile-status">
+                <span className="navbar-status-dot" aria-hidden="true" />
+                <span>Open to Work</span>
+              </span>
+            </div>
 
-              <ul className="navbar-mobile-list">
-                {NAV_ITEMS.map((item, idx) => {
-                  const Icon = item.icon;
-                  const isActive = activeId === item.id;
-                  const isFullSpan = idx === NAV_ITEMS.length - 1;
+            <ul className="navbar-mobile-list">
+              {NAV_ITEMS.map((item, idx) => {
+                const Icon = item.icon;
+                const isActive = activeId === item.id;
+                const isFullSpan = idx === NAV_ITEMS.length - 1;
 
-                  return (
-                    <motion.li
-                      key={item.id}
-                      className={isFullSpan ? "navbar-mobile-item--full" : ""}
-                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -6, scale: 0.96 }}
-                      transition={{
-                        duration: 0.24,
-                        delay: 0.03 + idx * 0.032,
+                return (
+                  <motion.li
+                    key={item.id}
+                    className={isFullSpan ? "navbar-mobile-item--full" : ""}
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: {
+                        duration: 0.2,
+                        delay: 0.02 + idx * 0.025,
                         ease: [0.22, 1, 0.36, 1],
-                      }}
-                      whileTap={{ scale: 0.96 }}
+                      },
+                    }}
+                    whileTap={{ scale: 0.96 }}
+                  >
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => handleLinkClick(e, item.id)}
+                      className={`navbar-mobile-link ${
+                        isActive ? "navbar-mobile-link--active" : ""
+                      }`}
                     >
-                      <a
-                        href={`#${item.id}`}
-                        onClick={(e) => handleLinkClick(e, item.id)}
-                        className={`navbar-mobile-link ${
-                          isActive ? "navbar-mobile-link--active" : ""
-                        }`}
-                      >
-                        <Icon size={14} className="navbar-mobile-ico" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </a>
-                    </motion.li>
-                  );
-                })}
-              </ul>
+                      <Icon size={14} className="navbar-mobile-ico" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </a>
+                  </motion.li>
+                );
+              })}
+            </ul>
 
-              <motion.div
-                className="navbar-mobile-cta-row"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.26, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            <motion.div
+              className="navbar-mobile-cta-row"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.22, delay: 0.18, ease: [0.22, 1, 0.36, 1] },
+              }}
+            >
+              <a
+                href={MEDIA.resumePdf}
+                download="Sabarinathan_R Resume.pdf"
+                className="btn-primary navbar-mobile-resume"
+                onClick={() => setMobileOpen(false)}
               >
-                <a
-                  href={MEDIA.resumePdf}
-                  download="Sabarinathan_R Resume.pdf"
-                  className="btn-primary navbar-mobile-resume"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <Download size={15} />
-                  <span>Download Resume</span>
-                </a>
+                <Download size={15} />
+                <span>Download Resume</span>
+              </a>
 
-                <a
-                  href={PROFILE.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-glass navbar-mobile-wa"
-                  aria-label="Chat on WhatsApp"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <WhatsAppIcon size={16} />
-                  <span>WhatsApp</span>
-                </a>
-              </motion.div>
+              <a
+                href={PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-glass navbar-mobile-wa"
+                aria-label="Chat on WhatsApp"
+                onClick={() => setMobileOpen(false)}
+              >
+                <WhatsAppIcon size={16} />
+                <span>WhatsApp</span>
+              </a>
             </motion.div>
-          </>
+          </motion.div>
         )}
       </AnimatePresence>
 

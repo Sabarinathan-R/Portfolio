@@ -163,13 +163,15 @@
   flex-direction: column;
   gap: 0.78rem;
   border-radius: 20px;
-  border-color: rgba(0, 240, 255, 0.36);
-  background: linear-gradient(160deg, rgba(10, 24, 62, 0.96), rgba(4, 10, 30, 0.98));
+  border: 1px solid rgba(0, 240, 255, 0.36);
+  background: linear-gradient(160deg, rgba(10, 24, 62, 0.97), rgba(4, 10, 30, 0.99));
   box-shadow:
     0 24px 55px rgba(0, 0, 0, 0.72),
-    0 0 32px rgba(0, 240, 255, 0.16);
+    0 0 32px rgba(0, 240, 255, 0.16),
+    inset 0 1px 0 rgba(125, 211, 252, 0.18);
   transform-origin: top center;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 
 .navbar-mobile-drawer::before {
