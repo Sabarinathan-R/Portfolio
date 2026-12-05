@@ -141,6 +141,23 @@ export const TECHNOLOGIES = [
   { id: "razorpay", name: "Razorpay", category: "Payment Gateway", color: "#3B82F6" },
   { id: "cashfree", name: "Cashfree", category: "Payment Gateway", color: "#A855F7" },
   { id: "mlkit", name: "ML Kit & CV", category: "Face Recognition AI", color: "#00F0FF" },
+  { id: "agora", name: "Agora SDK", category: "Voice • Video • Whiteboard", color: "#099DFD" },
+  { id: "websockets", name: "WebSockets", category: "Realtime Sync & Chat", color: "#00F0FF" },
+  { id: "riverpod", name: "Riverpod", category: "Reactive State & DI", color: "#38BDF8" },
+  { id: "cleanarch", name: "Clean Architecture", category: "Modular • MVVM", color: "#6366F1" },
+  { id: "offline", name: "Offline Sync", category: "Local DB • Offline Maps", color: "#22C55E" },
+  { id: "i18n", name: "Localization (ARB)", category: "Multi-Language i18n", color: "#F59E0B" },
+  { id: "deeplinking", name: "Deep Linking", category: "App & Universal Links", color: "#A855F7" },
+  { id: "onnx", name: "ONNX Runtime AI", category: "Edge Face Verification", color: "#3B82F6" },
+  { id: "tensorflow", name: "TensorFlow & CV", category: "OpenCV • Attendance AI", color: "#FF6F00" },
+  { id: "gemini", name: "Gemini AI & RAG", category: "FastAPI • Vector Search", color: "#38BDF8" },
+  { id: "appleiap", name: "Apple IAP", category: "In-App Purchase • AutoPay", color: "#E2E8F0" },
+  { id: "biometric", name: "Biometric Auth", category: "FaceID & Fingerprint", color: "#10B981" },
+  { id: "aws", name: "AWS S3 & Cloud", category: "Cloud Storage & Media", color: "#FF9900" },
+  { id: "python", name: "Python", category: "FastAPI & Django APIs", color: "#3776AB" },
+  { id: "laravel", name: "Laravel & PHP", category: "Backend REST APIs", color: "#FF2D20" },
+  { id: "storeops", name: "App Publishing", category: "Play Console & App Store", color: "#34D399" },
+  { id: "devtools", name: "Flutter DevTools", category: "60fps & Memory Profiling", color: "#00F0FF" },
 ];
 
 export const PROJECTS_ROW_1 = [
@@ -722,7 +739,7 @@ export const OTHER_PROJECTS = [
 export const EXPERIENCE_TIMELINE = [
   {
     id: "nulinz-senior",
-    period: "Feb 2024 – Present",
+    period: "Aug 2023 – Present",
     role: "Senior Flutter Developer",
     organization: "Nulinz Technology • Salem, India",
     badge: "Current Role",

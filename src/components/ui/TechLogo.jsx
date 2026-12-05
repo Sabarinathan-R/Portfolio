@@ -1,4 +1,78 @@
 
+import flutterWebp from "../../assets/tech/flutter.webp";
+import dartWebp from "../../assets/tech/dart.webp";
+import firebaseWebp from "../../assets/tech/firebase.webp";
+import getxWebp from "../../assets/tech/getx.webp";
+import blocWebp from "../../assets/tech/bloc.webp";
+import providerWebp from "../../assets/tech/provider.webp";
+import cubitWebp from "../../assets/tech/cubit.webp";
+import restWebp from "../../assets/tech/rest.webp";
+import nodejsWebp from "../../assets/tech/nodejs.webp";
+import mongodbWebp from "../../assets/tech/mongodb.webp";
+import mysqlWebp from "../../assets/tech/mysql.webp";
+import gitWebp from "../../assets/tech/git.webp";
+import cicdWebp from "../../assets/tech/cicd.webp";
+import supabaseWebp from "../../assets/tech/supabase.webp";
+import mapsWebp from "../../assets/tech/maps.webp";
+import razorpayWebp from "../../assets/tech/razorpay.webp";
+import cashfreeWebp from "../../assets/tech/cashfree.webp";
+import mlkitWebp from "../../assets/tech/mlkit.webp";
+import agoraWebp from "../../assets/tech/agora.webp";
+import websocketsWebp from "../../assets/tech/websockets.webp";
+import riverpodWebp from "../../assets/tech/riverpod.webp";
+import cleanarchWebp from "../../assets/tech/cleanarch.webp";
+import offlineWebp from "../../assets/tech/offline.webp";
+import i18nWebp from "../../assets/tech/i18n.webp";
+import deeplinkingWebp from "../../assets/tech/deeplinking.webp";
+import onnxWebp from "../../assets/tech/onnx.webp";
+import tensorflowWebp from "../../assets/tech/tensorflow.webp";
+import geminiWebp from "../../assets/tech/gemini.webp";
+import appleiapWebp from "../../assets/tech/appleiap.webp";
+import biometricWebp from "../../assets/tech/biometric.webp";
+import awsWebp from "../../assets/tech/aws.webp";
+import pythonWebp from "../../assets/tech/python.webp";
+import laravelWebp from "../../assets/tech/laravel.webp";
+import storeopsWebp from "../../assets/tech/storeops.webp";
+import devtoolsWebp from "../../assets/tech/devtools.webp";
+
+const TECH_WEBP_ICONS = {
+  flutter: flutterWebp,
+  dart: dartWebp,
+  firebase: firebaseWebp,
+  getx: getxWebp,
+  bloc: blocWebp,
+  provider: providerWebp,
+  cubit: cubitWebp,
+  rest: restWebp,
+  nodejs: nodejsWebp,
+  mongodb: mongodbWebp,
+  mysql: mysqlWebp,
+  git: gitWebp,
+  cicd: cicdWebp,
+  supabase: supabaseWebp,
+  maps: mapsWebp,
+  razorpay: razorpayWebp,
+  cashfree: cashfreeWebp,
+  mlkit: mlkitWebp,
+  agora: agoraWebp,
+  websockets: websocketsWebp,
+  riverpod: riverpodWebp,
+  cleanarch: cleanarchWebp,
+  offline: offlineWebp,
+  i18n: i18nWebp,
+  deeplinking: deeplinkingWebp,
+  onnx: onnxWebp,
+  tensorflow: tensorflowWebp,
+  gemini: geminiWebp,
+  appleiap: appleiapWebp,
+  biometric: biometricWebp,
+  aws: awsWebp,
+  python: pythonWebp,
+  laravel: laravelWebp,
+  storeops: storeopsWebp,
+  devtools: devtoolsWebp,
+};
+
 export const SRMonogram = ({ size = 38 }) => (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
     <rect width="64" height="64" rx="16" fill="rgba(5, 13, 35, 0.9)" />
@@ -64,134 +138,23 @@ export const FlutterLogo = ({ size = 30 }) => (
   </svg>
 );
 
-const TechLogo = ({ id, color = "#38BDF8", size = 30 }) => {
-  switch (id) {
-    case "flutter":
-      return <FlutterLogo size={size} />;
-    case "dart":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5.5 5.5L12.5 2L21 10.5V18.5L17.5 21H9L3 15V7.5L5.5 5.5Z" fill="#0284C7" />
-          <path d="M5.5 5.5H14L21 12.5V18.5L14 18.5L5.5 10V5.5Z" fill="#38BDF8" />
-          <path d="M5.5 5.5L12.5 2L16.5 6H9.5L5.5 5.5Z" fill="#00F0FF" />
-        </svg>
-      );
-    case "firebase":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 18.5L7.8 3.2C8 2.3 9.2 2.1 9.6 2.9L12.2 7.8L5 18.5Z" fill="#F59E0B" />
-          <path d="M5 18.5L15.4 8.2C16 7.6 17 7.9 17.2 8.7L19 18.5L12 22.3L5 18.5Z" fill="#FBBF24" />
-          <path d="M5 18.5L12.2 7.8L14.1 11.4L5 18.5Z" fill="#D97706" />
-        </svg>
-      );
-    case "getx":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 6L10 12L4 18" stroke="#A855F7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M20 6L14 12L20 18" stroke="#00F0FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="12" cy="12" r="2.2" fill="#E879F9" />
-        </svg>
-      );
-    case "bloc":
-    case "cubit":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2.5L20 7V17L12 21.5L4 17V7L12 2.5Z" stroke={color} strokeWidth="2" fill="rgba(59,130,246,0.16)" />
-          <path d="M12 2.5V12M12 12L20 7M12 12L4 7M12 12V21.5" stroke="#00F0FF" strokeWidth="1.6" />
-        </svg>
-      );
-    case "provider":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="6" r="3" fill="#00F0FF" />
-          <circle cx="6" cy="17" r="3" fill="#3B82F6" />
-          <circle cx="18" cy="17" r="3" fill="#8B5CF6" />
-          <path d="M10.5 8.5L7.5 14.5M13.5 8.5L16.5 14.5M9 17H15" stroke="#38BDF8" strokeWidth="1.8" />
-        </svg>
-      );
-    case "rest":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M7 8L3 12L7 16M17 8L21 12L17 16" stroke="#00F0FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M13.5 5L10.5 19" stroke="#3B82F6" strokeWidth="2.2" strokeLinecap="round" />
-        </svg>
-      );
-    case "nodejs":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2.5L20.5 7.3V16.7L12 21.5L3.5 16.7V7.3L12 2.5Z" fill="rgba(34,197,94,0.18)" stroke="#22C55E" strokeWidth="2" />
-          <path d="M9.5 15V9L14.5 15V9" stroke="#4ADE80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "mongodb":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2.5C15.5 6.5 17 10.5 17 13.8C17 17.2 14.6 19.6 12 21.5C9.4 19.6 7 17.2 7 13.8C7 10.5 8.5 6.5 12 2.5Z" fill="#10B981" fillOpacity="0.85" />
-          <path d="M12 6V21.5" stroke="#A7F3D0" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-      );
-    case "mysql":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <ellipse cx="12" cy="6.5" rx="7.5" ry="3" stroke="#38BDF8" strokeWidth="2" fill="rgba(56,189,248,0.18)" />
-          <path d="M4.5 6.5V17.5C4.5 19.16 7.86 20.5 12 20.5C16.14 20.5 19.5 19.16 19.5 17.5V6.5" stroke="#38BDF8" strokeWidth="2" />
-          <path d="M4.5 12C4.5 13.66 7.86 15 12 15C16.14 15 19.5 13.66 19.5 12" stroke="#00F0FF" strokeWidth="1.8" />
-        </svg>
-      );
-    case "git":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3.5" y="12" width="12" height="12" rx="2.2" transform="rotate(-45 3.5 12)" fill="rgba(249,115,22,0.2)" stroke="#F97316" strokeWidth="1.8" />
-          <circle cx="12" cy="7.5" r="1.8" fill="#FB923C" />
-          <circle cx="12" cy="16" r="1.8" fill="#FB923C" />
-          <circle cx="16" cy="12" r="1.8" fill="#FB923C" />
-          <path d="M12 9.3V14.2M12 9.5L14.8 11" stroke="#FDBA74" strokeWidth="1.6" />
-        </svg>
-      );
-    case "cicd":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M19 8A7.5 7.5 0 0 0 5.5 9M5 16A7.5 7.5 0 0 0 18.5 15" stroke="#A78BFA" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M19 4.5V8.5H15M5 19.5V15.5H9" stroke="#00F0FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "supabase":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M13.5 3L5 13.5H12L10.5 21L19 10.5H12L13.5 3Z" fill="#34D399" stroke="#6EE7B7" strokeWidth="1.4" strokeLinejoin="round" />
-        </svg>
-      );
-    case "maps":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 21C12 21 18.5 14.4 18.5 9.5C18.5 5.9 15.6 3 12 3C8.4 3 5.5 5.9 5.5 9.5C5.5 14.4 12 21 12 21Z" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" strokeWidth="2" />
-          <circle cx="12" cy="9.5" r="2.6" fill="#00F0FF" />
-        </svg>
-      );
-    case "razorpay":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M14.5 3L9 13.5L13.5 11.5L10.5 21L18.5 9.5L13.5 11.5L14.5 3Z" fill="#3B82F6" stroke="#60A5FA" strokeWidth="1.2" strokeLinejoin="round" />
-          <path d="M5.5 21L8.5 14" stroke="#00F0FF" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-      );
-    case "cashfree":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="3" stroke="#A855F7" strokeWidth="2" fill="rgba(168,85,247,0.16)" />
-          <path d="M3 10H21M7 15H12" stroke="#00F0FF" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
-    case "mlkit":
-    default:
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="#00F0FF" strokeWidth="2" fill="rgba(0,240,255,0.14)" />
-          <circle cx="12" cy="12" r="2.5" fill="#38BDF8" />
-          <path d="M12 2V6M12 18V22M2 12H6M18 12H22" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
+const TechLogo = ({ id, size = 30 }) => {
+  const src = TECH_WEBP_ICONS[id];
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt=""
+        width={size}
+        height={size}
+        className="tech-logo-img"
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
+    );
   }
+  return <FlutterLogo size={size} />;
 };
 
 export default TechLogo;
