@@ -63,12 +63,10 @@
 .project-card--art {
   width: 404px;
   overflow: visible;
-  background: linear-gradient(
-    135deg,
-    rgba(16, 36, 94, 0.72) 0%,
-    rgba(8, 17, 48, 0.88) 54%,
-    rgba(24, 48, 128, 0.68) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(16, 36, 94, 0.72) 0%,
+      rgba(8, 17, 48, 0.88) 54%,
+      rgba(24, 48, 128, 0.68) 100%);
   border: 1px solid rgba(96, 165, 250, 0.42);
   box-shadow:
     0 16px 38px rgba(0, 0, 0, 0.55),
@@ -212,13 +210,14 @@
 
 .project-card-logo-3d {
   position: absolute;
-  top: 6px;
-  right: 4px;
-  width: 40px;
-  height: 40px;
-  padding: 4px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.95);
+  top: 8px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #ffffff;
   border: 1.5px solid rgba(56, 189, 248, 0.55);
   display: flex;
   align-items: center;
@@ -228,133 +227,14 @@
 }
 
 .project-card:hover .project-card-logo-3d {
-  transform: translateZ(34px) scale(1.08);
+  transform: translateZ(34px) scale(1.1);
 }
 
 .project-card-logo-3d img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 8px;
-}
-
-/* RICH 3D FALLBACK STAGE FOR DOMAIN-THEMED DEVICES */
-.project-rich-phone-stage {
-  position: relative;
-  width: 168px;
-  height: 176px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
-  perspective: 800px;
-}
-
-.project-phone-mockup--rich {
-  width: 108px;
-  height: 174px;
-  margin-top: -12px;
-  transform: rotateY(-18deg) rotateX(6deg) rotateZ(5deg);
-}
-
-.project-card:hover .project-phone-mockup--rich {
-  transform: rotateY(-7deg) rotateX(2deg) rotateZ(1deg) translateY(-5px);
-}
-
-.project-phone-logo-wrap--compact {
-  width: 46px;
-  height: 46px;
-  padding: 5px;
-  border-radius: 12px;
-}
-
-.phone-mini-bars {
-  width: 82%;
-  height: 28px;
-  padding: 4px 6px;
-  border-radius: 7px;
-  background: rgba(15, 29, 68, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 4px;
-}
-
-.phone-mini-bars span {
-  flex: 1;
-  border-radius: 3px;
-  opacity: 0.92;
-}
-
-.phone-mini-bars--wave {
-  align-items: center;
-}
-
-.phone-mini-scan {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1.5px solid;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.phone-mini-scan-line {
-  width: 78%;
-  height: 2px;
-  border-radius: 9999px;
-}
-
-.phone-mini-grid {
-  width: 76%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3px;
-}
-
-.phone-mini-grid span {
-  height: 9px;
-  border-radius: 2.5px;
-}
-
-.project-float-prop {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  border: 1.5px solid;
-  background: linear-gradient(145deg, rgba(16, 36, 94, 0.92), rgba(7, 14, 40, 0.96));
-  backdrop-filter: blur(10px);
-  transition: transform 0.45s var(--ease-cinematic);
-}
-
-.project-float-prop--primary {
-  left: 6px;
-  bottom: 16px;
-  width: 44px;
-  height: 44px;
-  transform: translateZ(26px) rotate(-6deg);
-}
-
-.project-float-prop--secondary {
-  top: 6px;
-  right: 8px;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  transform: translateZ(30px) rotate(8deg);
-}
-
-.project-card:hover .project-float-prop--primary {
-  transform: translateZ(36px) translateY(-4px) rotate(-2deg);
-}
-
-.project-card:hover .project-float-prop--secondary {
-  transform: translateZ(38px) translateY(-4px) rotate(2deg);
+  display: block;
 }
 
 .project-device-glow {
@@ -418,13 +298,11 @@
   content: "";
   position: absolute;
   inset: -20% -40%;
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(255, 255, 255, 0.12) 48%,
-    rgba(0, 240, 255, 0.08) 54%,
-    transparent 64%
-  );
+  background: linear-gradient(115deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.12) 48%,
+      rgba(0, 240, 255, 0.08) 54%,
+      transparent 64%);
   pointer-events: none;
 }
 
@@ -489,11 +367,12 @@
 }
 
 .project-phone-logo-wrap {
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.96);
-  padding: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -636,12 +515,14 @@
 .project-modal-icon-card {
   width: 148px;
   height: 148px;
-  border-radius: 26px;
+  border-radius: 28px;
+  overflow: hidden;
   background: #ffffff;
-  padding: 16px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
   box-shadow: 0 0 36px rgba(0, 240, 255, 0.28);
 }
 
@@ -822,11 +703,12 @@
 }
 
 .all-project-thumb {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border-radius: 12px;
+  overflow: hidden;
   background: #ffffff;
-  padding: 5px;
+  padding: 0;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -906,9 +788,9 @@
   }
 
   .project-card-logo-3d {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
   }
 
   .project-phone-logo-wrap {
