@@ -256,23 +256,53 @@ const ProjectDetailModal = ({ project, onClose }) => {
         </button>
 
         <div className="project-modal-body">
-          <div className="project-modal-visual">
-            <div className="project-modal-icon-card">
-              <ProjectMark project={project} size="lg" />
-            </div>
-            <div className="project-modal-platform-pill">{project.platform}</div>
-            <p className="project-modal-note">
-              {project.image
-                ? "Authentic application brand mark • Production release"
-                : "Placeholder monogram • Add official app logo in portfolioData.js"}
-            </p>
+          <div
+            className="project-modal-visual"
+            style={{
+              boxShadow: `inset 0 1px 0 rgba(125, 211, 252, 0.2), 0 0 32px ${project.accent || "#00F0FF"}1a`,
+            }}
+          >
+            <div
+              className="project-modal-aura"
+              style={{
+                background: `radial-gradient(circle at 50% 44%, ${project.accent || "#00F0FF"}38, rgba(37, 99, 235, 0.16) 52%, transparent 76%)`,
+              }}
+              aria-hidden="true"
+            />
+            {project.cardVisual ? (
+              <>
+                <div className="project-modal-3d-stage">
+                  <img
+                    src={project.cardVisual}
+                    alt={`${project.name} 3D visual`}
+                    className="project-modal-3d-img"
+                    draggable={false}
+                  />
+                </div>
+                <div className="project-modal-brand-row">
+                  <div className="project-modal-mini-icon">
+                    <ProjectMark project={project} size="sm" />
+                  </div>
+                  <div className="project-modal-platform-pill">{project.platform}</div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="project-modal-icon-card">
+                  <ProjectMark project={project} size="lg" />
+                </div>
+                <div className="project-modal-platform-pill">{project.platform}</div>
+              </>
+            )}
           </div>
 
           <div className="project-modal-content">
-            <span className="section-pill">{project.category}</span>
-            <h3 className="project-modal-title">{project.name}</h3>
+            <div className="project-modal-header">
+              <span className="section-pill">{project.category}</span>
+              <h3 className="project-modal-title">{project.name}</h3>
+            </div>
 
-            <div className="project-modal-block">
+            <div className="project-modal-glass-card">
               <h4 className="project-modal-subhead">What This App Does</h4>
               <p className="project-modal-desc">
                 {project.coreSummary || project.description}
@@ -289,7 +319,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
               </div>
             )}
 
-            <div className="project-modal-block">
+            <div className="project-modal-glass-card project-modal-glass-card--tech">
               <h4 className="project-modal-subhead">Technical Details</h4>
               {project.techSummary && (
                 <p className="project-modal-desc project-modal-desc--tech">
