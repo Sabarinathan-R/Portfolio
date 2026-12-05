@@ -834,6 +834,7 @@ export const SERVICES = [
       "End-to-end Flutter engineering for Android & iOS — from clean architecture and custom animations to Play Store & App Store release management.",
     icon: "smartphone",
     tag: "Android & iOS",
+    highlights: ["Flutter & Dart", "Custom Animations", "Play & App Store"],
   },
   {
     id: "arch-perf",
@@ -842,6 +843,7 @@ export const SERVICES = [
       "Scalable feature-modularized codebases with GetX, BLoC, Provider, Clean Architecture & MVVM — proven 30% load time reduction.",
     icon: "cpu",
     tag: "Clean Architecture",
+    highlights: ["GetX • BLoC • Provider", "Clean MVVM", "30% Faster Load"],
   },
   {
     id: "api-backend",
@@ -850,6 +852,7 @@ export const SERVICES = [
       "Secure REST APIs, Firebase Auth & FCM, Supabase, payment gateways (Razorpay, Cashfree, PhonePe), live GPS tracking, and AI/RAG endpoints.",
     icon: "network",
     tag: "Realtime & Cloud",
+    highlights: ["REST • Firebase • Supabase", "Razorpay • Cashfree • PhonePe", "Live GPS & RAG AI"],
   },
   {
     id: "team-lead",
@@ -858,6 +861,7 @@ export const SERVICES = [
       "Leading Agile sprints for a 5-developer Flutter team, driving code quality through structured PR reviews, release checklists, and mentorship.",
     icon: "users",
     tag: "Agile Execution",
+    highlights: ["5-Dev Flutter Squad", "Sprint Planning", "PR Reviews & Checklists"],
   },
   {
     id: "ui-ux",
@@ -866,6 +870,7 @@ export const SERVICES = [
       "Translating complex multi-role product designs into fluid 60fps responsive mobile interfaces, custom widgets, and intuitive user flows.",
     icon: "sparkles",
     tag: "Pixel-Crafted UI",
+    highlights: ["Fluid 60fps UI", "Multi-Role Flows", "Custom Widgets"],
   },
 ];
 

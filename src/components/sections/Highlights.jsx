@@ -27,9 +27,12 @@ const Highlights = () => {
   };
 
   const current = CERTIFICATIONS_AND_HIGHLIGHTS[activeIndex];
+  const counterLabel = `${String(activeIndex + 1).padStart(2, "0")} / ${String(
+    CERTIFICATIONS_AND_HIGHLIGHTS.length
+  ).padStart(2, "0")}`;
 
   return (
-    <section id="highlights" className="section-wrap">
+    <section id="highlights" className="section-wrap highlights-section">
       <div className="container-xl">
         <div
           className="highlights-shell glass-panel"
@@ -42,10 +45,11 @@ const Highlights = () => {
           <div className="highlights-left">
             <div
               className="highlights-phone-wrap"
-              data-parallax-depth="50"
+              data-parallax-depth="46"
               data-parallax-rotate="7"
               aria-hidden="true"
             >
+              <div className="highlights-phone-glow" />
               <img
                 src={MEDIA.highlightsPhone3D}
                 alt=""
@@ -89,9 +93,12 @@ const Highlights = () => {
                     transition={{ duration: 0.28 }}
                   >
                     <TiltCard className="highlight-spotlight-card" maxTilt={6}>
-                      <div className="highlight-badge">
-                        <BadgeCheck size={15} />
-                        <span>{current.badge}</span>
+                      <div className="highlight-card-top">
+                        <div className="highlight-badge">
+                          <BadgeCheck size={15} />
+                          <span>{current.badge}</span>
+                        </div>
+                        <span className="highlight-index-pill">{counterLabel}</span>
                       </div>
                       <h3 className="highlight-card-title">{current.title}</h3>
                       <div className="highlight-issuer">{current.issuer}</div>
