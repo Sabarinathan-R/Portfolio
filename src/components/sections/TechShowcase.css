@@ -343,24 +343,30 @@
 @media (max-width: 768px) {
   .tech-filter-bar,
   .skills-modal-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
+    overflow: visible;
     gap: 0.42rem;
-    margin-bottom: 0.8rem;
-    padding-bottom: 0.25rem;
+    margin-bottom: 0.85rem;
+    padding: 0.15rem 0;
   }
 
-  .tech-filter-bar::-webkit-scrollbar,
-  .skills-modal-tabs::-webkit-scrollbar {
-    display: none;
+  .tech-filter-bar {
+    justify-content: center;
+  }
+
+  .skills-modal-tabs {
+    justify-content: flex-start;
   }
 
   .tech-filter-tab {
     flex-shrink: 0;
-    padding: 0.36rem 0.78rem;
-    font-size: 0.72rem;
+    padding: 0.36rem 0.72rem;
+    font-size: 0.71rem;
+  }
+
+  .tech-filter-tab:hover,
+  .tech-filter-tab--active {
+    transform: none;
   }
 
   .skills-explore-btn {
