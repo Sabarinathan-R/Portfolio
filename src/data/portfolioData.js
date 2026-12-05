@@ -829,48 +829,43 @@ export const ACHIEVEMENTS = [
 export const SERVICES = [
   {
     id: "mobile-dev",
-    title: "Mobile Application Development",
+    title: "Mobile App Dev",
     description:
-      "End-to-end Flutter engineering for Android & iOS — from clean architecture and custom animations to Play Store & App Store release management.",
+      "End-to-end Flutter apps for Android & iOS ready for store launch.",
     icon: "smartphone",
-    tag: "Android & iOS",
-    highlights: ["Flutter & Dart", "Custom Animations", "Play & App Store"],
+    tag: "Android • iOS",
   },
   {
     id: "arch-perf",
-    title: "Application Architecture & Performance",
+    title: "Clean Architecture",
     description:
-      "Scalable feature-modularized codebases with GetX, BLoC, Provider, Clean Architecture & MVVM — proven 30% load time reduction.",
+      "Modular GetX, BLoC & MVVM codebases with 30% faster screen loads.",
     icon: "cpu",
-    tag: "Clean Architecture",
-    highlights: ["GetX • BLoC • Provider", "Clean MVVM", "30% Faster Load"],
+    tag: "30% Faster Load",
   },
   {
     id: "api-backend",
-    title: "API Integration & Backend Communication",
+    title: "APIs, Cloud & AI",
     description:
-      "Secure REST APIs, Firebase Auth & FCM, Supabase, payment gateways (Razorpay, Cashfree, PhonePe), live GPS tracking, and AI/RAG endpoints.",
+      "REST APIs, Firebase, payment gateways, live GPS & RAG AI flows.",
     icon: "network",
-    tag: "Realtime & Cloud",
-    highlights: ["REST • Firebase • Supabase", "Razorpay • Cashfree • PhonePe", "Live GPS & RAG AI"],
+    tag: "Firebase • Payments",
   },
   {
     id: "team-lead",
-    title: "Team Leadership & Mentoring",
+    title: "Team Leadership",
     description:
-      "Leading Agile sprints for a 5-developer Flutter team, driving code quality through structured PR reviews, release checklists, and mentorship.",
+      "Agile sprints, code reviews & mentoring for a 5-dev Flutter squad.",
     icon: "users",
-    tag: "Agile Execution",
-    highlights: ["5-Dev Flutter Squad", "Sprint Planning", "PR Reviews & Checklists"],
+    tag: "5-Dev Squad",
   },
   {
     id: "ui-ux",
-    title: "UI/UX Implementation",
+    title: "UI/UX Engineering",
     description:
-      "Translating complex multi-role product designs into fluid 60fps responsive mobile interfaces, custom widgets, and intuitive user flows.",
+      "Fluid 60fps responsive screens crafted cleanly for multi-role apps.",
     icon: "sparkles",
-    tag: "Pixel-Crafted UI",
-    highlights: ["Fluid 60fps UI", "Multi-Role Flows", "Custom Widgets"],
+    tag: "60fps Responsive",
   },
 ];
 
