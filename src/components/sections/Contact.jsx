@@ -101,17 +101,23 @@ const Contact = () => {
     setSubmitting(true);
     setStatus({ type: "idle", text: "" });
 
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_ylrhtfg";
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_35euc4b";
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "77PniSzHR96i7V6Ee";
+
     try {
       await emailjs.send(
-        "service_ylrhtfg",
-        "template_35euc4b",
+        serviceId,
+        templateId,
         {
           name: trimmedName,
+          from_name: trimmedName,
           email: trimmedEmail,
+          reply_to: trimmedEmail,
           subject: formData.subject,
           message: `[Subject: ${formData.subject}]\n\n${trimmedMsg}`,
         },
-        { publicKey: "77PniSzHR96i7V6Ee" }
+        { publicKey }
       );
 
       setStatus({
@@ -124,7 +130,8 @@ const Contact = () => {
         subject: "Mobile App Development Inquiry",
         message: "",
       });
-    } catch {
+    } catch (error) {
+      console.error("EmailJS delivery failed:", error);
       setStatus({
         type: "error",
         text: `Direct delivery failed — please message via WhatsApp or email ${PROFILE.email} directly.`,
