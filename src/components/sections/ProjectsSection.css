@@ -1030,16 +1030,16 @@
 
   .project-edge-arrow {
     position: absolute;
-    top: 50%;
+    top: 28%;
     transform: translateY(-50%);
     width: 24px;
     height: 24px;
     z-index: 8;
-    background: rgba(4, 12, 34, 0.82);
+    background: rgba(4, 12, 34, 0.72);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border-color: rgba(56, 189, 248, 0.48);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    border-color: rgba(56, 189, 248, 0.36);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
   }
 
   .project-edge-arrow svg {
