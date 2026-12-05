@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { TECHNOLOGIES } from "../../data/portfolioData";
 import { useMarquee } from "../../hooks/useMarquee";
 import ModalPortal from "../ui/ModalPortal";
@@ -57,31 +57,40 @@ const ROW_1_IDS = new Set([
 const TechCard = ({ tech, onClick, compact = false }) => (
   <TiltCard
     className={`tech-bento-card ${compact ? "tech-bento-card--grid" : ""}`}
-    maxTilt={10}
+    maxTilt={9}
     glowColor={`${tech.color}2b`}
     onClick={onClick}
     style={{ "--tech-accent": tech.color }}
   >
-    <span
-      className="tech-card-topline"
-      style={{
-        background: `linear-gradient(90deg, transparent, ${tech.color}, transparent)`,
-      }}
-      aria-hidden="true"
-    />
-    <div
-      className="tech-bento-icon"
-      style={{
-        background: `radial-gradient(circle at 35% 30%, ${tech.color}26, rgba(6, 14, 38, 0.96) 76%)`,
-        borderColor: `${tech.color}55`,
-        boxShadow: `0 8px 20px rgba(0, 0, 0, 0.45), 0 0 18px ${tech.color}26`,
-      }}
-    >
-      <TechLogo id={tech.id} color={tech.color} size={28} />
-    </div>
-    <div className="tech-bento-meta">
-      <div className="tech-bento-name">{tech.name}</div>
-      <div className="tech-bento-cat">{tech.category}</div>
+    <div className="tech-bento-inner">
+      <span
+        className="tech-card-aura"
+        style={{
+          background: `radial-gradient(circle at 14% 50%, ${tech.color}22, transparent 62%)`,
+        }}
+        aria-hidden="true"
+      />
+      <span
+        className="tech-card-topline"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${tech.color}, transparent)`,
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="tech-bento-icon"
+        style={{
+          background: `radial-gradient(circle at 35% 30%, ${tech.color}2c, rgba(6, 14, 38, 0.96) 78%)`,
+          borderColor: `${tech.color}5e`,
+          boxShadow: `0 8px 20px rgba(0, 0, 0, 0.45), 0 0 18px ${tech.color}28`,
+        }}
+      >
+        <TechLogo id={tech.id} color={tech.color} size={28} />
+      </div>
+      <div className="tech-bento-meta">
+        <div className="tech-bento-name">{tech.name}</div>
+        <div className="tech-bento-cat">{tech.category}</div>
+      </div>
     </div>
   </TiltCard>
 );
@@ -107,9 +116,6 @@ const TechMarqueeRow = ({ items, direction, speed, parallaxDir, label, onSelectT
           ref={marquee.viewportRef}
           {...marquee.pointerHandlers}
         >
-          <div className="marquee-fade marquee-fade--left" aria-hidden="true" />
-          <div className="marquee-fade marquee-fade--right" aria-hidden="true" />
-
           <div className="tech-marquee-track" ref={marquee.trackRef}>
             {duplicated.map((tech, idx) => (
               <div className="tech-slide" key={`${tech.id}-${idx}`}>
@@ -181,10 +187,7 @@ const TechShowcase = () => {
       <div className="container-xl">
         <div className="section-header section-header--row">
           <div>
-            <span className="section-pill">
-              <Sparkles size={12} />
-              <span>My Skills • {TECHNOLOGIES.length} Production Technologies</span>
-            </span>
+            <span className="section-pill">My Skills</span>
             <h2 className="section-title">
               Technologies I <span className="gradient-text">Work With</span>
             </h2>
@@ -198,7 +201,7 @@ const TechShowcase = () => {
             className="btn-glass skills-explore-btn"
             onClick={openModalWithCurrentGroup}
           >
-            <span>Explore All Skills ({TECHNOLOGIES.length})</span>
+            <span>Explore All Skills</span>
             <ArrowRight size={15} />
           </button>
         </div>
@@ -206,7 +209,6 @@ const TechShowcase = () => {
         {/* DOMAIN FILTER TABS FOR INSTANT BROWSING */}
         <div className="tech-filter-bar" role="tablist" aria-label="Filter technologies by category">
           {SKILL_GROUPS.map((group) => {
-            const count = group.ids ? group.ids.size : TECHNOLOGIES.length;
             const active = activeGroup === group.id;
             return (
               <button
@@ -217,8 +219,7 @@ const TechShowcase = () => {
                 className={`tech-filter-tab ${active ? "tech-filter-tab--active" : ""}`}
                 onClick={() => setActiveGroup(group.id)}
               >
-                <span>{group.label}</span>
-                <span className="tech-filter-count">{count}</span>
+                {group.label}
               </button>
             );
           })}
@@ -279,9 +280,7 @@ const TechShowcase = () => {
           <div className="skills-modal-head">
             <div>
               <span className="section-pill">Complete Tech Stack</span>
-              <h3 className="skills-modal-title">
-                All Technologies &amp; Tools ({modalFiltered.length})
-              </h3>
+              <h3 className="skills-modal-title">All Technologies &amp; Tools</h3>
             </div>
 
             <label className="all-projects-search">
@@ -319,9 +318,9 @@ const TechShowcase = () => {
                 <div
                   className="tech-bento-icon tech-bento-icon--sm"
                   style={{
-                    background: `radial-gradient(circle at 35% 30%, ${tech.color}26, rgba(6, 14, 38, 0.96) 76%)`,
-                    borderColor: `${tech.color}55`,
-                    boxShadow: `0 0 16px ${tech.color}22`,
+                    background: `radial-gradient(circle at 35% 30%, ${tech.color}2c, rgba(6, 14, 38, 0.96) 78%)`,
+                    borderColor: `${tech.color}5e`,
+                    boxShadow: `0 0 16px ${tech.color}24`,
                   }}
                 >
                   <TechLogo id={tech.id} color={tech.color} size={24} />
