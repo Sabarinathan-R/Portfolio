@@ -21,6 +21,8 @@
 }
 
 .navbar-bar {
+  position: relative;
+  z-index: 3;
   max-width: var(--container-max);
   margin: 0 auto;
   display: flex;
@@ -129,45 +131,159 @@
   background: rgba(15, 31, 68, 0.8);
   border: 1px solid rgba(56, 189, 248, 0.3);
   color: var(--text-primary);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-mobile-toggle--open {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.14);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
+}
+
+.navbar-mobile-backdrop {
+  position: fixed;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1;
 }
 
 .navbar-mobile-drawer {
+  position: relative;
+  z-index: 2;
   margin: 0.75rem auto 0;
   max-width: 440px;
-  padding: 1rem;
+  padding: 0.95rem 1rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.78rem;
+  border-radius: 20px;
+  border-color: rgba(0, 240, 255, 0.36);
+  background: linear-gradient(160deg, rgba(10, 24, 62, 0.96), rgba(4, 10, 30, 0.98));
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.72),
+    0 0 32px rgba(0, 240, 255, 0.16);
+  transform-origin: top center;
+  overflow: hidden;
+}
+
+.navbar-mobile-drawer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--violet-soft), transparent);
+}
+
+.navbar-mobile-topmeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+.navbar-mobile-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan-soft);
+}
+
+.navbar-mobile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.navbar-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
 }
 
 .navbar-mobile-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.48rem;
   list-style: none;
 }
 
+.navbar-mobile-item--full {
+  grid-column: 1 / -1;
+}
+
 .navbar-mobile-link {
-  display: block;
-  padding: 0.65rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 0.8rem;
   border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  background: rgba(15, 29, 64, 0.55);
-  border: 1px solid transparent;
-  text-align: center;
+  background: rgba(15, 29, 64, 0.56);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar-mobile-ico {
+  color: var(--cyan-soft);
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .navbar-mobile-link--active {
   color: #ffffff;
-  border-color: rgba(0, 240, 255, 0.45);
-  background: rgba(0, 240, 255, 0.14);
+  border-color: rgba(0, 240, 255, 0.56);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(37, 99, 235, 0.26));
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
+}
+
+.navbar-mobile-link--active .navbar-mobile-ico {
+  color: var(--cyan);
+  opacity: 1;
+}
+
+.navbar-mobile-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .navbar-mobile-resume {
-  width: 100%;
+  flex: 1 1 0;
+  min-width: 0;
   justify-content: center;
+  padding: 0.68rem 0.9rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.navbar-mobile-wa {
+  flex-shrink: 0;
+  padding: 0.68rem 0.88rem;
+  font-size: 0.8rem;
+  color: #ecfdf5;
+  background: rgba(20, 83, 45, 0.34);
+  border-color: rgba(37, 211, 102, 0.48);
+}
+
+.navbar-mobile-wa svg {
+  color: #25d366;
 }
 
 .navbar-progress-track {
@@ -179,6 +295,7 @@
   background: transparent;
   overflow: hidden;
   pointer-events: none;
+  z-index: 4;
 }
 
 .navbar-progress-fill {
@@ -221,12 +338,12 @@
   }
 
   .navbar-mobile-drawer {
-    padding: 0.85rem;
+    padding: 0.85rem 0.9rem 0.95rem;
     gap: 0.7rem;
   }
 
   .navbar-mobile-link {
-    padding: 0.55rem 0.75rem;
+    padding: 0.56rem 0.72rem;
     font-size: 0.82rem;
   }
 }

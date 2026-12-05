@@ -1,17 +1,29 @@
 import { useEffect, useState } from "react";
-import { Download, Home, Menu, X } from "lucide-react";
-import { SRMonogram } from "../ui/TechLogo";
-import { MEDIA } from "../../data/portfolioData";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Award,
+  Briefcase,
+  Cpu,
+  Download,
+  FolderKanban,
+  Home,
+  Mail,
+  Menu,
+  User,
+  X,
+} from "lucide-react";
+import { SRMonogram, WhatsAppIcon } from "../ui/TechLogo";
+import { MEDIA, PROFILE } from "../../data/portfolioData";
 import "./Navbar.css";
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "achievements", label: "Achievements" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", icon: Home },
+  { id: "about", label: "About", icon: User },
+  { id: "skills", label: "Skills", icon: Cpu },
+  { id: "projects", label: "Projects", icon: FolderKanban },
+  { id: "experience", label: "Experience", icon: Briefcase },
+  { id: "achievements", label: "Achievements", icon: Award },
+  { id: "contact", label: "Contact", icon: Mail },
 ];
 
 const Navbar = () => {
@@ -47,6 +59,15 @@ const Navbar = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   const handleLinkClick = (e, id) => {
     e.preventDefault();
     setMobileOpen(false);
@@ -56,7 +77,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className={`navbar-outer ${scrolled ? "navbar-outer--scrolled" : ""}`}>
+    <header className={`navbar-outer ${scrolled || mobileOpen ? "navbar-outer--scrolled" : ""}`}>
       <nav className="navbar-bar" aria-label="Primary Navigation">
         <a
           href="#home"
@@ -95,46 +116,128 @@ const Navbar = () => {
             <span>Download Resume</span>
           </a>
 
-          <button
+          <motion.button
             type="button"
-            className="navbar-mobile-toggle"
+            whileTap={{ scale: 0.9 }}
+            className={`navbar-mobile-toggle ${mobileOpen ? "navbar-mobile-toggle--open" : ""}`}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={mobileOpen ? "close" : "open"}
+                initial={{ opacity: 0, rotate: -90, scale: 0.65 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 90, scale: 0.65 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+              >
+                {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
         </div>
       </nav>
 
-      {mobileOpen && (
-        <div className="navbar-mobile-drawer glass-panel">
-          <ul className="navbar-mobile-list">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              key="mobile-backdrop"
+              className="navbar-mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+            />
+
+            <motion.div
+              key="mobile-drawer"
+              className="navbar-mobile-drawer glass-panel"
+              initial={{ opacity: 0, y: -14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.96 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="navbar-mobile-topmeta">
+                <span className="navbar-mobile-kicker">Navigate Portfolio</span>
+                <span className="navbar-mobile-status">
+                  <span className="navbar-status-dot" aria-hidden="true" />
+                  <span>Open to Work</span>
+                </span>
+              </div>
+
+              <ul className="navbar-mobile-list">
+                {NAV_ITEMS.map((item, idx) => {
+                  const Icon = item.icon;
+                  const isActive = activeId === item.id;
+                  const isFullSpan = idx === NAV_ITEMS.length - 1;
+
+                  return (
+                    <motion.li
+                      key={item.id}
+                      className={isFullSpan ? "navbar-mobile-item--full" : ""}
+                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                      transition={{
+                        duration: 0.24,
+                        delay: 0.03 + idx * 0.032,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      whileTap={{ scale: 0.96 }}
+                    >
+                      <a
+                        href={`#${item.id}`}
+                        onClick={(e) => handleLinkClick(e, item.id)}
+                        className={`navbar-mobile-link ${
+                          isActive ? "navbar-mobile-link--active" : ""
+                        }`}
+                      >
+                        <Icon size={14} className="navbar-mobile-ico" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              <motion.div
+                className="navbar-mobile-cta-row"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.26, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <a
-                  href={`#${item.id}`}
-                  onClick={(e) => handleLinkClick(e, item.id)}
-                  className={`navbar-mobile-link ${
-                    activeId === item.id ? "navbar-mobile-link--active" : ""
-                  }`}
+                  href={MEDIA.resumePdf}
+                  download="Sabarinathan_R Resume.pdf"
+                  className="btn-primary navbar-mobile-resume"
+                  onClick={() => setMobileOpen(false)}
                 >
-                  {item.label}
+                  <Download size={15} />
+                  <span>Download Resume</span>
                 </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={MEDIA.resumePdf}
-            download="Sabarinathan_R Resume.pdf"
-            className="btn-primary navbar-mobile-resume"
-            onClick={() => setMobileOpen(false)}
-          >
-            <Download size={16} />
-            <span>Download Resume</span>
-          </a>
-        </div>
-      )}
+
+                <a
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-glass navbar-mobile-wa"
+                  aria-label="Chat on WhatsApp"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <WhatsAppIcon size={16} />
+                  <span>WhatsApp</span>
+                </a>
+              </motion.div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       <div className="navbar-progress-track" aria-hidden="true">
         <div
