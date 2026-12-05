@@ -1,15 +1,30 @@
 import { motion } from "framer-motion";
-import { Award, Briefcase, Globe, Layers, Rocket, ShieldCheck, Star, Users } from "lucide-react";
+import { Briefcase, Globe, Rocket, ShieldCheck, Users } from "lucide-react";
 import { ACHIEVEMENTS, EXPERIENCE_TIMELINE, MEDIA } from "../../data/portfolioData";
 import AnimatedCounter from "../ui/AnimatedCounter";
 import TiltCard from "../ui/TiltCard";
 import "./ExperienceAndAchievements.css";
 
+const ACHIEVEMENT_3D_MEDIA = [
+  {
+    src: MEDIA.achExp3D,
+    glow: "rgba(250, 204, 21, 0.34)",
+  },
+  {
+    src: MEDIA.achApps3D,
+    glow: "rgba(56, 189, 248, 0.36)",
+  },
+  {
+    src: MEDIA.achPerf3D,
+    glow: "rgba(0, 240, 255, 0.38)",
+  },
+];
+
 const ExperienceAndAchievements = () => {
   return (
     <section id="experience" className="section-wrap exp-ach-section">
       <div className="container-xl exp-ach-grid">
-        {/* LEFT PANEL: BIG 3D BRIEFCASE HERO BANNER + FULL-WIDTH TIMELINE */}
+        {/* LEFT PANEL: BIG 3D BRIEFCASE HERO BANNER + CLEAN CONNECTED TIMELINE */}
         <div data-parallax-card="true" style={{ height: "100%" }}>
           <motion.div
             className="glass-panel exp-panel"
@@ -28,6 +43,10 @@ const ExperienceAndAchievements = () => {
                 <p className="exp-subtitle">
                   Building scalable mobile solutions and leading Flutter engineering teams across Android &amp; iOS.
                 </p>
+                <div className="exp-active-strip">
+                  <span className="exp-active-dot" aria-hidden="true" />
+                  <span>Lead Mobile Engineer • Play Console &amp; App Store</span>
+                </div>
               </div>
 
               <div
@@ -47,21 +66,27 @@ const ExperienceAndAchievements = () => {
             </div>
 
             <div className="exp-timeline-wrap">
-              <motion.div
-                className="exp-timeline-line"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                aria-hidden="true"
-              />
+              {/* CLEAN HORIZONTAL TRACK ABOVE CARDS (EXACT DOT-1 TO DOT-3 SPAN) */}
+              <div className="exp-rail-row" aria-hidden="true">
+                <motion.div
+                  className="exp-timeline-line"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                />
+                {EXPERIENCE_TIMELINE.map((item) => (
+                  <div key={item.id} className="exp-rail-col">
+                    <span className="exp-node-dot" />
+                    <span className="exp-node-stem" />
+                  </div>
+                ))}
+              </div>
 
               <div className="exp-milestones-grid">
                 {EXPERIENCE_TIMELINE.map((item, idx) => (
                   <div key={item.id} className="exp-milestone-card">
-                    <div className="exp-node-track">
-                      <span className="exp-node-dot" />
-                    </div>
+                    <span className="exp-mobile-dot" aria-hidden="true" />
                     <span className="exp-node-period">{item.period}</span>
                     <h3 className="exp-node-role">{item.role}</h3>
                     <div className="exp-node-org">{item.organization}</div>
@@ -79,7 +104,7 @@ const ExperienceAndAchievements = () => {
           </motion.div>
         </div>
 
-        {/* RIGHT PANEL: BIG 3D TROPHY HERO BANNER + BALANCED STATS MATRIX */}
+        {/* RIGHT PANEL: BIG 3D TROPHY + 3D OBJECTS ON MILESTONE CARDS */}
         <div data-parallax-card="true" style={{ height: "100%" }}>
           <motion.div
             id="achievements"
@@ -119,21 +144,39 @@ const ExperienceAndAchievements = () => {
 
             <div className="ach-metrics-stack">
               <div className="ach-cards-row">
-                {ACHIEVEMENTS.slice(0, 3).map((item, idx) => (
-                  <TiltCard key={item.id} className="ach-mini-card" maxTilt={8}>
-                    <div className="ach-mini-inner">
-                      <div className="ach-mini-icon">
-                        {idx === 0 && <Award size={19} />}
-                        {idx === 1 && <Layers size={19} />}
-                        {idx === 2 && <Star size={19} />}
+                {ACHIEVEMENTS.slice(0, 3).map((item, idx) => {
+                  const visual = ACHIEVEMENT_3D_MEDIA[idx];
+                  return (
+                    <TiltCard
+                      key={item.id}
+                      className="ach-mini-card"
+                      maxTilt={9}
+                      glowColor={visual.glow}
+                    >
+                      <div className="ach-mini-inner">
+                        <div className="ach-mini-3d-wrap" aria-hidden="true">
+                          <span
+                            className="ach-mini-3d-glow"
+                            style={{
+                              background: `radial-gradient(circle, ${visual.glow} 0%, transparent 72%)`,
+                            }}
+                          />
+                          <img
+                            src={visual.src}
+                            alt=""
+                            className="ach-mini-3d-img"
+                            loading="lazy"
+                            draggable={false}
+                          />
+                        </div>
+                        <div className="ach-mini-val">
+                          <AnimatedCounter target={item.value} suffix={item.suffix} />
+                        </div>
+                        <div className="ach-mini-label">{item.label}</div>
                       </div>
-                      <div className="ach-mini-val">
-                        <AnimatedCounter target={item.value} suffix={item.suffix} />
-                      </div>
-                      <div className="ach-mini-label">{item.label}</div>
-                    </div>
-                  </TiltCard>
-                ))}
+                    </TiltCard>
+                  );
+                })}
               </div>
 
               <div className="ach-extra-grid">

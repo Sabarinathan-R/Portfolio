@@ -7,6 +7,9 @@ import aboutPortraitFrame3D from "../assets/generated/about-portrait-frame-3d.pn
 import aboutLaptop3D from "../assets/generated/about-laptop-3d.png";
 import experienceBriefcase3D from "../assets/generated/experience-briefcase-3d.png";
 import achievementsTrophy3D from "../assets/generated/achievements-trophy-3d.png";
+import achExp3D from "../assets/generated/ach-exp-3d.png";
+import achApps3D from "../assets/generated/ach-apps-3d.png";
+import achPerf3D from "../assets/generated/ach-perf-3d.png";
 import highlightsPhone3D from "../assets/generated/highlights-phone-3d.png";
 import contactPlane3D from "../assets/generated/contact-plane-3d.png";
 
@@ -66,6 +69,9 @@ export const MEDIA = {
   aboutLaptop3D,
   experienceBriefcase3D,
   achievementsTrophy3D,
+  achExp3D,
+  achApps3D,
+  achPerf3D,
   highlightsPhone3D,
   contactPlane3D,
 };
