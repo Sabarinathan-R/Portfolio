@@ -98,7 +98,8 @@ export const PROFILE = {
   languages: "Tamil, English",
   email: "gurusabari00@gmail.com",
   phone: "+91 81245 19096",
-  whatsappUrl: "https://wa.me/8124519096",
+  whatsappUrl:
+    "https://wa.me/918124519096?text=Hi%20Sabarinathan%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect.",
   socials: [
     {
       name: "LinkedIn",
@@ -116,9 +117,9 @@ export const PROFILE = {
       icon: "instagram",
     },
     {
-      name: "Phone",
-      url: "tel:+918124519096",
-      icon: "phone",
+      name: "WhatsApp",
+      url: "https://wa.me/918124519096?text=Hi%20Sabarinathan%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect.",
+      icon: "whatsapp",
     },
   ],
   heroStats: [

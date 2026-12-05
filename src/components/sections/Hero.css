@@ -41,6 +41,10 @@
   gap: 1.5rem;
 }
 
+.hero-grid > * {
+  min-width: 0;
+}
+
 .hero-left {
   display: flex;
   flex-direction: column;
@@ -151,6 +155,17 @@
   border-color: var(--cyan);
   transform: translateY(-2px);
   box-shadow: 0 0 20px rgba(0, 240, 255, 0.32);
+}
+
+.hero-social-pill--whatsapp {
+  color: #4ade80;
+  border-color: rgba(37, 211, 102, 0.35);
+}
+
+.hero-social-pill--whatsapp:hover {
+  color: #86efac;
+  border-color: #25d366;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.36);
 }
 
 /* RIGHT SIDE — COHESIVE 3D HERO ARTWORK + STAT CARDS */
@@ -316,7 +331,7 @@
 
 @media (max-width: 1180px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
   }
 
@@ -330,8 +345,9 @@
   }
 
   .hero-right {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
+    width: 100%;
   }
 
   .hero-stage {
@@ -399,8 +415,8 @@
 
   .hero-cta-primary,
   .hero-cta-secondary {
-    padding: 0.64rem 1.1rem;
-    font-size: 0.8rem;
+    padding: 0.58rem 0.95rem;
+    font-size: 0.77rem;
   }
 
   .hero-socials {
@@ -415,39 +431,45 @@
 
   .hero-artwork-img {
     width: 100%;
-    max-width: 285px;
+    max-width: 270px;
     height: auto;
   }
 
   .hero-stats-col {
+    width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.48rem;
+    gap: 0.42rem;
+  }
+
+  .hero-stats-col > * {
+    min-width: 0;
   }
 
   .hero-stat-card {
-    padding: 0.65rem 0.45rem;
-    border-radius: 14px;
+    padding: 0.58rem 0.32rem;
+    border-radius: 13px;
   }
 
   .hero-stat-inner {
     flex-direction: column;
     text-align: center;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
 
   .hero-stat-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
   }
 
   .hero-stat-value {
-    font-size: 1.08rem;
+    font-size: 1.02rem;
   }
 
   .hero-stat-label {
-    font-size: 0.62rem;
-    line-height: 1.2;
+    font-size: 0.6rem;
+    line-height: 1.18;
+    word-break: break-word;
   }
 
   .hero-motto {

@@ -1,6 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
-import { GitHubIcon, InstagramIcon, LinkedInIcon, SRMonogram } from "../ui/TechLogo";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, SRMonogram, WhatsAppIcon } from "../ui/TechLogo";
 import "./Footer.css";
 
 const Footer = () => {
@@ -49,6 +49,15 @@ const Footer = () => {
               className="footer-social-btn"
             >
               <InstagramIcon size={16} />
+            </a>
+            <a
+              href={PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="footer-social-btn footer-social-btn--whatsapp"
+            >
+              <WhatsAppIcon size={16} />
             </a>
           </div>
 

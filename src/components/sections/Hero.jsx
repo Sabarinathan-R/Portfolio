@@ -11,7 +11,7 @@ import {
 import { MEDIA, PROFILE } from "../../data/portfolioData";
 import TiltCard from "../ui/TiltCard";
 import AnimatedCounter from "../ui/AnimatedCounter";
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from "../ui/TechLogo";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "../ui/TechLogo";
 import "./Hero.css";
 
 const StatIcon = ({ type }) => {
@@ -24,6 +24,7 @@ const SocialIcon = ({ type }) => {
   if (type === "linkedin") return <LinkedInIcon size={17} />;
   if (type === "github") return <GitHubIcon size={17} />;
   if (type === "instagram") return <InstagramIcon size={17} />;
+  if (type === "whatsapp") return <WhatsAppIcon size={17} />;
   return <Phone size={17} />;
 };
 
@@ -113,7 +114,9 @@ const Hero = () => {
                 rel={soc.icon === "phone" ? undefined : "noopener noreferrer"}
                 aria-label={soc.name}
                 title={soc.name}
-                className="hero-social-pill"
+                className={`hero-social-pill ${
+                  soc.icon === "whatsapp" ? "hero-social-pill--whatsapp" : ""
+                }`}
               >
                 <SocialIcon type={soc.icon} />
               </a>
