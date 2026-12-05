@@ -107,10 +107,11 @@ const About = () => {
                     <a
                       href={MEDIA.resumePdf}
                       download="Sabarinathan_R Resume.pdf"
-                      className="btn-primary-glow about-cv-btn"
+                      className="btn-primary about-cv-btn"
                     >
                       <Download size={15} />
-                      <span>Download CV</span>
+
+                      <span> Download CV</span>
                     </a>
 
                     <a href="#projects" className="btn-glass about-projects-btn">

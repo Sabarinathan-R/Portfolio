@@ -889,8 +889,17 @@
     font-size: 0.96rem;
   }
 
-  .project-subtitle {
-    font-size: 0.72rem;
+  .project-subtitle,
+  .project-cat-line {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .project-view-btn {
+    padding: 0.4rem 0.72rem;
+    font-size: 0.7rem;
+    gap: 0.35rem;
+    white-space: nowrap;
   }
 
   .project-desc {
@@ -1000,7 +1009,7 @@
   }
 
   .project-modal-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
