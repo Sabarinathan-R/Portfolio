@@ -156,7 +156,7 @@ const Contact = () => {
                   className="btn-glass contact-whatsapp-pill"
                 >
                   <WhatsAppIcon size={16} />
-                  <span>WhatsApp Chat</span>
+                  <span>WhatsApp</span>
                 </a>
 
                 <button
@@ -286,11 +286,11 @@ const Contact = () => {
                     onChange={handleChange}
                     className="contact-input contact-select"
                   >
-                    <option value="Mobile App Development Inquiry">Select Subject — Mobile App Development</option>
-                    <option value="Senior Flutter Role / Opportunity">Senior Flutter Role / Opportunity</option>
-                    <option value="App Architecture & Performance Audit">App Architecture &amp; Performance Audit</option>
-                    <option value="Play Store / App Store Deployment">Play Store / App Store Deployment</option>
-                    <option value="General Collaboration">General Collaboration</option>
+                    <option value="Mobile App Development Inquiry">Subject: Mobile App Dev</option>
+                    <option value="Senior Flutter Role / Opportunity">Subject: Senior Flutter Role</option>
+                    <option value="App Architecture & Performance Audit">Subject: Architecture &amp; Speed</option>
+                    <option value="Play Store / App Store Deployment">Subject: Store Launch &amp; Release</option>
+                    <option value="General Collaboration">Subject: General Collaboration</option>
                   </select>
                 </div>
 
@@ -313,9 +313,8 @@ const Contact = () => {
                 {status.type !== "idle" && (
                   <div
                     role="status"
-                    className={`contact-status ${
-                      status.type === "success" ? "contact-status--ok" : "contact-status--err"
-                    }`}
+                    className={`contact-status ${status.type === "success" ? "contact-status--ok" : "contact-status--err"
+                      }`}
                   >
                     {status.type === "success" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
                     <span>{status.text}</span>
