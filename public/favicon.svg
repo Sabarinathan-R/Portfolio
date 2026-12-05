@@ -1,21 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#04091A"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#borderGrad)" stroke-width="2"/>
-  <path d="M29 19H19C15.686 19 13 21.686 13 25C13 28.314 15.686 31 19 31H25C28.314 31 31 33.686 31 37C31 40.314 28.314 43 25 43H14" stroke="url(#cyanBlue)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M36 43V19H46C49.866 19 53 22.134 53 26C53 29.866 49.866 33 46 33H36M44 33L52 43" stroke="url(#violetCyan)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
   <defs>
-    <linearGradient id="borderGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00F0FF"/>
-      <stop offset="0.5" stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#7C3AED"/>
+    <clipPath id="squircleClip">
+      <rect x="2" y="2" width="60" height="60" rx="16"/>
+    </clipPath>
+
+    <radialGradient id="bgBase" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 14) rotate(52) scale(62)">
+      <stop offset="0" stop-color="#0F2354"/>
+      <stop offset="0.52" stop-color="#06102B"/>
+      <stop offset="1" stop-color="#020617"/>
+    </radialGradient>
+
+    <radialGradient id="cyanAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14 14) scale(34)">
+      <stop offset="0" stop-color="#00F0FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#00F0FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="violetAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(52 52) scale(34)">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="topSheen" x1="32" y1="2" x2="32" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="cyanBlue" x1="13" y1="19" x2="31" y2="43" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00F0FF"/>
+
+    <linearGradient id="rimGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00F0FF"/>
+      <stop offset="0.5" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <linearGradient id="sGrad" x1="13" y1="20" x2="30" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7DF9FF"/>
+      <stop offset="0.55" stop-color="#00E5FF"/>
       <stop offset="1" stop-color="#3B82F6"/>
     </linearGradient>
-    <linearGradient id="violetCyan" x1="36" y1="19" x2="53" y2="43" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#38BDF8"/>
-      <stop offset="1" stop-color="#8B5CF6"/>
+
+    <linearGradient id="rGrad" x1="35" y1="20" x2="51" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#C084FC"/>
     </linearGradient>
+
+    <filter id="letterGlow" x="6" y="13" width="52" height="38" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#00F0FF" flood-opacity="0.42"/>
+    </filter>
   </defs>
+
+  <g clip-path="url(#squircleClip)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgBase)"/>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cyanAura)"/>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#violetAura)"/>
+    <path d="M2 18C2 9.163 9.163 2 18 2H46C54.837 2 62 9.163 62 18V22C47 16 17 16 2 22V18Z" fill="url(#topSheen)"/>
+  </g>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#rimGrad)" stroke-width="2.2"/>
+  <rect x="4" y="4" width="56" height="56" rx="14" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+
+  <g filter="url(#letterGlow)">
+    <path d="M29 20H19C15.686 20 13 22.686 13 26C13 29.314 15.686 32 19 32H24C27.314 32 30 34.686 30 38C30 41.314 27.314 44 24 44H14" stroke="url(#sGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35.5 44V20H44.5C48.09 20 51 22.91 51 26.5C51 30.09 48.09 33 44.5 33H35.5M43.5 33L50.5 44" stroke="url(#rGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

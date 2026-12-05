@@ -1,4 +1,5 @@
 
+import { useId } from "react";
 import flutterWebp from "../../assets/tech/flutter.webp";
 import dartWebp from "../../assets/tech/dart.webp";
 import firebaseWebp from "../../assets/tech/firebase.webp";
@@ -73,41 +74,99 @@ const TECH_WEBP_ICONS = {
   devtools: devtoolsWebp,
 };
 
-export const SRMonogram = ({ size = 38 }) => (
-  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <rect width="64" height="64" rx="16" fill="rgba(5, 13, 35, 0.9)" />
-    <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#srBorder)" strokeWidth="2" />
-    <path
-      d="M29 19H19C15.686 19 13 21.686 13 25C13 28.314 15.686 31 19 31H25C28.314 31 31 33.686 31 37C31 40.314 28.314 43 25 43H14"
-      stroke="url(#srCyan)"
-      strokeWidth="5.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M36 43V19H46C49.866 19 53 22.134 53 26C53 29.866 49.866 33 46 33H36M44 33L52 43"
-      stroke="url(#srViolet)"
-      strokeWidth="5.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <defs>
-      <linearGradient id="srBorder" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#00F0FF" />
-        <stop offset="0.5" stopColor="#2563EB" />
-        <stop offset="1" stopColor="#7C3AED" />
-      </linearGradient>
-      <linearGradient id="srCyan" x1="13" y1="19" x2="31" y2="43" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#00F0FF" />
-        <stop offset="1" stopColor="#3B82F6" />
-      </linearGradient>
-      <linearGradient id="srViolet" x1="36" y1="19" x2="53" y2="43" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#38BDF8" />
-        <stop offset="1" stopColor="#8B5CF6" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+export const SRMonogram = ({ size = 38 }) => {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <clipPath id={`${uid}-clip`}>
+          <rect x="2" y="2" width="60" height="60" rx="16" />
+        </clipPath>
+        <radialGradient
+          id={`${uid}-bg`}
+          cx="0"
+          cy="0"
+          r="1"
+          gradientUnits="userSpaceOnUse"
+          gradientTransform="translate(20 14) rotate(52) scale(62)"
+        >
+          <stop offset="0" stopColor="#0F2354" />
+          <stop offset="0.52" stopColor="#06102B" />
+          <stop offset="1" stopColor="#020617" />
+        </radialGradient>
+        <radialGradient
+          id={`${uid}-cyan-aura`}
+          cx="0"
+          cy="0"
+          r="1"
+          gradientUnits="userSpaceOnUse"
+          gradientTransform="translate(14 14) scale(34)"
+        >
+          <stop offset="0" stopColor="#00F0FF" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#00F0FF" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient
+          id={`${uid}-violet-aura`}
+          cx="0"
+          cy="0"
+          r="1"
+          gradientUnits="userSpaceOnUse"
+          gradientTransform="translate(52 52) scale(34)"
+        >
+          <stop offset="0" stopColor="#8B5CF6" stopOpacity="0.3" />
+          <stop offset="1" stopColor="#8B5CF6" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-sheen`} x1="32" y1="2" x2="32" y2="28" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.16" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${uid}-rim`} x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#00F0FF" />
+          <stop offset="0.5" stopColor="#3B82F6" />
+          <stop offset="1" stopColor="#A855F7" />
+        </linearGradient>
+        <linearGradient id={`${uid}-s`} x1="13" y1="20" x2="30" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#7DF9FF" />
+          <stop offset="0.55" stopColor="#00E5FF" />
+          <stop offset="1" stopColor="#3B82F6" />
+        </linearGradient>
+        <linearGradient id={`${uid}-r`} x1="35" y1="20" x2="51" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#38BDF8" />
+          <stop offset="0.55" stopColor="#6366F1" />
+          <stop offset="1" stopColor="#C084FC" />
+        </linearGradient>
+      </defs>
+
+      <g clipPath={`url(#${uid}-clip)`}>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${uid}-bg)`} />
+        <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${uid}-cyan-aura)`} />
+        <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${uid}-violet-aura)`} />
+        <path
+          d="M2 18C2 9.163 9.163 2 18 2H46C54.837 2 62 9.163 62 18V22C47 16 17 16 2 22V18Z"
+          fill={`url(#${uid}-sheen)`}
+        />
+      </g>
+
+      <rect x="2" y="2" width="60" height="60" rx="16" stroke={`url(#${uid}-rim)`} strokeWidth="2.2" />
+      <rect x="4" y="4" width="56" height="56" rx="14" stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="1" />
+
+      <path
+        d="M29 20H19C15.686 20 13 22.686 13 26C13 29.314 15.686 32 19 32H24C27.314 32 30 34.686 30 38C30 41.314 27.314 44 24 44H14"
+        stroke={`url(#${uid}-s)`}
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M35.5 44V20H44.5C48.09 20 51 22.91 51 26.5C51 30.09 48.09 33 44.5 33H35.5M43.5 33L50.5 44"
+        stroke={`url(#${uid}-r)`}
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 export const LinkedInIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
