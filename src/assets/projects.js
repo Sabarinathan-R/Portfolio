@@ -1,6 +1,5 @@
 import ayush from "./playstore/ayush-clinic.png";
 import catbuild from "./Catbuild.png";
-import community from "./Community.png";
 import dlr from "./playstore/dlr.png";
 import expert from "./playstore/expert-internal.png";
 import lm from "./LM.png";
@@ -50,7 +49,6 @@ export {
   expert,
   lm,
   ayush,
-  community,
   spaceexplorer,
   siddha360,
   nutask,

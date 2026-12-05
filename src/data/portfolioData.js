@@ -17,7 +17,6 @@ import {
   expert,
   lm,
   ayush,
-  community,
   spaceexplorer,
   siddha360,
   nutask,
@@ -634,23 +633,6 @@ export const OTHER_PROJECTS = [
     image: livingBrains,
     accent: "#60A5FA",
     androidLink: "https://play.google.com/store/apps/details?id=com.lb.internal.app",
-  },
-  {
-    id: "nulinz-community",
-    name: "Nulinz Community",
-    category: "Networking • Career Hub",
-    platform: "Android",
-    shortDesc:
-      "A professional networking app for discovering jobs, global events, and peer groups.",
-    coreSummary:
-      "Nulinz Community helps students and professionals explore career openings, RSVP to global industry events, and connect with peers and mentors.",
-    techSummary:
-      "Built with Flutter, PHP, MySQL, and Firebase powering job boards, event bookings, and community notifications.",
-    metrics: ["Job Discovery", "Global Events", "Networking"],
-    stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase"],
-    image: community,
-    accent: "#00F0FF",
-    androidLink: "https://play.google.com/store/apps/details?id=com.nulinz.community",
   },
   {
     id: "catbuild",
