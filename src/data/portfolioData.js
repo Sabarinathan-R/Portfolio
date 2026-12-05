@@ -10,7 +10,7 @@ import achievementsTrophy3D from "../assets/generated/achievements-trophy-3d.png
 import achExp3D from "../assets/generated/ach-exp-3d.png";
 import achApps3D from "../assets/generated/ach-apps-3d.png";
 import achPerf3D from "../assets/generated/ach-perf-3d.png";
-import highlightsPhone3D from "../assets/generated/highlights-phone-3d.png";
+import highlightsPhone3D from "../assets/generated/highlights-phone-3d.webp";
 import contactPlane3D from "../assets/generated/contact-plane-3d.png";
 
 import {

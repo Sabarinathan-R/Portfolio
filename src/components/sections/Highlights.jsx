@@ -42,14 +42,16 @@ const Highlights = () => {
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <div className="highlights-left">
+          <div className="highlights-stage" aria-hidden="true">
+            <div className="highlights-phone-glow" />
+            <div className="highlights-stage-ring" />
+            <div className="highlights-stage-pedestal" />
+
             <div
               className="highlights-phone-wrap"
-              data-parallax-depth="46"
-              data-parallax-rotate="7"
-              aria-hidden="true"
+              data-parallax-depth="50"
+              data-parallax-rotate="6"
             >
-              <div className="highlights-phone-glow" />
               <img
                 src={MEDIA.highlightsPhone3D}
                 alt=""
@@ -57,8 +59,10 @@ const Highlights = () => {
                 loading="lazy"
               />
             </div>
+          </div>
 
-            <div>
+          <div className="highlights-content">
+            <div className="highlights-header">
               <span className="section-pill">
                 <Shield size={13} />
                 <span>Verified Highlights</span>
@@ -70,66 +74,66 @@ const Highlights = () => {
                 Verified credentials, engineering promotions, and industry simulations backing production mobile delivery.
               </p>
             </div>
-          </div>
 
-          <div className="highlights-right">
-            <div className="highlights-carousel-row">
-              <button
-                type="button"
-                className="marquee-circle-btn"
-                aria-label="Previous highlight"
-                onClick={prev}
-              >
-                <ChevronLeft size={18} />
-              </button>
+            <div className="highlights-right">
+              <div className="highlights-carousel-row">
+                <button
+                  type="button"
+                  className="marquee-circle-btn"
+                  aria-label="Previous highlight"
+                  onClick={prev}
+                >
+                  <ChevronLeft size={18} />
+                </button>
 
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.id}
-                    initial={{ opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
-                    transition={{ duration: 0.28 }}
-                  >
-                    <TiltCard className="highlight-spotlight-card" maxTilt={6}>
-                      <div className="highlight-card-top">
-                        <div className="highlight-badge">
-                          <BadgeCheck size={15} />
-                          <span>{current.badge}</span>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.id}
+                      initial={{ opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -14 }}
+                      transition={{ duration: 0.28 }}
+                    >
+                      <TiltCard className="highlight-spotlight-card" maxTilt={6}>
+                        <div className="highlight-card-top">
+                          <div className="highlight-badge">
+                            <BadgeCheck size={15} />
+                            <span>{current.badge}</span>
+                          </div>
+                          <span className="highlight-index-pill">{counterLabel}</span>
                         </div>
-                        <span className="highlight-index-pill">{counterLabel}</span>
-                      </div>
-                      <h3 className="highlight-card-title">{current.title}</h3>
-                      <div className="highlight-issuer">{current.issuer}</div>
-                      <p className="highlight-card-desc">{current.description}</p>
-                    </TiltCard>
-                  </motion.div>
-                </AnimatePresence>
+                        <h3 className="highlight-card-title">{current.title}</h3>
+                        <div className="highlight-issuer">{current.issuer}</div>
+                        <p className="highlight-card-desc">{current.description}</p>
+                      </TiltCard>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <button
+                  type="button"
+                  className="marquee-circle-btn"
+                  aria-label="Next highlight"
+                  onClick={next}
+                >
+                  <ChevronRight size={18} />
+                </button>
               </div>
 
-              <button
-                type="button"
-                className="marquee-circle-btn"
-                aria-label="Next highlight"
-                onClick={next}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-
-            <div className="highlights-dots">
-              {CERTIFICATIONS_AND_HIGHLIGHTS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-label={`Show ${item.title}`}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`highlight-dot-btn ${
-                    idx === activeIndex ? "highlight-dot-btn--active" : ""
-                  }`}
-                />
-              ))}
+              <div className="highlights-dots">
+                {CERTIFICATIONS_AND_HIGHLIGHTS.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-label={`Show ${item.title}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`highlight-dot-btn ${
+                      idx === activeIndex ? "highlight-dot-btn--active" : ""
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
