@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * High-impact, GPU-accelerated multi-plane ScrollTrigger parallax choreography.
@@ -19,7 +20,7 @@ export const useParallaxEffects = () => {
       },
       (context) => {
         const { isDesktop } = context.conditions;
-        const amp = isDesktop ? 1 : 0.32;
+        const amp = isDesktop ? 1 : 0.25;
 
         // 1. HERO MULTI-PLANE EXIT PARALLAX
         const heroSection = document.getElementById("home");
@@ -84,27 +85,30 @@ export const useParallaxEffects = () => {
           }
         }
 
-        // 2. SECTION GLASS CARDS PERSPECTIVE DEPTH ENTRY
-        gsap.utils.toArray("[data-parallax-card]").forEach((card) => {
-          gsap.fromTo(
-            card,
-            {
-              y: 48 * amp,
-              scale: isDesktop ? 0.965 : 0.985,
-            },
-            {
-              y: 0,
-              scale: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 95%",
-                end: "top 45%",
-                scrub: 0.8,
+        // 2. SECTION GLASS CARDS PERSPECTIVE DEPTH ENTRY (desktop scrub; crisp lightweight reveal on mobile)
+        if (isDesktop) {
+          gsap.utils.toArray("[data-parallax-card]").forEach((card) => {
+            gsap.fromTo(
+              card,
+              {
+                y: 44,
+                scale: 0.97,
               },
-            }
-          );
-        });
+              {
+                y: 0,
+                scale: 1,
+                ease: "none",
+                force3D: true,
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 95%",
+                  end: "top 45%",
+                  scrub: 0.75,
+                },
+              }
+            );
+          });
+        }
 
         // 3. COUNTER-MOVING DUAL PROJECT ROWS ON SCROLL
         if (isDesktop) {
@@ -149,33 +153,35 @@ export const useParallaxEffects = () => {
           });
         }
 
-        // 5. ALL 3D FLOATING ILLUSTRATIONS MULTI-PLANE TRAVEL & ROTATION
-        gsap.utils.toArray("[data-parallax-depth]").forEach((el) => {
-          const depth = parseFloat(el.getAttribute("data-parallax-depth") || "40");
-          const rot = parseFloat(el.getAttribute("data-parallax-rotate") || "0");
-          const shift = depth * amp;
+        // 5. ALL 3D FLOATING ILLUSTRATIONS MULTI-PLANE TRAVEL & ROTATION (desktop scroll scrub)
+        if (isDesktop) {
+          gsap.utils.toArray("[data-parallax-depth]").forEach((el) => {
+            const depth = parseFloat(el.getAttribute("data-parallax-depth") || "40");
+            const rot = parseFloat(el.getAttribute("data-parallax-rotate") || "0");
 
-          gsap.fromTo(
-            el,
-            {
-              y: shift,
-              rotate: -rot * amp,
-              scale: isDesktop ? 0.94 : 0.98,
-            },
-            {
-              y: -shift,
-              rotate: rot * amp,
-              scale: isDesktop ? 1.05 : 1.01,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el.closest("section") || el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.75,
+            gsap.fromTo(
+              el,
+              {
+                y: depth,
+                rotate: -rot,
+                scale: 0.95,
               },
-            }
-          );
-        });
+              {
+                y: -depth,
+                rotate: rot,
+                scale: 1.04,
+                ease: "none",
+                force3D: true,
+                scrollTrigger: {
+                  trigger: el.closest("section") || el,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.75,
+                },
+              }
+            );
+          });
+        }
       }
     );
 

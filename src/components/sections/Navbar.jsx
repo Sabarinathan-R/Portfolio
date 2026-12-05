@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Briefcase,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { SRMonogram, WhatsAppIcon } from "../ui/TechLogo";
 import { MEDIA, PROFILE } from "../../data/portfolioData";
+import { scrollToElement } from "../../utils/scroll";
 import "./Navbar.css";
 
 const NAV_ITEMS = [
@@ -29,18 +30,41 @@ const NAV_ITEMS = [
 const Navbar = () => {
   const [activeId, setActiveId] = useState("home");
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressBarRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const sy = window.scrollY;
-      setScrolled(sy > 36);
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (sy / maxScroll) * 100)) : 0);
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let scrolledNow = false;
+    let rafId = 0;
+
+    const updateMetrics = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     };
+
+    const syncScroll = () => {
+      rafId = 0;
+      const sy = window.scrollY;
+      const nextScrolled = sy > 36;
+      if (nextScrolled !== scrolledNow) {
+        scrolledNow = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+      if (progressBarRef.current) {
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, sy / maxScroll)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncScroll);
+    };
+
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateMetrics) : null;
+    ro?.observe(document.documentElement);
+    window.addEventListener("resize", updateMetrics, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    syncScroll();
 
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
     const observer = new IntersectionObserver(
@@ -54,6 +78,9 @@ const Navbar = () => {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("resize", updateMetrics);
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
@@ -72,8 +99,7 @@ const Navbar = () => {
     e.preventDefault();
     setMobileOpen(false);
     setActiveId(id);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToElement(id, { block: "start" });
   };
 
   return (
@@ -254,10 +280,7 @@ const Navbar = () => {
       </AnimatePresence>
 
       <div className="navbar-progress-track" aria-hidden="true">
-        <div
-          className="navbar-progress-fill"
-          style={{ width: `${scrollProgress.toFixed(1)}%` }}
-        />
+        <div ref={progressBarRef} className="navbar-progress-fill" />
       </div>
     </header>
   );

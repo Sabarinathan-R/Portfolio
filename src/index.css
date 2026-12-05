@@ -47,7 +47,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   background-color: var(--bg-void);
   color: var(--text-primary);
   max-width: 100%;
@@ -406,6 +406,11 @@ img {
 @media (max-width: 1024px) {
   .section-wrap {
     padding: 1.85rem 1.25rem;
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 }
 

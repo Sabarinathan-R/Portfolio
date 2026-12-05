@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useParallaxEffects } from "./hooks/useParallaxEffects";
+import { setLenisInstance } from "./utils/scroll";
 import CursorAura from "./components/ui/CursorAura";
 import NeonWaveDivider from "./components/ui/NeonWaveDivider";
 import Navbar from "./components/sections/Navbar";
@@ -77,11 +78,12 @@ const App = () => {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 0.95,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1,
     });
 
+    setLenisInstance(lenis);
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time) => {
@@ -91,6 +93,7 @@ const App = () => {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      setLenisInstance(null);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

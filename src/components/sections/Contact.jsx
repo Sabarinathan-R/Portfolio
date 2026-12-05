@@ -19,6 +19,7 @@ import {
   WhatsAppIcon,
 } from "../ui/TechLogo";
 import "./Contact.css";
+import { scrollToElement } from "../../utils/scroll";
 
 const CONTACT_COOLDOWN_MS = 20000;
 const COOLDOWN_STORAGE_KEY = "sr_portfolio_contact_last_sent";
@@ -77,7 +78,7 @@ const Contact = () => {
   };
 
   const focusForm = () => {
-    nameInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (nameInputRef.current) scrollToElement(nameInputRef.current, { block: "center" });
     setTimeout(() => nameInputRef.current?.focus(), 250);
   };
 

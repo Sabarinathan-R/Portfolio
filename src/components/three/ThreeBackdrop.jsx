@@ -1,6 +1,8 @@
-import { Component, useMemo, useRef } from "react";
+import { Component, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+
+const cachedScroll = { y: 0, ratio: 0 };
 
 class CanvasErrorBoundary extends Component {
   constructor(props) {
@@ -82,7 +84,7 @@ const ParticlePlane = ({
   useFrame((state) => {
     if (!pointsRef.current) return;
     const t = state.clock.getElapsedTime();
-    const scrollY = typeof window !== "undefined" ? window.scrollY : 0;
+    const scrollY = cachedScroll.y;
 
     const targetX = state.pointer.x * pointerFactor;
     const targetY = state.pointer.y * pointerFactor * 0.7 + scrollY * scrollFactor;
@@ -120,7 +122,7 @@ const FloatingOrb = ({ position, scale = 0.28, speed = 0.6, scrollSpeed = 0.002,
   useFrame((state) => {
     if (!meshRef.current) return;
     const t = state.clock.getElapsedTime() * speed;
-    const scrollY = typeof window !== "undefined" ? window.scrollY : 0;
+    const scrollY = cachedScroll.y;
     const targetY = position[1] + Math.sin(t) * 0.4 + scrollY * scrollSpeed;
     const targetX = position[0] + Math.cos(t * 0.7) * 0.22 + state.pointer.x * 0.55;
 
@@ -146,10 +148,7 @@ const FloatingOrb = ({ position, scale = 0.28, speed = 0.6, scrollSpeed = 0.002,
 
 const CameraRig = () => {
   useFrame((state) => {
-    const scrollRatio =
-      typeof window !== "undefined" && document.documentElement.scrollHeight > window.innerHeight
-        ? window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)
-        : 0;
+    const scrollRatio = cachedScroll.ratio;
 
     const targetX = state.pointer.x * 0.45;
     const targetY = -state.pointer.y * 0.35;
@@ -164,8 +163,9 @@ const CameraRig = () => {
   return null;
 };
 
-const ThreeSceneContent = () => {
+const ThreeSceneContent = ({ isCompact }) => {
   const circleTexture = useMemo(() => createCircleParticleTexture(), []);
+  const scale = isCompact ? 0.52 : 1;
 
   return (
     <>
@@ -176,7 +176,7 @@ const ThreeSceneContent = () => {
 
       {/* Deep background star plane (slow parallax) */}
       <ParticlePlane
-        count={160}
+        count={Math.round(160 * scale)}
         spreadX={34}
         spreadY={34}
         zMin={-9}
@@ -191,7 +191,7 @@ const ThreeSceneContent = () => {
 
       {/* Midground cosmic particle plane */}
       <ParticlePlane
-        count={140}
+        count={Math.round(140 * scale)}
         spreadX={26}
         spreadY={28}
         zMin={-4}
@@ -206,7 +206,7 @@ const ThreeSceneContent = () => {
 
       {/* Foreground fast bokeh plane */}
       <ParticlePlane
-        count={65}
+        count={Math.round(65 * scale)}
         spreadX={22}
         spreadY={26}
         zMin={1.5}
@@ -221,13 +221,49 @@ const ThreeSceneContent = () => {
 
       <FloatingOrb position={[-6.2, 2.8, -1.8]} scale={0.26} speed={0.55} scrollSpeed={0.0022} color="#00f0ff" />
       <FloatingOrb position={[6.5, -2.2, -2.6]} scale={0.32} speed={0.45} scrollSpeed={0.0018} color="#3b82f6" />
-      <FloatingOrb position={[-5.4, -3.6, -1.4]} scale={0.22} speed={0.65} scrollSpeed={0.0026} color="#a855f7" />
-      <FloatingOrb position={[5.6, 3.6, -2.8]} scale={0.24} speed={0.5} scrollSpeed={0.0015} color="#38bdf8" />
+      {!isCompact && (
+        <>
+          <FloatingOrb position={[-5.4, -3.6, -1.4]} scale={0.22} speed={0.65} scrollSpeed={0.0026} color="#a855f7" />
+          <FloatingOrb position={[5.6, 3.6, -2.8]} scale={0.24} speed={0.5} scrollSpeed={0.0015} color="#38bdf8" />
+        </>
+      )}
     </>
   );
 };
 
 const ThreeBackdrop = () => {
+  const [isCompact, setIsCompact] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 900
+  );
+
+  useEffect(() => {
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    const updateMax = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setIsCompact(window.innerWidth <= 900);
+      cachedScroll.y = window.scrollY;
+      cachedScroll.ratio = Math.min(1, Math.max(0, cachedScroll.y / maxScroll));
+    };
+
+    const onScroll = () => {
+      cachedScroll.y = window.scrollY;
+      cachedScroll.ratio = Math.min(1, Math.max(0, cachedScroll.y / maxScroll));
+    };
+
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateMax) : null;
+    ro?.observe(document.documentElement);
+    window.addEventListener("resize", updateMax, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateMax();
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", updateMax);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   const prefersReduced =
     typeof window !== "undefined" &&
     window.matchMedia &&
@@ -247,11 +283,11 @@ const ThreeBackdrop = () => {
     >
       <CanvasErrorBoundary>
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={isCompact ? 1 : [1, 1.5]}
           camera={{ position: [0, 0, 9], fov: 50 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         >
-          <ThreeSceneContent />
+          <ThreeSceneContent isCompact={isCompact} />
         </Canvas>
       </CanvasErrorBoundary>
     </div>

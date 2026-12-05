@@ -1,13 +1,10 @@
 import { ArrowUp } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, SRMonogram, WhatsAppIcon } from "../ui/TechLogo";
+import { scrollToTop } from "../../utils/scroll";
 import "./Footer.css";
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <footer className="footer-wrap">
       <div className="container-xl footer-bar glass-panel">

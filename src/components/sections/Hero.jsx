@@ -12,6 +12,7 @@ import { MEDIA, PROFILE } from "../../data/portfolioData";
 import TiltCard from "../ui/TiltCard";
 import AnimatedCounter from "../ui/AnimatedCounter";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "../ui/TechLogo";
+import { scrollToElement } from "../../utils/scroll";
 import "./Hero.css";
 
 const StatIcon = ({ type }) => {
@@ -40,8 +41,7 @@ const Hero = () => {
   };
 
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    scrollToElement(id, { block: "start" });
   };
 
   return (

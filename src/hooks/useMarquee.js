@@ -2,20 +2,22 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Smooth requestAnimationFrame infinite horizontal marquee hook.
- * Supports:
- * - Independent speed & direction per instance
- * - Hover pause (only pauses this instance)
- * - Pointer drag / touch swipe
- * - Programmatic step nudge (left/right arrow buttons)
- * - Prefers-reduced-motion compliance
+ * Optimizations for mobile/WebView/tablet/desktop scroll smoothness:
+ * - Caches track halfWidth via ResizeObserver (avoids per-frame forced reflow)
+ * - Pauses rAF automatically via IntersectionObserver when off-screen
+ * - Uses axis-lock threshold before starting drag so vertical touch scroll stays native
  */
 export const useMarquee = ({ speed = 0.65, direction = -1 } = {}) => {
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
+  const halfWidthRef = useRef(0);
+  const visibleRef = useRef(true);
   const offsetRef = useRef(0);
   const pausedRef = useRef(false);
   const draggingRef = useRef(false);
+  const pointerActiveRef = useRef(false);
   const startXRef = useRef(0);
+  const startYRef = useRef(0);
   const startOffsetRef = useRef(0);
   const movedDistanceRef = useRef(0);
   const dirRef = useRef(direction);
@@ -29,6 +31,7 @@ export const useMarquee = ({ speed = 0.65, direction = -1 } = {}) => {
 
   useEffect(() => {
     const track = trackRef.current;
+    const viewport = viewportRef.current;
     if (!track) return;
 
     const reducedMotion =
@@ -36,20 +39,30 @@ export const useMarquee = ({ speed = 0.65, direction = -1 } = {}) => {
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let rafId;
+    const updateHalfWidth = () => {
+      halfWidthRef.current = track.scrollWidth / 2;
+    };
+    updateHalfWidth();
+
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateHalfWidth) : null;
+    ro?.observe(track);
+
+    let rafId = 0;
     let lastTime = performance.now();
 
     const step = (now) => {
+      rafId = 0;
+      if (!visibleRef.current) return;
+
       const dt = Math.min((now - lastTime) / 16.667, 3);
       lastTime = now;
 
-      const halfWidth = track.scrollWidth / 2;
+      const halfWidth = halfWidthRef.current;
       if (halfWidth > 0) {
         if (!pausedRef.current && !draggingRef.current && !reducedMotion) {
           offsetRef.current += dirRef.current * speed * dt;
         }
 
-        // Wrap seamlessly around [-halfWidth, 0]
         if (offsetRef.current <= -halfWidth) {
           offsetRef.current += halfWidth;
         } else if (offsetRef.current > 0) {
@@ -62,8 +75,44 @@ export const useMarquee = ({ speed = 0.65, direction = -1 } = {}) => {
       rafId = requestAnimationFrame(step);
     };
 
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (!rafId && visibleRef.current) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const io =
+      typeof IntersectionObserver !== "undefined" && viewport
+        ? new IntersectionObserver(
+            (entries) => {
+              const inView = Boolean(entries[0]?.isIntersecting);
+              visibleRef.current = inView;
+              if (inView) startLoop();
+              else stopLoop();
+            },
+            { rootMargin: "140px 0px" }
+          )
+        : null;
+
+    if (io && viewport) {
+      io.observe(viewport);
+    } else {
+      startLoop();
+    }
+
+    return () => {
+      stopLoop();
+      ro?.disconnect();
+      io?.disconnect();
+    };
   }, [speed]);
 
   const setHovered = (hovering) => {
@@ -74,7 +123,8 @@ export const useMarquee = ({ speed = 0.65, direction = -1 } = {}) => {
   const nudge = (deltaPx) => {
     const track = trackRef.current;
     if (!track) return;
-    const halfWidth = track.scrollWidth / 2 || 1;
+    const halfWidth = halfWidthRef.current || track.scrollWidth / 2 || 1;
+    halfWidthRef.current = halfWidth;
     offsetRef.current += deltaPx;
     if (offsetRef.current <= -halfWidth) offsetRef.current += halfWidth;
     if (offsetRef.current > 0) offsetRef.current -= halfWidth;
@@ -83,23 +133,40 @@ export const useMarquee = ({ speed = 0.65, direction = -1 } = {}) => {
 
   const onPointerDown = (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    draggingRef.current = true;
-    setIsDragging(true);
+    pointerActiveRef.current = true;
+    draggingRef.current = false;
     startXRef.current = e.clientX;
+    startYRef.current = e.clientY;
     startOffsetRef.current = offsetRef.current;
     movedDistanceRef.current = 0;
   };
 
   const onPointerMove = (e) => {
-    if (!draggingRef.current) return;
+    if (!pointerActiveRef.current) return;
     const dx = e.clientX - startXRef.current;
+    const dy = e.clientY - startYRef.current;
+
+    if (!draggingRef.current) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+        // User is scrolling vertically; release immediately so native/Lenis vertical scroll stays smooth.
+        pointerActiveRef.current = false;
+        return;
+      }
+      if (Math.abs(dx) < 6) return;
+      draggingRef.current = true;
+      setIsDragging(true);
+    }
+
     movedDistanceRef.current = Math.abs(dx);
     offsetRef.current = startOffsetRef.current + dx;
   };
 
   const onPointerUpOrCancel = () => {
-    draggingRef.current = false;
-    setIsDragging(false);
+    pointerActiveRef.current = false;
+    if (draggingRef.current) {
+      draggingRef.current = false;
+      setIsDragging(false);
+    }
   };
 
   const wasDragged = () => movedDistanceRef.current > 8;
@@ -121,7 +188,9 @@ export const useMarquee = ({ speed = 0.65, direction = -1 } = {}) => {
         onPointerUpOrCancel();
         setHovered(false);
       },
-      onPointerEnter: () => setHovered(true),
+      onPointerEnter: (e) => {
+        if (e.pointerType !== "touch") setHovered(true);
+      },
     },
   };
 };
