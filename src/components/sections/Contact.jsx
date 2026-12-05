@@ -101,7 +101,7 @@ const Contact = () => {
     setSubmitting(true);
     setStatus({ type: "idle", text: "" });
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_ylrhtfg";
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_uw2cyrk";
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_35euc4b";
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "77PniSzHR96i7V6Ee";
 
