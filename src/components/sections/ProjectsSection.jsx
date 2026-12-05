@@ -3,7 +3,9 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Cpu,
   ExternalLink,
+  Layers,
   Search,
   Smartphone,
   X,
@@ -255,66 +257,84 @@ const ProjectDetailModal = ({ project, onClose }) => {
           <X size={20} />
         </button>
 
+        <div className="project-modal-topbar">
+          <div className="project-modal-identity">
+            <div
+              className="project-modal-hero-logo"
+              style={{
+                borderColor: `${project.accent || "#38BDF8"}88`,
+                boxShadow: `0 10px 24px rgba(0, 0, 0, 0.5), 0 0 18px ${project.accent || "#00F0FF"}38`,
+              }}
+            >
+              <ProjectMark project={project} size="md" />
+            </div>
+            <div className="project-modal-title-group">
+              <h3 className="project-modal-title">{project.name}</h3>
+              <div className="project-modal-badges">
+                <span className="section-pill">{project.category}</span>
+                <span className="project-modal-platform-pill">{project.platform}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="project-modal-links">
+            {project.androidLink && (
+              <a
+                href={project.androidLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <span>Google Play Store</span>
+                <ExternalLink size={14} />
+              </a>
+            )}
+            {project.iosLink && (
+              <a
+                href={project.iosLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-glass"
+              >
+                <span>Apple App Store</span>
+                <ExternalLink size={14} />
+              </a>
+            )}
+            {!project.androidLink && !project.iosLink && (
+              <span className="project-pending-pill">Store link pending</span>
+            )}
+          </div>
+        </div>
+
         <div className="project-modal-body">
           <div
             className="project-modal-visual"
             style={{
-              boxShadow: `inset 0 1px 0 rgba(125, 211, 252, 0.2), 0 0 32px ${project.accent || "#00F0FF"}1a`,
+              boxShadow: `inset 0 1px 0 rgba(125, 211, 252, 0.18), 0 0 36px ${project.accent || "#00F0FF"}14`,
             }}
           >
             <div
               className="project-modal-aura"
               style={{
-                background: `radial-gradient(circle at 50% 44%, ${project.accent || "#00F0FF"}38, rgba(37, 99, 235, 0.16) 52%, transparent 76%)`,
+                background: `radial-gradient(circle at 50% 50%, ${project.accent || "#00F0FF"}36 0%, rgba(37, 99, 235, 0.18) 48%, transparent 74%)`,
               }}
               aria-hidden="true"
             />
             {project.cardVisual ? (
-              <>
-                <div className="project-modal-3d-stage">
-                  <img
-                    src={project.cardVisual}
-                    alt={`${project.name} 3D visual`}
-                    className="project-modal-3d-img"
-                    draggable={false}
-                  />
-                  {project.image && (
-                    <div
-                      className="project-modal-hero-logo"
-                      style={{
-                        borderColor: `${project.accent || "#38BDF8"}aa`,
-                        boxShadow: `0 16px 32px rgba(0, 0, 0, 0.72), 0 0 24px ${project.accent || "#00F0FF"}50`,
-                      }}
-                    >
-                      <ProjectMark project={project} size="md" />
-                    </div>
-                  )}
-                </div>
-                <div className="project-modal-platform-pill">{project.platform}</div>
-              </>
+              <img
+                src={project.cardVisual}
+                alt={`${project.name} 3D visual`}
+                className="project-modal-3d-img"
+                draggable={false}
+              />
             ) : (
-              <>
-                <div className="project-modal-icon-card">
-                  <ProjectMark project={project} size="lg" />
-                </div>
-                <div className="project-modal-platform-pill">{project.platform}</div>
-              </>
+              <div className="project-modal-icon-card">
+                <ProjectMark project={project} size="lg" />
+              </div>
             )}
           </div>
 
           <div className="project-modal-content">
-            <div className="project-modal-header">
-              <span className="section-pill">{project.category}</span>
-              <h3 className="project-modal-title">{project.name}</h3>
-            </div>
-
-            <div className="project-modal-glass-card">
-              <h4 className="project-modal-subhead">What This App Does</h4>
-              <p className="project-modal-desc">
-                {project.coreSummary || project.description}
-              </p>
-            </div>
-
             {project.metrics && (
               <div className="project-modal-metrics">
                 {project.metrics.map((metric) => (
@@ -325,8 +345,21 @@ const ProjectDetailModal = ({ project, onClose }) => {
               </div>
             )}
 
+            <div className="project-modal-glass-card">
+              <h4 className="project-modal-subhead">
+                <Layers size={13} />
+                <span>What This App Does</span>
+              </h4>
+              <p className="project-modal-desc">
+                {project.coreSummary || project.description}
+              </p>
+            </div>
+
             <div className="project-modal-glass-card project-modal-glass-card--tech">
-              <h4 className="project-modal-subhead">Technical Details</h4>
+              <h4 className="project-modal-subhead">
+                <Cpu size={13} />
+                <span>Technical Details</span>
+              </h4>
               {project.techSummary && (
                 <p className="project-modal-desc project-modal-desc--tech">
                   {project.techSummary}
@@ -339,36 +372,6 @@ const ProjectDetailModal = ({ project, onClose }) => {
                   </span>
                 ))}
               </div>
-            </div>
-
-            <div className="project-modal-links">
-              {project.androidLink && (
-                <a
-                  href={project.androidLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <span>Google Play Store</span>
-                  <ExternalLink size={15} />
-                </a>
-              )}
-              {project.iosLink && (
-                <a
-                  href={project.iosLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-glass"
-                >
-                  <span>Apple App Store</span>
-                  <ExternalLink size={15} />
-                </a>
-              )}
-              {!project.androidLink && !project.iosLink && (
-                <span className="project-pending-pill">
-                  Store link pending — editable in src/data/portfolioData.js
-                </span>
-              )}
             </div>
           </div>
         </div>
