@@ -65,14 +65,12 @@
 }
 
 .footer-social-btn--whatsapp {
-  color: #4ade80;
-  border-color: rgba(37, 211, 102, 0.32);
+  color: #ffffff;
 }
 
 .footer-social-btn--whatsapp:hover {
-  color: #86efac;
-  border-color: #25d366;
-  box-shadow: 0 0 16px rgba(37, 211, 102, 0.28);
+  color: var(--cyan);
+  border-color: var(--cyan);
 }
 
 .footer-top-btn {

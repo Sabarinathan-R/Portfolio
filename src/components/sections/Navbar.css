@@ -277,13 +277,13 @@
   flex-shrink: 0;
   padding: 0.68rem 0.88rem;
   font-size: 0.8rem;
-  color: #ecfdf5;
-  background: rgba(20, 83, 45, 0.34);
-  border-color: rgba(37, 211, 102, 0.48);
+  color: #ffffff;
+  background: rgba(10, 22, 52, 0.72);
+  border-color: rgba(56, 189, 248, 0.38);
 }
 
 .navbar-mobile-wa svg {
-  color: #25d366;
+  color: #ffffff;
 }
 
 .navbar-progress-track {

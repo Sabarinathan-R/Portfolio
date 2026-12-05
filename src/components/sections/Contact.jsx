@@ -136,254 +136,240 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section-wrap contact-section">
-      <div className="container-xl contact-open-grid">
-        {/* COL 1: CTA INTRO */}
-        <div className="contact-intro-col">
-          <span className="section-pill">Get In Touch</span>
-          <h2 className="contact-title">
-            Let&apos;s Work <span className="hero-name-cyan">Together</span>
-          </h2>
-          <p className="contact-intro">
-            Have a project in mind or want to discuss mobile engineering opportunities? Reach out directly!
-          </p>
+      <div className="container-xl">
+        <div className="glass-panel contact-shell">
+          <div className="contact-left-col">
+            <div className="contact-intro-col">
+              <span className="section-pill">Get In Touch</span>
+              <h2 className="contact-title">
+                Let&apos;s Work <span className="hero-name-cyan">Together</span>
+              </h2>
+              <p className="contact-intro">
+                Have a project in mind or want to discuss mobile engineering opportunities? Reach out directly!
+              </p>
 
-          <div className="contact-cta-row">
-            <a
-              href={PROFILE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-glass contact-whatsapp-pill"
-            >
-              <WhatsAppIcon size={16} />
-              <span>WhatsApp Chat</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={focusForm}
-              className="btn-primary contact-cta-pill"
-            >
-              <span>Write Message</span>
-              <ArrowRight size={15} />
-            </button>
-          </div>
-        </div>
-
-        {/* COL 2: DIRECT CONTACT DETAILS */}
-        <div className="contact-info-col">
-          <div className="contact-info-card contact-email-row">
-            <a href={`mailto:${PROFILE.email}`} className="contact-line-item">
-              <span className="contact-icon-box">
-                <Mail size={16} />
-              </span>
-              <span className="contact-line-text">{PROFILE.email}</span>
-            </a>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="contact-copy-btn"
-              aria-label="Copy email address"
-              title={copied ? "Copied!" : "Copy email"}
-            >
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-            </button>
-          </div>
-
-          <div className="contact-meta-pair">
-            <div className="contact-info-card contact-line-item">
-              <span className="contact-icon-box">
-                <MapPin size={16} />
-              </span>
-              <span className="contact-line-text">{PROFILE.location}</span>
-            </div>
-
-            <a
-              href={PROFILE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-info-card contact-line-item contact-line-item--whatsapp"
-            >
-              <span className="contact-icon-box contact-icon-box--whatsapp">
-                <WhatsAppIcon size={16} />
-              </span>
-              <span className="contact-line-text">{PROFILE.phone}</span>
-            </a>
-          </div>
-
-          <div className="contact-social-row">
-            <a
-              href="https://www.linkedin.com/in/sabarinathan-profile"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="hero-social-pill"
-            >
-              <LinkedInIcon size={17} />
-            </a>
-            <a
-              href="https://github.com/Sabarinathan-R"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="hero-social-pill"
-            >
-              <GitHubIcon size={17} />
-            </a>
-            <a
-              href="https://www.instagram.com/crazy.sabari"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="hero-social-pill"
-            >
-              <InstagramIcon size={17} />
-            </a>
-            <a
-              href={PROFILE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="hero-social-pill hero-social-pill--whatsapp"
-            >
-              <WhatsAppIcon size={17} />
-            </a>
-          </div>
-        </div>
-
-        {/* COL 3: GLASS FORM */}
-        <div data-parallax-card="true" className="contact-form-wrap">
-          <TiltCard className="glass-panel contact-form-panel" maxTilt={4}>
-            <form ref={formRef} onSubmit={handleSubmit} className="contact-form" noValidate>
-              <div className="contact-form-row">
-                <div className="contact-field">
-                  <label htmlFor="contact-name" className="sr-only">
-                    Your Name
-                  </label>
-                  <input
-                    ref={nameInputRef}
-                    id="contact-name"
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your Name"
-                    className="contact-input"
-                    required
-                  />
-                </div>
-
-                <div className="contact-field">
-                  <label htmlFor="contact-email" className="sr-only">
-                    Your Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Your Email"
-                    className="contact-input"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="contact-field">
-                <label htmlFor="contact-subject" className="sr-only">
-                  Select Subject
-                </label>
-                <select
-                  id="contact-subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="contact-input contact-select"
-                >
-                  <option value="Mobile App Development Inquiry">Select Subject — Mobile App Development</option>
-                  <option value="Senior Flutter Role / Opportunity">Senior Flutter Role / Opportunity</option>
-                  <option value="App Architecture & Performance Audit">App Architecture &amp; Performance Audit</option>
-                  <option value="Play Store / App Store Deployment">Play Store / App Store Deployment</option>
-                  <option value="General Collaboration">General Collaboration</option>
-                </select>
-              </div>
-
-              <div className="contact-field">
-                <label htmlFor="contact-message" className="sr-only">
-                  Your Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Your Message..."
-                  className="contact-input contact-textarea"
-                  required
-                />
-              </div>
-
-              {status.type !== "idle" && (
-                <div
-                  role="status"
-                  className={`contact-status ${
-                    status.type === "success" ? "contact-status--ok" : "contact-status--err"
-                  }`}
-                >
-                  {status.type === "success" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
-                  <span>{status.text}</span>
-                </div>
-              )}
-
-              <div className="contact-submit-row">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="btn-primary hero-cta-primary contact-submit-btn"
-                >
-                  <span>{submitting ? "Sending..." : "Send Message"}</span>
-                  <Send size={15} />
-                </button>
-
+              <div className="contact-cta-row">
                 <a
-                  href={buildWhatsappHref()}
+                  href={PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glass contact-whatsapp-btn"
-                  aria-label="Send message on WhatsApp"
-                  title="Send via WhatsApp"
+                  className="btn-glass contact-whatsapp-pill"
                 >
                   <WhatsAppIcon size={16} />
+                  <span>WhatsApp Chat</span>
                 </a>
 
-                <a
-                  href={buildMailtoHref()}
-                  className="btn-glass contact-mailto-btn"
-                  aria-label="Open in Email App"
-                  title="Open in Email App"
+                <button
+                  type="button"
+                  onClick={focusForm}
+                  className="btn-primary contact-cta-pill"
                 >
-                  <Mail size={15} />
+                  <span>Write Message</span>
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+            </div>
+
+            <div className="contact-info-col">
+              <div className="contact-info-card contact-email-row">
+                <a href={`mailto:${PROFILE.email}`} className="contact-line-item">
+                  <span className="contact-icon-box">
+                    <Mail size={16} />
+                  </span>
+                  <span className="contact-line-text">{PROFILE.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="contact-copy-btn"
+                  aria-label="Copy email address"
+                  title={copied ? "Copied!" : "Copy email"}
+                >
+                  {copied ? <Check size={14} /> : <Copy size={14} />}
+                </button>
+              </div>
+
+              <div className="contact-info-card contact-line-item">
+                <span className="contact-icon-box">
+                  <MapPin size={16} />
+                </span>
+                <span className="contact-line-text">{PROFILE.location}</span>
+              </div>
+
+              <div className="contact-social-row">
+                <a
+                  href="https://www.linkedin.com/in/sabarinathan-profile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="hero-social-pill"
+                >
+                  <LinkedInIcon size={17} />
+                </a>
+                <a
+                  href="https://github.com/Sabarinathan-R"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="hero-social-pill"
+                >
+                  <GitHubIcon size={17} />
+                </a>
+                <a
+                  href="https://www.instagram.com/crazy.sabari"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="hero-social-pill"
+                >
+                  <InstagramIcon size={17} />
+                </a>
+                <a
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="hero-social-pill hero-social-pill--whatsapp"
+                >
+                  <WhatsAppIcon size={17} />
                 </a>
               </div>
-            </form>
-          </TiltCard>
-        </div>
+            </div>
+          </div>
 
-        {/* COL 4: 3D PAPER PLANE ON HOLOGRAPHIC PEDESTAL */}
-        <div
-          className="contact-visual-col"
-          data-parallax-depth="-64"
-          data-parallax-rotate="8"
-          aria-hidden="true"
-        >
-          <div className="contact-plane-glow" />
-          <img
-            src={MEDIA.contactPlane3D}
-            alt=""
-            className="render-3d-blend contact-plane-img animate-float"
-            loading="lazy"
-          />
+          <div data-parallax-card="true" className="contact-form-wrap">
+            <TiltCard className="contact-form-panel" maxTilt={4}>
+              <form ref={formRef} onSubmit={handleSubmit} className="contact-form" noValidate>
+                <div className="contact-form-row">
+                  <div className="contact-field">
+                    <label htmlFor="contact-name" className="sr-only">
+                      Your Name
+                    </label>
+                    <input
+                      ref={nameInputRef}
+                      id="contact-name"
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your Name"
+                      className="contact-input"
+                      required
+                    />
+                  </div>
+
+                  <div className="contact-field">
+                    <label htmlFor="contact-email" className="sr-only">
+                      Your Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Your Email"
+                      className="contact-input"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="contact-field">
+                  <label htmlFor="contact-subject" className="sr-only">
+                    Select Subject
+                  </label>
+                  <select
+                    id="contact-subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    className="contact-input contact-select"
+                  >
+                    <option value="Mobile App Development Inquiry">Select Subject — Mobile App Development</option>
+                    <option value="Senior Flutter Role / Opportunity">Senior Flutter Role / Opportunity</option>
+                    <option value="App Architecture & Performance Audit">App Architecture &amp; Performance Audit</option>
+                    <option value="Play Store / App Store Deployment">Play Store / App Store Deployment</option>
+                    <option value="General Collaboration">General Collaboration</option>
+                  </select>
+                </div>
+
+                <div className="contact-field">
+                  <label htmlFor="contact-message" className="sr-only">
+                    Your Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Your Message..."
+                    className="contact-input contact-textarea"
+                    required
+                  />
+                </div>
+
+                {status.type !== "idle" && (
+                  <div
+                    role="status"
+                    className={`contact-status ${
+                      status.type === "success" ? "contact-status--ok" : "contact-status--err"
+                    }`}
+                  >
+                    {status.type === "success" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
+                    <span>{status.text}</span>
+                  </div>
+                )}
+
+                <div className="contact-submit-row">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn-primary hero-cta-primary contact-submit-btn"
+                  >
+                    <span>{submitting ? "Sending..." : "Send Message"}</span>
+                    <Send size={15} />
+                  </button>
+
+                  <a
+                    href={buildWhatsappHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-glass contact-whatsapp-btn"
+                    aria-label="Send message on WhatsApp"
+                    title="Send via WhatsApp"
+                  >
+                    <WhatsAppIcon size={16} />
+                  </a>
+
+                  <a
+                    href={buildMailtoHref()}
+                    className="btn-glass contact-mailto-btn"
+                    aria-label="Open in Email App"
+                    title="Open in Email App"
+                  >
+                    <Mail size={15} />
+                  </a>
+                </div>
+              </form>
+            </TiltCard>
+          </div>
+
+          <div
+            className="contact-visual-col"
+            data-parallax-depth="-44"
+            data-parallax-rotate="6"
+            aria-hidden="true"
+          >
+            <div className="contact-plane-glow" />
+            <img
+              src={MEDIA.contactPlane3D}
+              alt=""
+              className="render-3d-blend contact-plane-img animate-float"
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
     </section>
