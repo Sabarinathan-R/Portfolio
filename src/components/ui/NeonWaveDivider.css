@@ -77,46 +77,6 @@
   }
 }
 
-.neon-flare {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow:
-    0 0 14px 5px rgba(34, 242, 255, 0.95),
-    0 0 34px 12px rgba(37, 99, 235, 0.75);
-  animation: neonPulse 3.2s ease-in-out infinite;
-}
-
-.neon-flare--left {
-  left: 5%;
-  bottom: 22%;
-}
-
-.neon-flare--right {
-  right: 6%;
-  bottom: 26%;
-  width: 10px;
-  height: 10px;
-  box-shadow:
-    0 0 14px 5px rgba(168, 85, 247, 0.9),
-    0 0 32px 11px rgba(0, 240, 255, 0.72);
-  animation-delay: -1.6s;
-}
-
-@keyframes neonPulse {
-  0%,
-  100% {
-    opacity: 0.75;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.18);
-  }
-}
-
 @media (max-width: 768px) {
   .neon-wave-divider {
     height: 74px;
@@ -136,8 +96,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .neon-wave-track--slow,
-  .neon-wave-track--fast,
-  .neon-flare {
+  .neon-wave-track--fast {
     animation: none !important;
   }
 }

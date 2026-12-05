@@ -180,9 +180,6 @@ const NeonWaveDivider = ({ variant = "default", flip = false }) => {
           />
         </svg>
       </div>
-
-      <span className="neon-flare neon-flare--left" />
-      <span className="neon-flare neon-flare--right" />
     </div>
   );
 };
