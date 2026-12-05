@@ -308,9 +308,9 @@ const ProjectDetailModal = ({ project, onClose }) => {
                 href={project.androidLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-primary project-play-btn"
               >
-                <AndroidLogo size={15} />
+                <AndroidLogo size={16} className="playstore-android-logo" />
                 <span>Google Play Store</span>
                 <ExternalLink size={14} />
               </a>
