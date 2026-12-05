@@ -1,6 +1,6 @@
-.exp-ach-section {
-  padding-top: 3.75rem;
-  padding-bottom: 3.75rem;
+.section-wrap.exp-ach-section {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
 }
 
 .exp-ach-grid {

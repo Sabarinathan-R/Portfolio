@@ -1,6 +1,6 @@
 .section-wrap.highlights-section {
   padding-top: 1.25rem;
-  padding-bottom: 4rem;
+  padding-bottom: 1.75rem;
 }
 
 .highlights-shell {
@@ -239,7 +239,7 @@
 @media (max-width: 900px) {
   .section-wrap.highlights-section {
     padding-top: 1rem;
-    padding-bottom: 3rem;
+    padding-bottom: 1.75rem;
   }
 
   .highlights-shell {

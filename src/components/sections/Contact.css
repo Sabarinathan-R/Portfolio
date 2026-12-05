@@ -1,6 +1,6 @@
-.contact-section {
-  padding-top: 3.75rem;
-  padding-bottom: 3.5rem;
+.section-wrap.contact-section {
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
 }
 
 .contact-open-grid {
