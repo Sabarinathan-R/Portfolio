@@ -131,7 +131,27 @@ export const InstagramIcon = ({ size = 18 }) => (
 
 export const AndroidLogo = ({ size = 16, className = "" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+    {/* Antennae */}
+    <path
+      d="M8.6 3.9L7.1 1.6M15.4 3.9L16.9 1.6"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+    />
+    {/* Head with crisp cutout eyes */}
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M6.4 8.6a5.6 5.6 0 0 1 11.2 0H6.4ZM9.3 5.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm5.4 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"
+    />
+    {/* Full torso */}
+    <path d="M6.4 9.5h11.2v7.3a1.3 1.3 0 0 1-1.3 1.3H7.7a1.3 1.3 0 0 1-1.3-1.3V9.5Z" />
+    {/* Arms */}
+    <rect x="3.5" y="9.5" width="2.1" height="6.8" rx="1.05" />
+    <rect x="18.4" y="9.5" width="2.1" height="6.8" rx="1.05" />
+    {/* Legs */}
+    <rect x="8.2" y="17.6" width="2.2" height="4.4" rx="1.1" />
+    <rect x="13.6" y="17.6" width="2.2" height="4.4" rx="1.1" />
   </svg>
 );
 

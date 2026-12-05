@@ -276,10 +276,27 @@ const ProjectDetailModal = ({ project, onClose }) => {
               <h3 className="project-modal-title">{project.name}</h3>
               <div className="project-modal-badges">
                 <span className="section-pill">{project.category}</span>
-                <span className="project-modal-platform-pill">
-                  {hasAndroid && <AndroidLogo size={14} className="platform-logo-android" />}
-                  {hasIos && <AppleLogo size={13} className="platform-logo-apple" />}
-                  <span>{project.platform}</span>
+                <span
+                  className="project-modal-platform-pill"
+                  aria-label={`Platform: ${project.platform}`}
+                >
+                  {hasAndroid && (
+                    <span className="platform-chip-item">
+                      <AndroidLogo size={15} className="platform-logo-android" />
+                      <span className="platform-text-label">Android</span>
+                    </span>
+                  )}
+                  {hasAndroid && hasIos && (
+                    <span className="platform-divider" aria-hidden="true">
+                      •
+                    </span>
+                  )}
+                  {hasIos && (
+                    <span className="platform-chip-item">
+                      <AppleLogo size={14} className="platform-logo-apple" />
+                      <span className="platform-text-label">iOS</span>
+                    </span>
+                  )}
                 </span>
               </div>
             </div>
