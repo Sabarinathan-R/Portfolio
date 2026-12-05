@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { OTHER_PROJECTS, PROJECTS_ROW_1, PROJECTS_ROW_2 } from "../../data/portfolioData";
 import { useMarquee } from "../../hooks/useMarquee";
+import { AndroidLogo, AppleLogo } from "../ui/TechLogo";
 import ModalPortal from "../ui/ModalPortal";
 import TiltCard from "../ui/TiltCard";
 import "./ProjectsSection.css";
@@ -240,6 +241,9 @@ const ProjectMarqueeRow = ({
 
 const ProjectDetailModal = ({ project, onClose }) => {
   if (!project) return null;
+  const platformLower = (project.platform || "").toLowerCase();
+  const hasAndroid = platformLower.includes("android") || Boolean(project.androidLink);
+  const hasIos = platformLower.includes("ios") || Boolean(project.iosLink);
 
   return (
     <ModalPortal open={Boolean(project)} onClose={onClose} ariaLabel={project.name}>
@@ -272,7 +276,11 @@ const ProjectDetailModal = ({ project, onClose }) => {
               <h3 className="project-modal-title">{project.name}</h3>
               <div className="project-modal-badges">
                 <span className="section-pill">{project.category}</span>
-                <span className="project-modal-platform-pill">{project.platform}</span>
+                <span className="project-modal-platform-pill">
+                  {hasAndroid && <AndroidLogo size={14} className="platform-logo-android" />}
+                  {hasIos && <AppleLogo size={13} className="platform-logo-apple" />}
+                  <span>{project.platform}</span>
+                </span>
               </div>
             </div>
           </div>
@@ -285,6 +293,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
                 rel="noopener noreferrer"
                 className="btn-primary"
               >
+                <AndroidLogo size={15} />
                 <span>Google Play Store</span>
                 <ExternalLink size={14} />
               </a>
@@ -296,6 +305,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
                 rel="noopener noreferrer"
                 className="btn-glass"
               >
+                <AppleLogo size={15} />
                 <span>Apple App Store</span>
                 <ExternalLink size={14} />
               </a>

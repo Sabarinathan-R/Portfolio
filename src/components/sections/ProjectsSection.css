@@ -615,13 +615,26 @@
 }
 
 .project-modal-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.2rem 0.65rem;
+  padding: 0.22rem 0.68rem;
   border-radius: 9999px;
   color: var(--cyan);
   background: rgba(0, 240, 255, 0.12);
   border: 1px solid rgba(0, 240, 255, 0.34);
+}
+
+.platform-logo-android {
+  color: #3ddc84;
+  flex-shrink: 0;
+}
+
+.platform-logo-apple {
+  color: #f8fafc;
+  flex-shrink: 0;
 }
 
 .project-modal-content {
