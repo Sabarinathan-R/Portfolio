@@ -958,6 +958,15 @@
     padding-right: 2.2rem;
   }
 
+  .project-modal-badges {
+    justify-content: flex-start;
+  }
+
+  .project-modal-badges .section-pill {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   .project-modal-title {
     font-size: 1.24rem;
   }
