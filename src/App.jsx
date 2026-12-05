@@ -1,9 +1,8 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useParallaxEffects } from "./hooks/useParallaxEffects";
-import ThreeBackdrop from "./components/three/ThreeBackdrop";
 import CursorAura from "./components/ui/CursorAura";
 import NeonWaveDivider from "./components/ui/NeonWaveDivider";
 import Navbar from "./components/sections/Navbar";
@@ -19,8 +18,35 @@ import Footer from "./components/sections/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const ThreeBackdrop = lazy(() => import("./components/three/ThreeBackdrop"));
+
 const App = () => {
   useParallaxEffects();
+  const [mountBackdrop, setMountBackdrop] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    let cancelled = false;
+    const activate = () => {
+      if (!cancelled) setMountBackdrop(true);
+    };
+
+    if ("requestIdleCallback" in window) {
+      const idleId = window.requestIdleCallback(activate, { timeout: 600 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(idleId);
+      };
+    }
+    const timer = window.setTimeout(activate, 180);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     const protectedSelector =
@@ -75,7 +101,7 @@ const App = () => {
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
-      <ThreeBackdrop />
+      <Suspense fallback={null}>{mountBackdrop && <ThreeBackdrop />}</Suspense>
       <CursorAura />
       <Navbar />
       <main id="main-content">

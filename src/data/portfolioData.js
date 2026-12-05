@@ -1,15 +1,15 @@
 import profileWorkspace from "../assets/profile.webp";
 import resumePdf from "../assets/Sabarinathan_R Resume.pdf";
 
-import heroCenterpiece3D from "../assets/generated/hero-centerpiece-3d.png";
-import aboutLaptop3D from "../assets/generated/about-laptop-3d.png";
-import experienceBriefcase3D from "../assets/generated/experience-briefcase-3d.png";
-import achievementsTrophy3D from "../assets/generated/achievements-trophy-3d.png";
-import achExp3D from "../assets/generated/ach-exp-3d.png";
-import achApps3D from "../assets/generated/ach-apps-3d.png";
-import achPerf3D from "../assets/generated/ach-perf-3d.png";
+import heroCenterpiece3D from "../assets/generated/hero-centerpiece-3d.webp";
+import aboutLaptop3D from "../assets/generated/about-laptop-3d.webp";
+import experienceBriefcase3D from "../assets/generated/experience-briefcase-3d.webp";
+import achievementsTrophy3D from "../assets/generated/achievements-trophy-3d.webp";
+import achExp3D from "../assets/generated/ach-exp-3d.webp";
+import achApps3D from "../assets/generated/ach-apps-3d.webp";
+import achPerf3D from "../assets/generated/ach-perf-3d.webp";
 import highlightsPhone3D from "../assets/generated/highlights-phone-3d.webp";
-import contactPlane3D from "../assets/generated/contact-plane-3d.png";
+import contactPlane3D from "../assets/generated/contact-plane-3d.webp";
 
 import {
   dlr,
@@ -300,7 +300,7 @@ export const PROJECTS_ROW_1 = [
     name: "DacDiag",
     featured: true,
     category: "Healthcare • Telemedicine",
-    platform: "Android",
+    platform: "Android & iOS",
     shortDesc:
       "A healthcare app for booking doctor appointments, joining video checkups, and viewing lab reports.",
     coreSummary:
@@ -313,6 +313,7 @@ export const PROJECTS_ROW_1 = [
     cardVisual: dacdiag3D,
     accent: "#06B6D4",
     androidLink: "https://play.google.com/store/apps/details?id=com.dacdiag.app",
+    iosLink: "https://apps.apple.com/us/app/dacdiag-medical-consulting/id6770426766",
   },
   {
     id: "expert-internal",
