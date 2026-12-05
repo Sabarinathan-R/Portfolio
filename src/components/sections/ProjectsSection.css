@@ -210,14 +210,13 @@
 
 .project-card-logo-3d {
   position: absolute;
-  top: 8px;
-  right: 6px;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border-radius: 9px;
-  overflow: hidden;
-  background: #ffffff;
+  top: 6px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
   border: 1.5px solid rgba(56, 189, 248, 0.55);
   display: flex;
   align-items: center;
@@ -227,14 +226,14 @@
 }
 
 .project-card:hover .project-card-logo-3d {
-  transform: translateZ(34px) scale(1.1);
+  transform: translateZ(34px) scale(1.08);
 }
 
 .project-card-logo-3d img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
+  border-radius: 8px;
 }
 
 .project-device-glow {
@@ -367,12 +366,11 @@
 }
 
 .project-phone-logo-wrap {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   border-radius: 14px;
-  overflow: hidden;
-  background: #ffffff;
-  padding: 0;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -515,14 +513,12 @@
 .project-modal-icon-card {
   width: 148px;
   height: 148px;
-  border-radius: 28px;
-  overflow: hidden;
+  border-radius: 26px;
   background: #ffffff;
-  padding: 0;
+  padding: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid rgba(56, 189, 248, 0.35);
   box-shadow: 0 0 36px rgba(0, 240, 255, 0.28);
 }
 
@@ -558,10 +554,30 @@
   font-weight: 700;
 }
 
+.project-modal-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.project-modal-subhead {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
 .project-modal-desc {
   color: var(--text-secondary);
   font-size: 0.92rem;
   line-height: 1.62;
+}
+
+.project-modal-desc--tech {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
 }
 
 .project-modal-metrics {
@@ -703,12 +719,11 @@
 }
 
 .all-project-thumb {
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   border-radius: 12px;
-  overflow: hidden;
   background: #ffffff;
-  padding: 0;
+  padding: 5px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -769,6 +784,10 @@
     text-align: center;
   }
 
+  .project-modal-block {
+    align-items: center;
+  }
+
   .project-modal-metrics,
   .project-modal-stacks,
   .project-modal-links {
@@ -788,9 +807,9 @@
   }
 
   .project-card-logo-3d {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
   }
 
   .project-phone-logo-wrap {

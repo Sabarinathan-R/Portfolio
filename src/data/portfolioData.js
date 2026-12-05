@@ -151,9 +151,11 @@ export const PROJECTS_ROW_1 = [
     category: "Voice • Social & Gaming",
     platform: "Android & iOS",
     shortDesc:
-      "Real-time voice marketplace & high-FPS social gaming hub built on Agora Voice, WebSockets, coin wallets, and KYC payouts.",
-    description:
-      "Engineered across Android and iOS with Flutter, Next.js, AWS, Agora Voice SDK, and persistent WebSocket signaling. Powers real-time 1-on-1 voice conversations, interactive virtual gifting, live chat, and smooth high-FPS casual games (Carrom, Chess, Ludo, Truth or Dare), backed by time-sliced leaderboards, coin In-App Purchases, identity KYC verification, and automated host payout workflows.",
+      "A live voice-chat app where users call verified hosts 1-on-1, play quick games, and send gifts.",
+    coreSummary:
+      "Calgen is a live voice marketplace where people talk one-on-one with verified hosts on topics like sports, business, tech, or motivation. Users buy coins to make voice calls, play interactive games like Carrom, Chess, and Ludo, and follow daily leaderboards, while hosts manage online availability, verify KYC, and withdraw earnings.",
+    techSummary:
+      "Built for Android and iOS using Flutter, Next.js, and AWS. Live 1-on-1 calling runs on Agora Voice SDK, real-time chats and status updates use WebSockets, mini games run smoothly at high frame rates, and coin purchases plus host payouts use In-App Purchases and automated KYC checks.",
     metrics: ["Agora 1-on-1 Voice", "High-FPS Mini Games", "Automated KYC Payouts"],
     stacks: [
       "Flutter",
@@ -178,9 +180,11 @@ export const PROJECTS_ROW_1 = [
     category: "CareerTech • Jobs & AI",
     platform: "Android & iOS",
     shortDesc:
-      "All-in-one career launchpad uniting real-time job discovery, ATS PDF resumes, Career Wallet credentials, and Razorpay + Apple IAP AutoPay.",
-    description:
-      "Delivered across Android and iOS on Flutter, Node.js, Firebase, and WebSockets to connect students, fresh graduates, and freelancers with verified internships, gigs, and hiring pipelines. Combines instant ATS-ready PDF resume generation, curated AI productivity tools, QR-code event check-in passes, XP Career Map gamification, verifiable Career Wallet certificates, and resilient Razorpay + Apple In-App Purchase AutoPay subscriptions.",
+      "An all-in-one career app for students and freshers to find jobs, build resumes, and join events.",
+    coreSummary:
+      "GradEnvy helps college students, fresh graduates, and freelancers find verified jobs, internships, and paid gigs in one place. Users can create ATS-friendly PDF resumes, explore AI tools, check in to events with QR passes, earn XP rewards, and store verified certificates in their Career Wallet.",
+    techSummary:
+      "Built for Android and iOS with Flutter, a Node.js backend, and Firebase. Real-time notifications and job updates run over WebSockets, resumes export cleanly to PDF, and subscriptions support Razorpay, Apple In-App Purchase, and AutoPay.",
     metrics: ["Cross-Platform Career Hub", "WebSocket Live Sync", "AutoPay & Apple IAP"],
     stacks: [
       "Flutter",
@@ -204,9 +208,11 @@ export const PROJECTS_ROW_1 = [
     category: "EdTech • Live Classrooms",
     platform: "Android",
     shortDesc:
-      "Responsive phone & tablet NEET prep suite featuring Agora live classrooms, interactive whiteboards, timed mock exams, and Cashfree billing.",
-    description:
-      "Architected with Flutter, Laravel, AWS, Riverpod, and GetX across responsive mobile and tablet viewports for NEET aspirants, faculty, and administrators. Integrates multi-role access control (Teacher, Student, Admin), Agora live classrooms with collaborative interactive whiteboards, HD recorded lecture streaming, timed online NEET mock tests with instant scoring, PDF study banks, and Cashfree checkout.",
+      "A NEET exam learning app with live teacher classes, recorded videos, and instant practice tests.",
+    coreSummary:
+      "RSK Academy (RSK Edge) helps medical students prepare for NEET through live online classes, recorded video lectures, chapter-wise practice tests, full mock exams, and PDF study notes. Teachers, students, and admins each get a dedicated view.",
+    techSummary:
+      "Built for phones and tablets using Flutter, Laravel, and AWS with Riverpod and GetX state management. Live classes and digital whiteboards run on Agora SDK, online tests show instant scores, and course payments run through Cashfree.",
     metrics: ["Agora Live Whiteboard", "3-Role Access Control", "Phone + Tablet UI"],
     stacks: [
       "Flutter",
@@ -230,9 +236,11 @@ export const PROJECTS_ROW_1 = [
     category: "Corporate Gifting • ERP",
     platform: "Android & iOS",
     shortDesc:
-      "End-to-end corporate gifting ERP streamlining client enquiries, instant catalogue PDFs, branding production, live GPS logistics, and billing.",
-    description:
-      "Built for Android and iOS using Flutter, Python, and Django to digitize the entire B2B corporate gifting lifecycle. Automates customer enquiry pipelines, instant branded PDF catalogue and quotation generation, sales-to-purchase order tracking, customization oversight, automated email dispatch, staff attendance, live field location tracking, and downloadable PDF logistics reports.",
+      "A corporate gifting business app that tracks customer enquiries, orders, catalogues, and deliveries.",
+    coreSummary:
+      "Eminence Gifts helps corporate gifting teams manage every step from the first customer enquiry to final delivery. Staff can prepare quotations, build product catalogues, track branding requirements, monitor payments, and oversee field deliveries in one app.",
+    techSummary:
+      "Built for Android and iOS with Flutter, Python, and Django. Includes automatic PDF catalogue and report downloads, automated email tasks, employee attendance, and live field location tracking.",
     metrics: ["Enquiry-to-Delivery ERP", "Auto PDF & Mail Engine", "Live Field Tracking"],
     stacks: [
       "Flutter",
@@ -256,9 +264,11 @@ export const PROJECTS_ROW_1 = [
     category: "Mobility • Live GPS Tracking",
     platform: "Android",
     shortDesc:
-      "On-demand chauffeur & fleet telemetry platform cutting driver dispatch time by 45% with live Google Maps tracking and Razorpay billing.",
-    description:
-      "Architected a multilingual driver-hiring and real-time fleet tracking ecosystem uniting car owners with verified acting and permanent drivers. Combines low-latency Google Maps GPS telemetry, instant booking state orchestration, and secure Razorpay payment flows — accelerating driver allocation efficiency by 45%.",
+      "A driver hiring app where car owners book verified drivers and watch their live trip on a map.",
+    coreSummary:
+      "Drivers Deck connects car owners with verified acting and permanent drivers for daily or outstation trips. Owners can book drivers in multiple languages, watch live trip progress on a map, and pay inside the app — making driver booking 45% faster.",
+    techSummary:
+      "Built with Flutter and a Laravel backend. Live driver tracking uses Google Maps API, online payments run through Razorpay, and the interface supports multiple languages.",
     metrics: ["45% Faster Allocation", "Realtime Google Maps", "Razorpay + Multilingual"],
     stacks: ["Flutter", "Dart", "Laravel", "Google Maps API", "Razorpay", "Live Tracking"],
     image: driversDeck,
@@ -273,9 +283,11 @@ export const PROJECTS_ROW_1 = [
     category: "Healthcare • Telemedicine",
     platform: "Android",
     shortDesc:
-      "Encrypted telemedicine & diagnostics suite boosting patient consultation reach by 50% with HD Agora video calls and digital lab reports.",
-    description:
-      "Engineered a clinical patient-doctor telemedicine application powering seamless appointment scheduling, encrypted HD Agora video consultations, push follow-up reminders, and instant digital medical report delivery — expanding consultation accessibility by 50% while cutting manual administrative overhead by 40%.",
+      "A healthcare app for booking doctor appointments, joining video checkups, and viewing lab reports.",
+    coreSummary:
+      "DacDiag makes it simple for patients to book doctor appointments, attend private video consultations from home, and receive digital medical reports without extra clinic visits — improving patient access by 50% and cutting admin work by 40%.",
+    techSummary:
+      "Built with Flutter and Firebase. Encrypted HD doctor-patient video calls run on Agora SDK, backed by appointment notifications and digital report sharing.",
     metrics: ["50% Higher Reach", "40% Less Admin Load", "Encrypted Agora HD"],
     stacks: ["Flutter", "Agora SDK", "Firebase", "Healthcare Workflows", "Notifications"],
     image: dacdiag,
@@ -290,9 +302,11 @@ export const PROJECTS_ROW_1 = [
     category: "Enterprise • Workforce",
     platform: "Android & iOS",
     shortDesc:
-      "Cross-platform enterprise command center uniting live field geo-mapping, task orchestration, and instant Firebase operational alerts.",
-    description:
-      "Shipped across Google Play and the Apple App Store with Flutter, PHP, MySQL, and Firebase to empower distributed corporate field teams. Synchronizes task assignments in real time with GPS geo-mapped check-ins, field verification trails, and centralized executive operational dashboards.",
+      "A company team app to assign daily tasks, map field visits, and share instant work updates.",
+    coreSummary:
+      "Expert Internal helps company staff and field teams organize daily tasks, check in from client visit locations on a map, and keep managers updated on work progress from one shared place.",
+    techSummary:
+      "Built for Android and iOS with Flutter, PHP, MySQL, and Firebase. Supports real-time task syncing, GPS map check-ins, and instant Firebase alerts.",
     metrics: ["Android + iOS Live", "GPS Geo-Check-Ins", "Realtime Task Sync"],
     stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase", "Mapping"],
     image: expert,
@@ -308,9 +322,11 @@ export const PROJECTS_ROW_1 = [
     category: "Logistics • Last-Mile",
     platform: "Android",
     shortDesc:
-      "Resilient last-mile courier & logistics app engineered with continuous background GPS telemetry, live dispatch routing, and OTP security.",
-    description:
-      "Built a high-reliability last-mile delivery partner platform supporting persistent background geolocation streaming under varying network conditions, turn-by-turn dispatch queue updates, and OTP-verified recipient handover workflows.",
+      "A delivery partner app for couriers to follow live routes and verify handovers with OTP codes.",
+    coreSummary:
+      "Onstru Porter helps delivery drivers pick up packages, follow live delivery routes, get new dispatch alerts right away, and confirm safe customer drop-offs using a one-time password (OTP).",
+    techSummary:
+      "Built with Flutter and REST APIs. Keeps background GPS location running smoothly during deliveries, updates live dispatch lists, and verifies deliveries with OTP codes.",
     metrics: ["Background GPS Engine", "Live Dispatch Routing", "OTP Handover Lock"],
     stacks: ["Flutter", "Location Services", "Product Tracking", "REST APIs"],
     image: onstruPorter,
@@ -328,9 +344,11 @@ export const PROJECTS_ROW_2 = [
     category: "Social • E-Commerce • Jobs",
     platform: "Android & iOS",
     shortDesc:
-      "Flagship 20+ module construction super app achieving 95% checkout reliability, 40% higher engagement, and 30% faster screen loads.",
-    description:
-      "Architected a flagship cross-platform construction ecosystem on Flutter, GetX, Laravel, AWS S3, Cashfree, and Firebase uniting 20+ production modules — social feeds, real-time messaging, hiring boards, ad campaigns, and integrated e-commerce. Lifted payment success rate to 95%, grew user engagement by 40%, and shaved 30% off screen load times.",
+      "A construction super app combining social feeds, real-time chat, job listings, and e-commerce.",
+    coreSummary:
+      "Onstru Social brings construction professionals together in one app where users can share updates, chat in real time, search construction jobs, and buy or sell materials across 20+ modules — increasing user engagement by 40%.",
+    techSummary:
+      "Built for Android and iOS with Flutter, GetX, Laravel, AWS S3, Cashfree, and Firebase. Delivers 95% payment success, deep links for easy sharing, and 30% faster screen loading.",
     metrics: ["20+ Live Modules", "95% Tx Reliability", "30% Faster Rendering"],
     stacks: ["Flutter", "Dart", "GetX", "Cashfree", "AWS S3", "Laravel", "Deep Linking", "Firebase"],
     image: onstruSuper,
@@ -346,9 +364,11 @@ export const PROJECTS_ROW_2 = [
     category: "Agri-Commerce • Billing",
     platform: "Android",
     shortDesc:
-      "High-speed agri-commerce billing & bulk trade engine purpose-built for wholesale tender coconut invoicing and margin tracking.",
-    description:
-      "Engineered a high-throughput wholesale billing and accounting mobile system tailored to bulk tender coconut distribution hubs — automating unit/weight calculations, instant invoice generation, and real-time trade analytics.",
+      "A fast wholesale billing app built specifically for tender coconut traders and bulk orders.",
+    coreSummary:
+      "CogoSmart (Cogo Bazaar) helps tender coconut wholesalers calculate bulk order prices quickly, create customer bills and invoices in seconds, and track daily trading revenue easily.",
+    techSummary:
+      "Built with Flutter and Laravel. Features fast unit and pricing calculators, instant digital invoice generation, bulk order logs, and live sales analytics.",
     metrics: ["Instant Wholesale Billing", "Bulk Order Engine", "Live Trade Analytics"],
     stacks: ["Flutter", "Laravel", "Financial Analysis", "Trading Workflows"],
     image: cogosmart,
@@ -363,9 +383,11 @@ export const PROJECTS_ROW_2 = [
     category: "Construction • Job Portal",
     platform: "Android",
     shortDesc:
-      "7-language construction job portal uniting construction labours, specialist contractors, and principal contractors with Razorpay hiring credits.",
-    description:
-      "Built on Flutter, Laravel, and GetX as a dedicated construction job and recruitment portal connecting construction labours, specialist contractors, and principal contractors across 7 localized Indian languages via Flutter ARB files (Tamil, Hindi, Marathi, English, Oriya, Bhojpuri, Bengali) — complete with Razorpay-powered hiring credits, role-based discovery, and usage analytics.",
+      "A 7-language construction job portal connecting workers, contractors, and principal contractors.",
+    coreSummary:
+      "MeraKaam is a construction job portal where construction labours, specialist contractors, and principal contractors find jobs and hire teams directly. Every user can browse opportunities and connect in the language they prefer.",
+    techSummary:
+      "Built with Flutter, Laravel, and GetX, localized into 7 Indian languages (Tamil, Hindi, Marathi, English, Oriya, Bhojpuri, and Bengali) via ARB files. Includes a Razorpay credit system and usage analytics.",
     metrics: ["7 Languages (ARB)", "3-Tier Hiring Portal", "Razorpay Credits"],
     stacks: [
       "Flutter",
@@ -389,9 +411,11 @@ export const PROJECTS_ROW_2 = [
     category: "AI Workforce • Construction",
     platform: "Android",
     shortDesc:
-      "Computer-vision labour attendance platform delivering 95% facial verification accuracy while cutting manual site monitoring by 60%.",
-    description:
-      "Engineered an on-site AI workforce verification platform powered by TensorFlow, OpenCV, and ML Kit facial recognition alongside PHP, MySQL, and Firebase sync. Achieved 95% automated attendance accuracy, reduced manual monitoring effort by 60%, and lifted site operational efficiency by 40%.",
+      "A construction attendance app that marks daily worker attendance automatically with AI face scans.",
+    coreSummary:
+      "DLR makes daily worker attendance on construction sites quick and accurate — supervisors scan a worker's face instead of taking paper roll calls, achieving 95% accuracy, cutting manual effort by 60%, and boosting site efficiency by 40%.",
+    techSummary:
+      "Built with Flutter, Python, PHP, MySQL, and Firebase. Runs AI face recognition using TensorFlow, OpenCV, and ML Kit and syncs site attendance records in real time.",
     metrics: ["95% Face AI Accuracy", "60% Less Manual Work", "40% Efficiency Gain"],
     stacks: ["Flutter", "TensorFlow", "OpenCV", "ML Kit", "Python", "PHP", "MySQL", "Firebase"],
     image: dlr,
@@ -406,9 +430,11 @@ export const PROJECTS_ROW_2 = [
     category: "AI Workforce • Enterprise HR",
     platform: "Android & iOS",
     shortDesc:
-      "Enterprise HR & field-tracking suite running an on-device ONNX face model for instant anti-proxy check-ins, payroll math, and offline map sync.",
-    description:
-      "Shipped across Android and iOS using Flutter and an edge ONNX AI facial-recognition runtime for sub-second anti-proxy selfie attendance. Unifies leave, expense, and loan approval workflows, automated payroll calculation, geofenced field check-ins, work-progress analytics, offline route maps, and resilient offline-to-cloud track synchronization.",
+      "A smart HR app with quick selfie face attendance, payroll calculation, leaves, and offline map tracking.",
+    coreSummary:
+      "Nulinz HRMS helps HR teams and business owners manage employee attendance, leave applications, expense claims, loans, and salaries in one app. Staff verify attendance with a live selfie or approved GPS location, even in low-network field areas.",
+    techSummary:
+      "Built for Android and iOS with Flutter and a fast on-device ONNX AI face recognition model. Calculates salaries automatically and tracks field routes using offline maps that sync once internet returns.",
     metrics: ["Edge ONNX Face AI", "Offline Map Track Sync", "Automated Payroll"],
     stacks: [
       "Flutter",
@@ -432,9 +458,11 @@ export const PROJECTS_ROW_2 = [
     category: "Utility • Offline Tamil App",
     platform: "Android & iOS",
     shortDesc:
-      "Zero-network Tamil Panchangam & cultural utility across Android & iOS with instant calendar engines and one-tap Excel export.",
-    description:
-      "Developed and published across Google Play and the Apple App Store with an offline-first local storage engine delivering instant Tamil-Gregorian date conversions, daily panchangam and cultural guides, and structured Excel spreadsheet export without requiring connectivity.",
+      "A 100% offline Tamil calendar and daily panchangam app with easy Excel data export.",
+    coreSummary:
+      "Velan Calendar lets users look up Tamil dates, monthly panchangam details, festivals, and daily cultural guides anytime without mobile internet, plus export schedules directly to Excel spreadsheets.",
+    techSummary:
+      "Built for Android and iOS with Flutter using offline local storage. Converts Tamil and English dates directly on the phone and exports tables to Excel files.",
     metrics: ["Android + iOS Live", "100% Offline Engine", "One-Tap Excel Export"],
     stacks: ["Flutter", "Dart", "Offline Storage", "Excel Export", "Time Conversion"],
     image: velanCalendarLogo,
@@ -450,9 +478,11 @@ export const PROJECTS_ROW_2 = [
     category: "Generative AI • RAG Assistant",
     platform: "Android",
     shortDesc:
-      "Generative AI construction co-pilot powered by Gemini & FastAPI RAG pipelines — cutting blueprint & document lookup time by 70%.",
-    description:
-      "Built a production generative-AI site assistant uniting Flutter with Python, FastAPI, vector RAG retrieval pipelines, and Gemini AI models. Enables field engineers to query technical site manuals and documentation conversationally — slashing document search time by 70% and boosting productivity by 45%.",
+      "An AI construction site assistant that answers team questions from project files and documents.",
+    coreSummary:
+      "AI@site acts like a smart chat assistant for construction site teams — engineers ask simple questions about drawings, rules, or manuals and get quick answers right away, cutting document search time by 70%.",
+    techSummary:
+      "Built with Flutter connected to a Python and FastAPI backend using RAG (document search + AI) and Google Gemini models, helping teams work 45% more productively.",
     metrics: ["70% Faster Doc Search", "45% Field Productivity", "Gemini + FastAPI RAG"],
     stacks: ["Flutter", "Python", "FastAPI", "RAG", "Gemini AI", "Swagger"],
     image: aiAtSite,
@@ -467,9 +497,11 @@ export const PROJECTS_ROW_2 = [
     category: "B2B Sales • Biometric CRM",
     platform: "Android",
     shortDesc:
-      "High-security B2B construction sales CRM safeguarded by hardware biometric authentication and smart alarm follow-up automation.",
-    description:
-      "Engineered a contractor lead acquisition and conversion pipeline CRM fortified with device biometric lock security, scheduled smart-alarm follow-up reminders, stage tracking, and automated sales workflow progression.",
+      "A secure construction sales app to track client leads, protect data with fingerprint lock, and set reminders.",
+    coreSummary:
+      "CNX - Leads helps construction sales teams keep track of customer enquiries, follow deals through each stage, and get smart alarm reminders so no follow-up call is ever missed.",
+    techSummary:
+      "Built with Flutter. Locks sensitive sales records behind phone biometric security (fingerprint or face unlock) and triggers scheduled local follow-up alarms.",
     metrics: ["Biometric Vault Lock", "Smart Follow-Up Alarms", "B2B Lead Pipeline"],
     stacks: ["Flutter", "Biometric Security", "Lead Management", "Sales Automation"],
     image: infinityCNX,
@@ -486,9 +518,11 @@ export const OTHER_PROJECTS = [
     category: "Enterprise CRM • Logistics",
     platform: "Android & iOS",
     shortDesc:
-      "Task management and textile operations CRM built to streamline employee workflows and store logistics.",
-    description:
-      "Delivered cross-platform Android and iOS CRM tooling for textile retail operations, task delegation, and inter-store logistics tracking.",
+      "A textile store operations app to manage employee tasks and stock movement across branches.",
+    coreSummary:
+      "Rootments helps textile retail teams assign daily staff tasks, manage store operations, and track stock movement cleanly between multiple retail locations.",
+    techSummary:
+      "Built for Android and iOS with Flutter, combining CRM task assignment workflows and multi-branch logistics syncing.",
     metrics: ["Android + iOS", "Textile CRM", "Logistics Sync"],
     stacks: ["Flutter", "Dart", "CRM", "Task Management", "Logistics"],
     image: rootmentsLogo,
@@ -502,9 +536,11 @@ export const OTHER_PROJECTS = [
     category: "E-Commerce • Reseller",
     platform: "Android",
     shortDesc:
-      "Zero-inventory reseller e-commerce app enabling partners to place and track customer orders effortlessly.",
-    description:
-      "Engineered a reseller commerce platform featuring catalog browsing, integrated digital payments, margin calculation, and full order lifecycle management.",
+      "A reseller shopping app where partners place and track customer orders with zero inventory.",
+    coreSummary:
+      "Onstru Mart lets resellers browse wholesale products, take customer orders without stocking inventory themselves, calculate their profit margins, and follow every delivery step.",
+    techSummary:
+      "Built with Flutter, connecting product catalogs, online payment gateways, margin math, and live order status tracking.",
     metrics: ["Reseller Model", "Payment Gateway", "Order Tracking"],
     stacks: ["Flutter", "E-Commerce", "Payment Integration", "Order Management"],
     image: onstruMart,
@@ -517,9 +553,11 @@ export const OTHER_PROJECTS = [
     category: "Healthcare • Hospital ERP",
     platform: "Android",
     shortDesc:
-      "Complete hospital management app handling appointments, patient histories, prescriptions, treatments, and vendors.",
-    description:
-      "Engineered an end-to-end Siddha and clinical management application uniting doctor scheduling, digital prescriptions, treatment logs, and pharmacy/vendor operations.",
+      "A clinic management app covering patient appointments, history, prescriptions, and vendors.",
+    coreSummary:
+      "Ayush Clinic helps Siddha clinics manage patient bookings, save treatment history, issue digital prescriptions, and coordinate with medicine vendors from one simple dashboard.",
+    techSummary:
+      "Built with Flutter, PHP, MySQL, and Firebase for doctor scheduling, digital medical records, and instant alerts.",
     metrics: ["Patient Records", "Prescriptions", "Vendor ERP"],
     stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase"],
     image: ayush,
@@ -532,9 +570,11 @@ export const OTHER_PROJECTS = [
     category: "Social • Matchmaking",
     platform: "Android",
     shortDesc:
-      "Modern matrimony platform with personalized matchmaking, real-time chat, privacy controls, and subscriptions.",
-    description:
-      "Built a full-featured matrimonial application supporting preference-driven discovery, real-time messaging, granular profile privacy, and subscription payment flows.",
+      "A safe matrimony app with partner matching filters, privacy controls, and in-app chat.",
+    coreSummary:
+      "LuckyMatrimony helps individuals and families discover compatible life partners using personal preference filters, private contact controls, and direct in-app messaging.",
+    techSummary:
+      "Built with Flutter, PHP, MySQL, and Firebase featuring real-time chat, privacy settings, and paid membership subscriptions.",
     metrics: ["Realtime Chat", "Privacy Controls", "Subscriptions"],
     stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase"],
     image: lm,
@@ -547,9 +587,11 @@ export const OTHER_PROJECTS = [
     category: "Retail • Grocery Delivery",
     platform: "Android",
     shortDesc:
-      "Daily essentials and grocery e-commerce platform designed for effortless browsing and fast checkout.",
-    description:
-      "Delivered a consumer retail app covering groceries, household supplies, and personal care with smooth cart management and integrated payments.",
+      "A daily grocery and household shopping app built for quick browsing and easy checkout.",
+    coreSummary:
+      "Magarantham Mart lets customers browse fresh groceries, snacks, and daily essentials effortlessly, add items to their cart, pay online, and track doorstep delivery.",
+    techSummary:
+      "Built with Flutter featuring smooth category browsing, cart calculations, online payments, and order tracking.",
     metrics: ["Consumer Retail", "Payment Flow", "Order Tracking"],
     stacks: ["Flutter", "E-Commerce", "Retail Management", "Payment Integration"],
     image: magaranthamMart,
@@ -562,9 +604,11 @@ export const OTHER_PROJECTS = [
     category: "B2B • Report Workflows",
     platform: "Android",
     shortDesc:
-      "Secure report generation and client verification platform with real-time admin approval workflows.",
-    description:
-      "Created a transparent document and audit approval app linking administrators and enterprise clients with instant verification sign-offs.",
+      "An enterprise report app where teams submit inspection reports for instant manager approval.",
+    coreSummary:
+      "Living Brains lets company teams create structured audit reports and get fast online verification and sign-offs from managers and enterprise clients.",
+    techSummary:
+      "Built with Flutter, integrating report document workflows, client review screens, and real-time approval updates.",
     metrics: ["Smart Reports", "Live Approvals", "Client Portal"],
     stacks: ["Flutter", "Workflow Management", "Client Portal", "Logistics"],
     image: livingBrains,
@@ -577,9 +621,11 @@ export const OTHER_PROJECTS = [
     category: "Networking • Career Hub",
     platform: "Android",
     shortDesc:
-      "Professional networking app connecting talent with career opportunities, global events, and peer groups.",
-    description:
-      "Built a community platform enabling professionals to discover job openings, RSVP for global events, and expand industry networks.",
+      "A professional networking app for discovering jobs, global events, and peer groups.",
+    coreSummary:
+      "Nulinz Community helps students and professionals explore career openings, RSVP to global industry events, and connect with peers and mentors.",
+    techSummary:
+      "Built with Flutter, PHP, MySQL, and Firebase powering job boards, event bookings, and community notifications.",
     metrics: ["Job Discovery", "Global Events", "Networking"],
     stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase"],
     image: community,
@@ -592,9 +638,11 @@ export const OTHER_PROJECTS = [
     category: "Construction • Project ERP",
     platform: "Android",
     shortDesc:
-      "Construction management app tracking site progress, budgets, schedules, and team communications.",
-    description:
-      "Engineered a site management application streamlining project scheduling, cost tracking, and contractor communication.",
+      "A construction project app for tracking site schedules, budgets, and team updates.",
+    coreSummary:
+      "Catbuild helps builders and site engineers keep projects on schedule, monitor construction spending, and communicate daily site updates clearly.",
+    techSummary:
+      "Built with Flutter, PHP, MySQL, and Firebase for live project budgets, scheduling timelines, and team syncing.",
     metrics: ["Budget Tracking", "Site Schedules", "Team Sync"],
     stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase"],
     image: catbuild,
@@ -607,9 +655,11 @@ export const OTHER_PROJECTS = [
     category: "Productivity • Team Ops",
     platform: "Android",
     shortDesc:
-      "Collaborative task workspace featuring real-time FCM notifications, priorities, and status pipelines.",
-    description:
-      "Developed a responsive team productivity app with live status updates, priority queues, and push notifications.",
+      "A team task workspace with urgent priority queues and real-time push alerts.",
+    coreSummary:
+      "Nutask helps workplace teams create daily tasks, set priority levels, update status boards, and stay notified when anything changes.",
+    techSummary:
+      "Built with Flutter, PHP, MySQL, and Firebase Cloud Messaging (FCM) for live push notifications and status updates.",
     metrics: ["Realtime Push", "Priority Queues", "Team Sync"],
     stacks: ["Flutter", "Dart", "PHP", "MySQL", "Firebase"],
     image: nutask,
@@ -622,9 +672,11 @@ export const OTHER_PROJECTS = [
     category: "EdTech • Medical Learning",
     platform: "Android",
     shortDesc:
-      "Interactive e-learning app with immersive animations and structured courses for Siddha medicine students.",
-    description:
-      "Created an animated educational application delivering structured Siddha medicine modules and interactive practical references.",
+      "An animated medical learning app with structured Siddha courses for students.",
+    coreSummary:
+      "Siddha 360 helps Siddha medicine students study structured lessons and practical medical topics through easy-to-follow visual animations.",
+    techSummary:
+      "Built with Flutter, PHP, MySQL, and Firebase using smooth custom Flutter animations for interactive course modules.",
     metrics: ["Custom Motion", "Course Modules", "EdTech"],
     stacks: ["Flutter", "Dart", "Animations", "PHP", "MySQL", "Firebase"],
     image: siddha360,
@@ -637,9 +689,11 @@ export const OTHER_PROJECTS = [
     category: "EdTech • 3D Simulations",
     platform: "Android",
     shortDesc:
-      "Interactive educational astronomy app featuring animated planetary orbits and solar system explorations.",
-    description:
-      "Built an interactive science app combining rich custom animations with curated planetary data for engaging solar system discovery.",
+      "An interactive astronomy app teaching students about planets and solar system orbits.",
+    coreSummary:
+      "Space Explorer makes learning about planets and the solar system fun with interactive orbit visuals and bite-sized astronomy facts.",
+    techSummary:
+      "Built with Flutter and Firebase combining custom Flutter orbit animations with curated educational content.",
     metrics: ["Planetary Sim", "Interactive UI", "STEM Learning"],
     stacks: ["Flutter", "Dart", "Custom Animations", "Firebase"],
     image: spaceexplorer,
@@ -652,9 +706,11 @@ export const OTHER_PROJECTS = [
     category: "Enterprise • Verification",
     platform: "iOS",
     shortDesc:
-      "Streamlined iOS application for viewing verified company profiles and official documents via secure deep links.",
-    description:
-      "Published on Apple App Store for verified business document inspection and secure link-based corporate profile access.",
+      "An iOS business app for viewing verified company profiles and documents via secure links.",
+    coreSummary:
+      "C-Tech lets clients and partners open verified company profiles and official corporate documents directly through private secure links on iPhone.",
+    techSummary:
+      "Built with Flutter for iOS, using deep linking and an in-app document viewer for verified corporate access.",
     metrics: ["App Store Live", "Secure Links", "Doc Viewer"],
     stacks: ["Flutter", "iOS", "Deep Linking", "Document Viewer"],
     image: cTechLogo,
