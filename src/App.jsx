@@ -23,6 +23,28 @@ const App = () => {
   useParallaxEffects();
 
   useEffect(() => {
+    const protectedSelector =
+      ".about-portrait-frame, .hero-stage, .project-card-visual, .project-card-art-wrap, .highlights-stage, .exp-briefcase-stage, .ach-trophy-stage, .ach-mini-3d-wrap, .about-laptop-stage, .contact-visual-col, .tech-icon-box";
+
+    const preventMediaAction = (e) => {
+      if (
+        e.target instanceof HTMLImageElement ||
+        e.target?.closest?.(protectedSelector)
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("contextmenu", preventMediaAction);
+    document.addEventListener("dragstart", preventMediaAction);
+
+    return () => {
+      document.removeEventListener("contextmenu", preventMediaAction);
+      document.removeEventListener("dragstart", preventMediaAction);
+    };
+  }, []);
+
+  useEffect(() => {
     const prefersReduced =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
